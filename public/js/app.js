@@ -368,7 +368,11 @@ function openChapterNotesModal(chapterId, { focusNoteId = null, customTitle = nu
   const displayNotes = focusedNote ? [focusedNote] : chapterNotes;
   if (!ui.noteModal || displayNotes.length === 0) return;
 
-  ui.noteModalTitle.textContent = customTitle || `${getChapterLabel(chapterId)} 핵심 개념 요약`;
+  ui.noteModalTitle.textContent =
+    customTitle ||
+    (focusedNote
+      ? `관련 개념 · ${getChapterLabel(chapterId)}`
+      : `${getChapterLabel(chapterId)} 핵심 개념 요약`);
   ui.noteModalBody.innerHTML = '';
 
   const list = document.createElement('div');
@@ -828,7 +832,7 @@ function renderConceptStage() {
   const actions = document.createElement('div');
   actions.className = 'question-actions-inline';
 
-  const noteBtn = createNoteQuickButton(question.chapterId);
+  const noteBtn = createNoteQuickButton(question.chapterId, question.noteId || null);
   if (noteBtn) actions.appendChild(noteBtn);
   const diagramBtn = createDiagramQuickButton(question.chapterId);
   if (diagramBtn) actions.appendChild(diagramBtn);

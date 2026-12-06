@@ -154,7 +154,10 @@ function testDataLoadersAndQuizEngine() {
     }
   }
 
-  // 모든 실전 문항에 유효한 힌트 개념(noteId)이 연결되어 있는지 검증
+  // 모든 개념 드릴 및 실전 문항에 유효한 핵심 개념(noteId)이 1:1 연결되어 있는지 검증
+  for (const cq of subjectData.conceptQuestions) {
+    assert.ok(noteIds.has(cq.noteId), `Missing valid noteId for concept question: ${cq.id}`);
+  }
   for (const eq of subjectData.examQuestions) {
     assert.ok(noteIds.has(eq.noteId), `Missing valid noteId for exam question: ${eq.id}`);
   }

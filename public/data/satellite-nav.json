@@ -678,7 +678,8 @@
       "answer": "O",
       "explanation": "공기저항을 무시할 수 있는 고도 160 km 이상에서 원궤도 공전을 유지하기 위한 제1우주속도는 약 7.9 km/s이다.",
       "keyPoint": "제1우주속도 v = √(GM/r) ≈ 7.9 km/s, 공기저항 무시 고도 160 km 이상",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-ch09-1"
     },
     {
       "id": "drill-002",
@@ -689,7 +690,8 @@
       "explanation": "탈출속력 v_esc = √(2GM/r) = √2 · v ≈ 11.2 km/s로, 제1우주속도의 2배가 아니라 √2배이다.",
       "trapPoint": "공식 3: 배수·수치 뒤집기",
       "keyPoint": "탈출속력 = 제1우주속도의 √2배 (약 11.2 km/s, 역학적 에너지 총합 = 0)",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-ch09-1"
     },
     {
       "id": "drill-003",
@@ -700,7 +702,8 @@
       "explanation": "v = √(GM/r)이므로 고도(r)가 높아질수록 공전 속력은 느려지고 공전 주기는 길어진다.",
       "trapPoint": "공식 2: 방향·인과 역전",
       "keyPoint": "고도↑ → 공전 속력↓, 공전 주기↑",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-ch09-1"
     },
     {
       "id": "drill-004",
@@ -710,7 +713,8 @@
       "answer": "O",
       "explanation": "정지궤도(GEO)는 고위도에서 앙각 확보가 곤란하므로, 고위도 통신용 HEO는 원지점을 고위도에 배치해 체공 시간을 늘린다.",
       "keyPoint": "HEO: 원지점 저속 → 고위도 배치로 체공 시간 극대화",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-ch09-1"
     },
     {
       "id": "drill-005",
@@ -721,7 +725,8 @@
       "explanation": "위성에 직접 명령을 송신하고 궤도를 수정하는 역할은 지상안테나(GCS, 3개소)가 담당하며, MS(5개소)는 수신·관찰을 수행한다.",
       "trapPoint": "공식 1: 속성 치환",
       "keyPoint": "통제부문: MCS 1개소, GCS 3개소(명령 송신·궤도수정), MS 5개소(수신·관찰)",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-ch09-3"
     },
     {
       "id": "drill-006",
@@ -731,7 +736,8 @@
       "answer": "O",
       "explanation": "수동적 방식이므로 동시 사용자 수에 제한이 없으며, 3차원 위치 (x, y, z)와 수신기 시계 오차(tᵤ)를 풀기 위해 최소 4개 위성이 필요하다.",
       "keyPoint": "수동적(Passive) 삼변측량, 미지수 4개 (x, y, z, tᵤ) → 최소 4개 위성",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-ch10-1"
     },
     {
       "id": "drill-007",
@@ -742,7 +748,8 @@
       "explanation": "위치 차분(Δx/Δt) 시 오차가 증폭되므로, GPS는 반송파 주파수 편이를 이용하는 도플러 효과로 속도를 직접 계측한다.",
       "trapPoint": "공식 1: 속성 치환",
       "keyPoint": "GPS 속도 계측 = 도플러 효과(반송파 주파수 편이) 직접 계측",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-ch10-1"
     },
     {
       "id": "drill-008",
@@ -752,7 +759,8 @@
       "answer": "O",
       "explanation": "1초 ÷ 50비트 = 20 ms/비트이며, Subframe 6초(300비트), Frame 30초(5 Subframe), Superframe 750초(12.5분, 25 Frame)이다.",
       "keyPoint": "50 bps → 1비트 20 ms / Subframe 6초 / Frame 30초 / Superframe 750초(12.5분)",
-      "diagramId": "diag-bpsk"
+      "diagramId": "diag-bpsk",
+      "noteId": "note-ch10-2"
     },
     {
       "id": "drill-009",
@@ -762,7 +770,8 @@
       "answer": "O",
       "explanation": "Subframe 1은 시계보정·상태·주차번호, Subframe 2·3은 정밀 궤도력(Ephemeris), Subframe 4·5는 Almanac과 전리층 모델을 담는다.",
       "keyPoint": "SF1: 시계/상태, SF2·3: Ephemeris, SF4·5: Almanac/전리층(750초 분할)",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-ch10-2"
     },
     {
       "id": "drill-010",
@@ -773,7 +782,8 @@
       "explanation": "DOP는 사각뿔 체적에 반비례하므로, 위성이 넓게 퍼져 체적이 클수록 DOP가 작아지고 정밀도가 우수해진다.",
       "trapPoint": "공식 2: 방향·인과 역전",
       "keyPoint": "DOP ∝ 1 / 체적 (위성 분산 → 체적↑ → DOP↓ → 정밀도↑)",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-ch10-3"
     },
     {
       "id": "drill-011",
@@ -783,7 +793,8 @@
       "answer": "O",
       "explanation": "전리층 지연이 4~5 m로 단일 최대이며, 그 외 궤도 4 m, 시계 3 m, 다중경로 2.5 m, 대류권 1~2 m, 수신기 잡음 1.5 m, 최종 합성 약 8 m이다.",
       "keyPoint": "전리층(4~5 m) 단일 최대, 최종 합성오차 약 8 m",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-ch10-3"
     },
     {
       "id": "drill-012",
@@ -793,7 +804,8 @@
       "answer": "O",
       "explanation": "특수 상대론(느려짐)보다 일반 상대론(빨라짐)이 우세해 하루 약 38 μs(전파거리 약 11 km) 빨라지므로 주파수를 0.00455 Hz 낮춰 보정한다.",
       "keyPoint": "일반 상대론 우세 → +38 μs/일(약 11 km) → f₀를 0.00455 Hz 낮게 발사",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-ch11-1"
     },
     {
       "id": "drill-013",
@@ -804,7 +816,8 @@
       "explanation": "L1 반송파에서 C/A(sin)와 P(cos)는 서로 90° 위상 직교(Quadrature) 배치된다. 180° 위상 반전은 BPSK 변조 특성이다.",
       "trapPoint": "공식 3: 배수·수치 뒤집기",
       "keyPoint": "L1에서 C/A(sin)와 P(cos)는 90° 위상 직교 배치",
-      "diagramId": "diag-bpsk"
+      "diagramId": "diag-bpsk",
+      "noteId": "note-ch11-1"
     },
     {
       "id": "drill-014",
@@ -814,7 +827,8 @@
       "answer": "O",
       "explanation": "n개 시프트 레지스터(LFSR)의 최대 주기는 2ⁿ - 1이며, C/A 코드는 n = 10이므로 1,023칩(1 ms) 주기를 갖는다.",
       "keyPoint": "LFSR 최대 주기 2ⁿ - 1, C/A 코드 2¹⁰ - 1 = 1,023칩",
-      "diagramId": "diag-gold-code"
+      "diagramId": "diag-gold-code",
+      "noteId": "note-ch11-3"
     },
     {
       "id": "drill-015",
@@ -824,7 +838,8 @@
       "answer": "O",
       "explanation": "두 원시 다항식(G1, G2) 출력을 XOR하여 생성하는 Gold Code는 자기상관 최대치 1,023 대비 상호상관도가 {-1, -65, 63}으로 극히 작아 직교성을 확보한다.",
       "keyPoint": "Gold Code = G1 ⊕ G2, 타 위성 상호상관도 {-1, -65, 63}",
-      "diagramId": "diag-gold-code"
+      "diagramId": "diag-gold-code",
+      "noteId": "note-ch11-3"
     },
     {
       "id": "drill-016",
@@ -835,7 +850,8 @@
       "explanation": "P 코드는 주기가 1주일로 매우 길어 직접 포착이 어려우므로, 주기가 1 ms로 짧은 C/A 코드로 먼저 시간 동기화를 마친 후 대응 P 코드로 전이한다.",
       "trapPoint": "공식 1: 속성 치환",
       "keyPoint": "포착 순서: C/A 코드 먼저 시간 동기화 → 대응 P 코드 전이",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-ch11-2"
     },
     {
       "id": "drill-017",
@@ -846,7 +862,8 @@
       "explanation": "부호속도가 10배(1.023 MHz → 10.23 MHz) 높으면 1칩 길이는 1/10로 짧아진다. C/A 1칩은 300 m, P 코드 1칩은 30 m이다.",
       "trapPoint": "공식 3: 배수·수치 뒤집기",
       "keyPoint": "C/A: 1.023 MHz, 1칩 300 m(해상도 3 m) / P: 10.23 MHz, 1칩 30 m(해상도 0.3 m)",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-ch11-2"
     },
     {
       "id": "drill-018",
@@ -857,7 +874,8 @@
       "explanation": "GLONASS는 위성별 주파수를 분할하는 FDMA 방식과 PZ-90 측지계를 표준으로 채택하며, 3개 궤도면에 24기 위성을 운용한다.",
       "trapPoint": "공식 4: 시스템 교차 오염",
       "keyPoint": "GLONASS: MEO 24기(3궤도면), FDMA, PZ-90",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-ch12-1"
     },
     {
       "id": "drill-019",
@@ -868,7 +886,8 @@
       "explanation": "GALILEO는 무료 Open Service(오차 4 m 이내)와 유료 암호화 상업용 초정밀 서비스(CAS, 오차 1 m 이내, E6 1260~1300 MHz)로 이원화되어 있다.",
       "trapPoint": "공식 1: 속성 치환",
       "keyPoint": "GALILEO: 독립 민간, Open 무료(4 m) vs CAS 유료 암호화(1 m, E6)",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-ch12-1"
     },
     {
       "id": "drill-020",
@@ -878,7 +897,8 @@
       "answer": "O",
       "explanation": "BeiDou는 GEO 5기 + MEO 27기 + IGSO 3기 혼합 구성으로 아태지역 밀도를 집중하며, GALILEO보다 앞서 주파수를 선점했다.",
       "keyPoint": "BeiDou: GEO 5 + MEO 27 + IGSO 3, CGCS2000, GALILEO보다 주파수 선점",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-ch12-1"
     },
     {
       "id": "drill-021",
@@ -889,7 +909,8 @@
       "explanation": "일본 상공이 원지점이므로 속도가 느려져 윗고리가 작게 형성되며, 1기당 약 8시간 오래 체공한다.",
       "trapPoint": "공식 2: 방향·인과 역전",
       "keyPoint": "QZSS: 일본 상공 원지점(저속·작은 윗고리·8시간 체공) → 24÷8 = 최소 3기 QZO",
-      "diagramId": "diag-qzss-orbit"
+      "diagramId": "diag-qzss-orbit",
+      "noteId": "note-ch12-2"
     },
     {
       "id": "drill-022",
@@ -900,7 +921,8 @@
       "explanation": "DGPS는 위성 시계·궤도, 전리층·대류권 지연 같은 공통 오차만 제거하며, 국지적 다중경로와 수신기 내부 잡음 등 비공통 오차는 제거할 수 없다.",
       "trapPoint": "공식 1: 속성 치환",
       "keyPoint": "DGPS 제거 가능: 공통 오차 / 제거 불가: 다중경로·수신기 내부잡음(비공통 오차)",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-ch13-1"
     },
     {
       "id": "drill-023",
@@ -910,7 +932,8 @@
       "answer": "O",
       "explanation": "RTCM SC-104는 실시간 보정(v2.x 30비트 워드, v3.x RTK 반송파 위상 지원)에, RINEX는 사후 정밀 분석에 사용된다.",
       "keyPoint": "RTCM = 실시간 보정 / RINEX = 사후 정밀 분석",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-ch13-1"
     },
     {
       "id": "drill-024",
@@ -921,7 +944,8 @@
       "explanation": "서로 뒤바뀌었다. SBAS(RTCA DO-229)가 정지궤도 위성 기반 광역 보강이고, GBAS(RTCA DO-246)가 공항 인근 지상 VHF(108~118 MHz) 기반 국지 보강이다.",
       "trapPoint": "공식 4: 시스템 교차 오염",
       "keyPoint": "SBAS(DO-229, 위성, CAT-I) vs GBAS(DO-246, VHF 108~118 MHz, CAT-II/III)",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-ch13-2"
     },
     {
       "id": "drill-025",
@@ -931,7 +955,8 @@
       "answer": "O",
       "explanation": "의사위성은 예비 PN코드를 사용해 기존 GPS 수신기 활용 및 DOP 개선이 가능하나 근거리 신호 가림(Near-Far 문제) 한계가 있다.",
       "keyPoint": "의사위성: 예비 PN코드, DOP 개선, 근거리 Near-Far(신호 가림) 한계",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-ch13-2"
     },
     {
       "id": "drill-026",
@@ -941,7 +966,8 @@
       "answer": "O",
       "explanation": "DP는 닻이나 계류삭 없이 추진기(스러스터)의 능동 제어를 통해 위치와 선수방위를 유지하며, 수중 기준에는 전파 대신 음파(SONAR)를 사용한다.",
       "keyPoint": "DP = 무계류삭, 외력 대응 스러스터 능동 제어, 수중음파(SONAR) 사용",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-ch15-1"
     },
     {
       "id": "drill-027",
@@ -952,7 +978,8 @@
       "explanation": "수중음파는 항상 전달 속도가 빠른 곳에서 느린 곳 쪽으로 굴절되어 최저 음속점인 SOFAR 축으로 모인다.",
       "trapPoint": "공식 2: 방향·인과 역전",
       "keyPoint": "음파 굴절: 항상 음속 빠른 곳 → 느린 곳 (SOFAR 축 방향)",
-      "diagramId": "diag-sofar-axis"
+      "diagramId": "diag-sofar-axis",
+      "noteId": "note-ch15-1"
     },
     {
       "id": "drill-028",
@@ -962,7 +989,8 @@
       "answer": "O",
       "explanation": "수온이 높아질수록, 수압이 높아질수록 음속이 증가하지만 계절 수온약층에서는 수온 급강하가 지배하여 음속이 감소하고, 심해 등온층에서 수압 증가로 재증가한다.",
       "keyPoint": "표면층(균일) → 수온약층(수온↓→음속↓) → SOFAR 축(최저) → 심해층(수압↑→음속↑)",
-      "diagramId": "diag-sofar-axis"
+      "diagramId": "diag-sofar-axis",
+      "noteId": "note-ch15-1"
     },
     {
       "id": "drill-029",
@@ -973,7 +1001,8 @@
       "explanation": "주기가 뒤바뀌었다. 충돌회피용 동적 정보(침로·속도·선회율 등)가 3분 주기이고, 선박 식별 고유 정적 정보가 6분 주기이다.",
       "trapPoint": "공식 3: 배수·수치 뒤집기",
       "keyPoint": "AIS: 동적 정보 3분 주기 / 정적 정보 6분 주기 (SOTDMA, VHF Ch A/B)",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-ch15-2"
     },
     {
       "id": "drill-030",
@@ -983,7 +1012,8 @@
       "answer": "O",
       "explanation": "중간고사 오답률 1위(90.91%) 핵심 개념으로, 보정치는 기존 LORAN 펄스에 포함 전송되며 수신기 내부 지연은 보정 대상에서 제외된다.",
       "keyPoint": "Differential eLoran: 기존 LORAN 펄스 포함 전송, 수신기 내부 지연 보정 제외",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-midterm-1"
     },
     {
       "id": "drill-031",
@@ -994,7 +1024,8 @@
       "explanation": "지구는 적도직경이 남북직경보다 큰 회전타원체이며 밀도 분포가 불균일하므로, 중력 방향은 지오이드면에 수직일 뿐 항상 지구 중심을 향하지 않는다.",
       "trapPoint": "공식 5: 그림·정의 오독",
       "keyPoint": "중력 방향 ≠ 항상 지구 중심 (지오이드면 수직, WGS-84, 적도직경 > 남북직경)",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-midterm-1"
     },
     {
       "id": "drill-032",
@@ -1005,7 +1036,8 @@
       "explanation": "D = 3.79√h이므로 안테나 높이 h 자체가 아니라 높이의 제곱근(√h)에 비례한다.",
       "trapPoint": "공식 2: 방향·인과 역전",
       "keyPoint": "전파 수평선 D = 3.79√h (√h 비례, 가시광선 수평선보다 김)",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-midterm-1"
     },
     {
       "id": "drill-033",
@@ -1041,7 +1073,8 @@
       "explanation": "전리층 지연 오차는 1/f²에 반비례하므로 L1(1575.42 MHz)과 L2(1227.6 MHz)의 의사거리 차이를 이용해 제거한다.",
       "trapPoint": "공식 2: 방향·인과 역전",
       "keyPoint": "전리층 지연 ∝ 1/f² → L1/L2 이중주파수로 제거",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-ch09-3"
     },
     {
       "id": "drill-034",
@@ -1077,7 +1110,8 @@
       "explanation": "KPS는 전 지구가 아닌 한반도 지역 특화 항법으로 정지궤도(GEO) 3기 + 경사궤도(IGSO) 5기(총 8기) 혼합 구성을 통해 고앙각을 유지한다.",
       "trapPoint": "공식 4: 시스템 교차 오염",
       "keyPoint": "KPS = 한반도 지역 특화, 정지궤도(GEO) 3기 + 경사궤도(IGSO) 5기 (총 8기)",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-ch09-2"
     },
     {
       "id": "drill-035",
@@ -1113,7 +1147,8 @@
       "explanation": "기준 주파수 f₀ = 10.23 MHz를 기준으로 L1 = 154f₀(1575.42 MHz), L2 = 120f₀(1227.6 MHz), L5 = 1176.45 MHz(항공안전용)이다.",
       "trapPoint": "공식 3: 배수·수치 뒤집기",
       "keyPoint": "f₀=10.23 MHz, L1=154f₀(1575.42), L2=120f₀(1227.6), L5=1176.45(항공안전)",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-ch09-3"
     },
     {
       "id": "drill-036",
@@ -1149,7 +1184,8 @@
       "explanation": "비선형 의사거리 방정식에서 3차원 좌표 (x, y, z)와 수신기 시계 오차(tᵤ) 4개 미지수를 풀기 위해 최소 4개 위성이 필요하다.",
       "trapPoint": "공식 1: 속성 치환",
       "keyPoint": "미지수 4개 (x, y, z, tᵤ) → 최소 4개 위성 필수",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-ch10-1"
     },
     {
       "id": "drill-037",
@@ -1185,7 +1221,8 @@
       "explanation": "의사 키네마틱(정지측량 반복·사후처리), 연속 키네마틱(연속기록)과 달리 RTK는 실시간 무선 보정과 반송파 위상차로 cm급 실시간 측위를 달성한다.",
       "trapPoint": "공식 1: 속성 치환",
       "keyPoint": "RTK = 고정 기준국 실시간 무선 보정 + 반송파 위상차 → cm급 실시간 측위",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-ch10-1"
     },
     {
       "id": "drill-038",
@@ -1221,7 +1258,8 @@
       "explanation": "1 Frame(30초)은 5개 Subframe(각 6초)으로 구성되며 SF 1(시계/상태), SF 2·3(Ephemeris), SF 4·5(Almanac/전리층)를 전송한다.",
       "trapPoint": "공식 1: 속성 치환",
       "keyPoint": "SF1(시계/상태), SF2·3(Ephemeris), SF4·5(Almanac/전리층, 750초 분할)",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-ch10-2"
     },
     {
       "id": "drill-039",
@@ -1257,7 +1295,8 @@
       "explanation": "GPS 위성 신호는 반송파(L1, L2), PN코드(C/A, P), 항법메시지(50 bps) 3요소를 BPSK 위상 변조하여 송신한다.",
       "trapPoint": "공식 4: 시스템 교차 오염",
       "keyPoint": "GPS 신호 3요소: 반송파(L1, L2) + PN코드(C/A, P) + 항법메시지(50 bps)",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-ch11-1"
     },
     {
       "id": "drill-040",
@@ -1293,7 +1332,8 @@
       "explanation": "C/A는 1.023 MHz(1 ms, 1칩 300 m, 해상도 3 m), P는 10.23 MHz(1주일/전체 38주, 1칩 30 m, 해상도 0.3 m), Y는 P 코드 군용 암호화이다.",
       "trapPoint": "공식 3: 배수·수치 뒤집기",
       "keyPoint": "P = 10 × C/A 주파수 → 1칩(30 m)·해상도(0.3 m)는 1/10배",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-ch11-2"
     },
     {
       "id": "drill-041",
@@ -1329,7 +1369,8 @@
       "explanation": "CDMA는 PN코드 위상 변조로 넓은 대역에 확산 송신하고 수신기에서 동일 PN코드로 역확산(Despreading)하여 간섭·재밍에 강하다.",
       "trapPoint": "공식 4: 시스템 교차 오염",
       "keyPoint": "CDMA: 확산 전송 → 동일 PN코드 역확산(Despreading) → 간섭·방해에 강함",
-      "diagramId": "diag-gold-code"
+      "diagramId": "diag-gold-code",
+      "noteId": "note-ch11-3"
     },
     {
       "id": "drill-042",
@@ -1365,7 +1406,8 @@
       "explanation": "유일하게 FDMA를 쓰는 시스템은 GLONASS(PZ-90)이며, 나머지는 모두 CDMA(GPS WGS-84, GALILEO GTRF, BeiDou CGCS2000, QZSS 일본 특화)이다.",
       "trapPoint": "공식 4: 시스템 교차 오염",
       "keyPoint": "GLONASS만 FDMA/PZ-90; GPS(WGS-84), GALILEO(GTRF), BeiDou(CGCS2000)",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-ch12-1"
     },
     {
       "id": "drill-043",
@@ -1401,7 +1443,8 @@
       "explanation": "QZSS 준천정위성은 일본 상공 원지점에서 느리게 이동하며 1기당 8시간 체공하므로 24시간 ÷ 8시간 = 최소 3기가 필요하다.",
       "trapPoint": "공식 2: 방향·인과 역전",
       "keyPoint": "QZSS: 1기당 8시간 체공 → 24 ÷ 8 = 최소 3기 QZO (+ GEO 1기)",
-      "diagramId": "diag-qzss-orbit"
+      "diagramId": "diag-qzss-orbit",
+      "noteId": "note-ch12-2"
     },
     {
       "id": "drill-044",
@@ -1437,7 +1480,8 @@
       "explanation": "유럽 GALILEO는 민간 독립 글로벌 GNSS이며 GTRF 측지계, MEO 20~30기, Open(무료 4 m) 및 CAS(유료 암호화 1 m, E6)를 운용한다.",
       "trapPoint": "공식 4: 시스템 교차 오염",
       "keyPoint": "GALILEO = 독립 민간 글로벌, 무료 Open(4 m) + 유료 상업용 초정밀 서비스(CAS, 1 m, E6 1260~1300 MHz)",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-ch12-1"
     },
     {
       "id": "drill-045",
@@ -1473,7 +1517,8 @@
       "explanation": "DGPS는 동일 위성 관측 시 공통 오차를 상쇄하며 유효 기선거리는 약 100~150 해리(180~240 km)이다.",
       "trapPoint": "공식 3: 배수·수치 뒤집기",
       "keyPoint": "DGPS: 동일 위성 적용 필수, 유효 기선 100~150 해리(180~240 km)",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-ch13-1"
     },
     {
       "id": "drill-046",
@@ -1509,7 +1554,8 @@
       "explanation": "항공 보강은 무결성(Integrity)이 핵심이며 SBAS(DO-229, 위성, CAT-I)와 GBAS(DO-246, VHF 108~118 MHz, CAT-II/III)로 구분된다.",
       "trapPoint": "공식 4: 시스템 교차 오염",
       "keyPoint": "GBAS = DO-246, VHF 108~118 MHz, CAT-II/III",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-ch13-2"
     },
     {
       "id": "drill-047",
@@ -1545,7 +1591,8 @@
       "explanation": "대전위성항법중앙사무소가 해양 11개소(반경 약 185 km)·내륙 6개소(반경 약 80 km)를 총괄하며 NDGPS(MF 285~325 kHz)와 DARC(상용 FM 라디오 방송의 고주파 대역·부반송파)를 운용한다.",
       "trapPoint": "공식 4: 시스템 교차 오염",
       "keyPoint": "대전 총괄(해양 11·185 km, 내륙 6·80 km) / NDGPS=MF(285~325 kHz) / DARC=FM 고주파 대역(부반송파)",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-ch13-3"
     },
     {
       "id": "drill-048",
@@ -1581,7 +1628,8 @@
       "explanation": "수온약층에서는 수온 급강하로 음속이 감소해 SOFAR 축에서 최저가 되고, 심해 등온층에서는 수압 증가로 음속이 다시 증가한다.",
       "trapPoint": "공식 2: 방향·인과 역전",
       "keyPoint": "심해층 = 등온층 + 수압 증가 → 음속 재증가",
-      "diagramId": "diag-sofar-axis"
+      "diagramId": "diag-sofar-axis",
+      "noteId": "note-ch15-1"
     },
     {
       "id": "drill-049",
@@ -1617,7 +1665,8 @@
       "explanation": "AIS는 총톤수 300톤 이상 국제항해 선박과 크기 무관 모든 여객선에 의무이며, VHF Ch A(161.975 MHz)·Ch B(162.025 MHz)에서 SOTDMA로 통신한다.",
       "trapPoint": "공식 4: 시스템 교차 오염",
       "keyPoint": "AIS: 300톤↑ 국제항해선 + 모든 여객선 / VHF 161.975·162.025 MHz / SOTDMA",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-ch15-2"
     },
     {
       "id": "drill-050",
@@ -1653,7 +1702,8 @@
       "explanation": "해수에서는 전파 감쇠가 극심해 수중음파(평균 약 1,500 m/s)를 사용하며, 소나는 파장이 짧아 높은 지향성을 갖지만 해면·해저 다중경로 및 굴절로 전달속도와 경로가 불안정하다.",
       "trapPoint": "공식 1: 속성 치환",
       "keyPoint": "해수 전파 감쇠 극심 → 소나(짧은 파장·높은 지향성, 평균 1,500 m/s), 다중경로로 경로·속도 불안정",
-      "diagramId": "diag-sofar-axis"
+      "diagramId": "diag-sofar-axis",
+      "noteId": "note-ch15-1"
     },
     {
       "id": "drill-051",
@@ -1689,7 +1739,8 @@
       "explanation": "레이더로 접근하는 물체의 반사파는 파장이 압축되고 주기가 짧아져 PRT와 PW가 모두 감소한다.",
       "trapPoint": "공식 2: 방향·인과 역전",
       "keyPoint": "접근 물체 → 파장 압축, 주파수↑, PRT·PW 모두 감소",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-midterm-1"
     },
     {
       "id": "drill-052",
@@ -1725,7 +1776,8 @@
       "explanation": "이온화는 대류권이 아닌 전리층에서 발생하며, 저주파는 낮은 고도에서 반사되고 고주파는 더 높은 고도에서 반사되거나 투과한다.",
       "trapPoint": "공식 1: 속성 치환",
       "keyPoint": "전리층 이온화(대류권 X), 고주파 → 더 높은 위치 반사/투과",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-midterm-1"
     },
     {
       "id": "drill-053",
@@ -1735,7 +1787,8 @@
       "answer": "O",
       "explanation": "KPS는 한반도 지역 특화 항법 시스템으로 정지궤도(GEO) 위성 3기와 경사궤도(IGSO) 위성 5기, 총 8기를 혼합 배치해 도심 음영을 줄이고 고앙각을 확보한다.",
       "keyPoint": "KPS 위성 구성: 정지궤도(GEO) 3기 + 경사궤도(IGSO) 5기 = 총 8기",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-ch09-2"
     },
     {
       "id": "drill-054",
@@ -1771,7 +1824,8 @@
       "explanation": "GPS 현대화 군용 M 코드는 기존 L1/L2 대역을 공유하되 스펙트럼 변조로 기존 코드와 구분되며, 민간 신호 간섭 없이 출력 향상이 가능하다.",
       "trapPoint": "공식 1: 속성 치환",
       "keyPoint": "GPS 현대화 M 코드: L1/L2 대역 공유 + 스펙트럼 변조 분리 + 출력 향상 가능한 군용 코드",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-ch09-3"
     },
     {
       "id": "drill-055",
@@ -1807,7 +1861,8 @@
       "explanation": "의사거리 측정은 PN 코드 상관 연산 방식(실시간 항법)과 반송파 위상 측정 방식(VLBI 원리, 미지정수 추정 필요, 고정밀 상대측위)으로 구분된다.",
       "trapPoint": "공식 1: 속성 치환",
       "keyPoint": "의사거리 2방식: PN 코드(상관 연산·항법) vs 반송파 위상(VLBI 원리·미지정수 추정·고정밀 상대측위)",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-ch10-1"
     },
     {
       "id": "drill-056",
@@ -1843,7 +1898,8 @@
       "explanation": "GPS 신호 변조는 ① 항법메시지(50 bps, 2진)를 PN 코드(2진)로 1차 변조 → ② 반송파 위상 변조(BPSK)에 반영하는 2단계로 수행된다.",
       "trapPoint": "공식 1: 속성 치환",
       "keyPoint": "변조 2단계: 항법메시지(50 bps, 2진) → PN 코드(2진) 1차 변조 → 반송파 BPSK 위상 변조",
-      "diagramId": "diag-bpsk"
+      "diagramId": "diag-bpsk",
+      "noteId": "note-ch11-1"
     },
     {
       "id": "drill-057",
@@ -1853,7 +1909,8 @@
       "answer": "O",
       "explanation": "1칩 길이의 1/100까지 정밀하게 추적 비교할 수 있어 C/A 코드는 300 m × 1/100 = 3 m, P 코드는 30 m × 1/100 = 0.3 m의 해상도를 달성한다.",
       "keyPoint": "1/100 사이클 추적 해상도: C/A(300 m → 3 m), P(30 m → 0.3 m)",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-ch11-2"
     },
     {
       "id": "drill-058",
@@ -1863,7 +1920,8 @@
       "answer": "O",
       "explanation": "중궤도(MEO) 경사 궤도를 도는 GPS 자체는 극지방 수신이 가능하나, SBAS는 적도 상공 정지궤도 위성(GEO)을 이용하므로 고위도·극지방 앙각 확보가 불가해 보정이 불가능하다.",
       "keyPoint": "GPS 극지방 수신 가능 vs SBAS는 적도 정지궤도 위성 사용으로 극지방 보정 불가",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-ch13-2"
     },
     {
       "id": "drill-059",
@@ -1899,7 +1957,8 @@
       "explanation": "한국 DGPS 유효 반경은 해양 기준국 약 185 km, 내륙 기준국 약 80 km이며, 내륙은 산악 지형 영향으로 동일 위성 조합 유지가 짧아 커버리지가 좁다.",
       "trapPoint": "공식 3: 배수·수치 뒤집기",
       "keyPoint": "한국 DGPS 유효 반경: 해양 약 185 km vs 내륙 약 80 km (산악 지형 → 동일 위성 조합 유지 짧음)",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-ch13-3"
     },
     {
       "id": "drill-060",
@@ -1909,7 +1968,8 @@
       "answer": "O",
       "explanation": "의사위성은 DOP 개선 장점이 있지만 근거리에서 우주 GPS 신호를 가리는 Near-Far 문제 등으로 실제 공항 GBAS에서는 현재 미사용 상태이며, 지상 VHF(108~118 MHz) 보정치만 송출한다.",
       "keyPoint": "의사위성 현황: Near-Far 문제 등으로 실제 공항 GBAS 미사용 (지상 VHF 보정치만 송출)",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-ch13-2"
     },
     {
       "id": "drill-061",
@@ -1919,7 +1979,8 @@
       "answer": "O",
       "explanation": "소나(SONAR)는 수중에서 파장이 짧아 높은 지향성을 갖는 장점이 있으나, 해면·해저 반사 다중경로 및 음속 수직 변화로 전달속도와 경로가 불안정하다.",
       "keyPoint": "소나(SONAR): 짧은 파장 → 높은 지향성 / 다중경로 → 전달속도·경로 불안정",
-      "diagramId": "diag-sofar-axis"
+      "diagramId": "diag-sofar-axis",
+      "noteId": "note-ch15-1"
     },
     {
       "id": "drill-062",
@@ -1929,7 +1990,8 @@
       "answer": "O",
       "explanation": "온도 역전은 하층에 찬 공기, 상층에 따뜻한 공기가 놓이는 현상이며 대류권 전파 감쇠는 안개·눈보다 강우(비)에 의한 영향이 훨씬 크다.",
       "keyPoint": "대류권 온도 역전: 찬 공기(아래) + 따뜻한 공기(위) / 강우 감쇠 > 안개·눈 감쇠",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-midterm-1"
     },
     {
       "id": "drill-063",
@@ -1965,7 +2027,8 @@
       "explanation": "eLoran 펄스 신호는 미국 9th pulse·유럽 Euro-fix로 구분되며 진폭 변조가 아닌 시간 변조(32개 상태 = 2⁵ → 5bit)와 TOA 기반을 사용한다.",
       "trapPoint": "공식 1: 속성 치환",
       "keyPoint": "eLoran: 9th pulse(미국) vs Euro-fix(유럽), 시간 변조(32 = 2⁵ → 5bit), TOA 기반",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-midterm-1"
     },
     {
       "id": "drill-064",
@@ -1975,7 +2038,8 @@
       "answer": "O",
       "explanation": "전리층은 야간 재결합으로 하층이 소멸하며, 밀도가 높은 하부 D·E층에서는 전파 흡수가 크게 발생한다.",
       "keyPoint": "전리층: 야간 재결합 → 하층 소멸 / 밀도 높은 D·E층 → 전파 흡수 큼",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-midterm-1"
     },
     {
       "id": "drill-065",
@@ -2011,7 +2075,8 @@
       "explanation": "지오이드 기준점은 지구 질량중심과 일치하고, 전파 수평선은 초굴절/아굴절 조건에 따라 거리가 변동하며, 레이더 방해현상(해면반사·다중반사·최소탐지거리 한계·비·구름 방해 제거 원리)을 구분해야 한다.",
       "trapPoint": "공식 1: 속성 치환",
       "keyPoint": "기준점=지구 질량중심 / 초굴절·아굴절 거리 변동 / 레이더 방해현상 4종 구분",
-      "diagramId": null
+      "diagramId": null,
+      "noteId": "note-midterm-1"
     }
   ],
   "examQuestions": [
