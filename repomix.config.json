@@ -1,0 +1,52 @@
+{
+  "output": {
+    "filePath": "repomix-output.xml",
+    "style": "xml",
+    "removeComments": false,
+    "removeEmptyLines": false,
+    "showLineNumbers": false
+  },
+  "ignore": {
+    "useGitignore": true,
+    "useDefaultPatterns": true,
+    "customPatterns": [
+      ".env*",
+      "node_modules/**",
+      ".git/**",
+      "dist/**",
+      "build/**",
+      "out/**",
+      "coverage/**",
+      "repomix-output*",
+      "**/*.png",
+      "**/*.jpg",
+      "**/*.jpeg",
+      "**/*.gif",
+      "**/*.webp",
+      "**/*.ico",
+      "**/*.bmp",
+      "**/*.tiff",
+      "**/*.psd",
+      "**/*.mp4",
+      "**/*.mov",
+      "**/*.webm",
+      "**/*.mp3",
+      "**/*.wav",
+      "**/*.pdf",
+      "**/*.zip",
+      "**/*.tar",
+      "**/*.gz",
+      "**/*.7z",
+      "**/*.woff",
+      "**/*.woff2",
+      "**/*.ttf",
+      "**/*.otf",
+      "**/*.eot",
+      "**/*.exe",
+      "**/*.dll",
+      "**/*.bin",
+      "**/*.db",
+      "**/*.sqlite*"
+    ]
+  }
+}

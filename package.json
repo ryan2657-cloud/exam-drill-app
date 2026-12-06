@@ -1,0 +1,11 @@
+{
+  "name": "golden-app-template",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lightweight starter template for new apps with zero runtime dependencies.",
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "bundle:full": "npx -y repomix",
+    "bundle:diff": "node scripts/bundle-diff.mjs"
+  }
+}
