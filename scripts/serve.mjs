@@ -1,22 +1,20 @@
-import { exec } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.resolve(__dirname, '..', 'public');
 const HOST = '127.0.0.1';
-const BASE_PORT = Number(process.env.PORT) || 4173;
-const MAX_PORT_TRIES = 50;
-const SHOULD_OPEN = process.argv.includes('--open');
+const PREFERRED_PORT = 4173;
+const MAX_PORT_TRIES = 20;
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
-  '.js': 'application/javascript; charset=utf-8',
-  '.mjs': 'application/javascript; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
@@ -27,19 +25,11 @@ const MIME_TYPES = {
 
 function createStaticServer() {
   return http.createServer((req, res) => {
-    const rawUrl = (req.url || '/').split('?')[0];
-    let decodedPath = '/';
-    try {
-      decodedPath = decodeURIComponent(rawUrl);
-    } catch {
-      res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
-      res.end('Bad Request');
-      return;
-    }
+    const urlObj = new URL(req.url || '/', `http://${HOST}`);
+    let pathname = decodeURIComponent(urlObj.pathname);
+    if (pathname === '/') pathname = '/index.html';
 
-    const relativePath = decodedPath === '/' ? 'index.html' : decodedPath.replace(/^\/+/, '');
-    const filePath = path.resolve(PUBLIC_DIR, relativePath);
-
+    const filePath = path.resolve(PUBLIC_DIR, `.${pathname}`);
     if (!filePath.startsWith(PUBLIC_DIR) || !fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
       res.end('Not Found');
@@ -57,49 +47,41 @@ function createStaticServer() {
 
 function openBrowser(url) {
   if (process.platform === 'win32') {
-    exec(`cmd /c start "" "${url}"`);
+    spawn('cmd', ['/c', 'start', '', url], { detached: true, stdio: 'ignore' }).unref();
   } else if (process.platform === 'darwin') {
-    exec(`open "${url}"`);
+    spawn('open', [url], { detached: true, stdio: 'ignore' }).unref();
   } else {
-    exec(`xdg-open "${url}"`);
+    spawn('xdg-open', [url], { detached: true, stdio: 'ignore' }).unref();
   }
 }
 
-function startListening(server, port, attempt = 0) {
-  const onError = (err) => {
-    server.removeListener('listening', onListening);
-    if (err.code === 'EADDRINUSE') {
-      if (attempt < MAX_PORT_TRIES) {
-        startListening(server, port + 1, attempt + 1);
-      } else {
-        startListening(server, 0, attempt + 1);
-      }
+function startServer(port, attempt = 0) {
+  const server = createStaticServer();
+  const shouldOpen = !process.argv.includes('--no-open');
+
+  server.once('error', (err) => {
+    if (err.code === 'EADDRINUSE' && attempt < MAX_PORT_TRIES) {
+      const nextPort = attempt + 1 < MAX_PORT_TRIES ? port + 1 : 0;
+      startServer(nextPort, attempt + 1);
       return;
     }
-    console.error('[serve] 서버 실행 실패:', err.message);
+    console.error(`[serve] 서버 시작 실패: ${err.message}`);
     process.exit(1);
-  };
+  });
 
-  const onListening = () => {
-    server.removeListener('error', onError);
+  server.listen(port, HOST, () => {
     const addr = server.address();
-    const actualPort = typeof addr === 'object' && addr ? addr.port : port;
-    const url = `http://${HOST}:${actualPort}`;
-    console.log('');
-    console.log('===============================================');
-    console.log(`  시험 대비 드릴 앱 실행 중: ${url}`);
+    const activePort = typeof addr === 'object' && addr ? addr.port : port;
+    const url = `http://${HOST}:${activePort}`;
+    console.log('====================================================');
+    console.log('  시험 대비 개념·실전 드릴 앱이 실행 중입니다.');
+    console.log(`  주소: ${url}`);
     console.log('  종료하려면 이 창을 닫거나 Ctrl+C를 누르세요.');
-    console.log('===============================================');
-    console.log('');
-    if (SHOULD_OPEN) {
+    console.log('====================================================');
+    if (shouldOpen) {
       openBrowser(url);
     }
-  };
-
-  server.once('error', onError);
-  server.once('listening', onListening);
-  server.listen(port, HOST);
+  });
 }
 
-const server = createStaticServer();
-startListening(server, BASE_PORT);
+startServer(PREFERRED_PORT);
