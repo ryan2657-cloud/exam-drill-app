@@ -75,7 +75,9 @@ export function createDiagramCardElement(diagram, chapterLabel = '') {
   title.textContent = diagram.title || '필수 도표';
   card.appendChild(title);
 
-  const svgMarkup = getDiagramSvgMarkup(diagram.id);
+  const svgMarkup =
+    (typeof diagram.svgCode === 'string' && diagram.svgCode.trim()) ||
+    getDiagramSvgMarkup(diagram.id);
   if (svgMarkup) {
     const svgWrap = document.createElement('div');
     svgWrap.className = 'diagram-svg-wrap';

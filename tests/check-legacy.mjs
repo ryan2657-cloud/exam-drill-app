@@ -82,12 +82,82 @@ function testDataLoadersAndQuizEngine() {
   const subjectData = normalizeSubjectData(subjectRaw);
   assert.equal(subjectData.chapters.length, 7);
   assert.equal(subjectData.diagrams.length, 4);
-  assert.equal(subjectData.conceptQuestions.length, 52);
-  assert.equal(subjectData.examQuestions.length, 54);
+  assert.equal(subjectData.studyNotes.length, 17);
+  assert.equal(subjectData.conceptQuestions.length, 61);
+  assert.equal(subjectData.examQuestions.length, 59);
+
+  // studyNotes 미포함 타 과목 JSON 폴백 방어 검증
+  const withoutNotes = normalizeSubjectData({
+    schemaVersion: 1,
+    subjectId: 'other-subject',
+    title: '타 과목 샘플',
+    chapters: [{ id: 'c1', title: '1장' }],
+    diagrams: [],
+    conceptQuestions: [],
+    examQuestions: [],
+  });
+  assert.deepEqual(withoutNotes.studyNotes, []);
+
+  // 참조 무결성 검증 (chapterId, diagramId, 고유 ID, CAS 용어 통일)
+  const chapterIdSet = new Set(subjectData.chapters.map((c) => c.id));
+  const diagramIdSet = new Set(subjectData.diagrams.map((d) => d.id));
+
+  for (const diagram of subjectData.diagrams) {
+    assert.ok(chapterIdSet.has(diagram.chapterId), `Invalid diagram chapterId: ${diagram.id}`);
+  }
+
+  const noteIds = new Set();
+  for (const note of subjectData.studyNotes) {
+    assert.ok(!noteIds.has(note.id), `Duplicate studyNote id: ${note.id}`);
+    noteIds.add(note.id);
+    assert.ok(chapterIdSet.has(note.chapterId), `Invalid studyNote chapterId: ${note.id}`);
+    if (note.diagramId !== null) {
+      assert.ok(diagramIdSet.has(note.diagramId), `Invalid studyNote diagramId: ${note.id} -> ${note.diagramId}`);
+    }
+  }
+
+  const questionIds = new Set();
+  for (const q of [...subjectData.conceptQuestions, ...subjectData.examQuestions]) {
+    assert.ok(!questionIds.has(q.id), `Duplicate question id: ${q.id}`);
+    questionIds.add(q.id);
+    assert.ok(chapterIdSet.has(q.chapterId), `Invalid question chapterId: ${q.id}`);
+    if (q.diagramId !== null && q.diagramId !== undefined) {
+      assert.ok(diagramIdSet.has(q.diagramId), `Invalid question diagramId: ${q.id} -> ${q.diagramId}`);
+    }
+    if (q.type === 'ox') {
+      assert.ok(q.answer === 'O' || q.answer === 'X', `Invalid OX answer: ${q.id}`);
+    } else if (q.type === 'single_choice' || q.type === 'single_negative') {
+      const correctCount = q.choices.filter((c) => c.isCorrect === true).length;
+      assert.equal(correctCount, 1, `Expected 1 correct choice for ${q.id}, got ${correctCount}`);
+    } else if (q.type === 'multi_correct') {
+      const correctCount = q.choices.filter((c) => c.isCorrect === true).length;
+      const match = String(q.prompt).match(/정답\s*(\d+)개/);
+      assert.ok(match, `Missing (정답 N개) marker in prompt for ${q.id}`);
+      assert.equal(
+        Number(match[1]),
+        correctCount,
+        `Prompt answer count (${match[1]}) != isCorrect count (${correctCount}) for ${q.id}`
+      );
+    }
+  }
+
+  // multi_correct 3개 정답형 비율(8~10개), midterm 균형, CAS 용어 통일 검증
+  const threeAnswerMulti = subjectData.examQuestions.filter(
+    (q) => q.type === 'multi_correct' && q.choices.filter((c) => c.isCorrect).length === 3
+  );
+  assert.ok(threeAnswerMulti.length >= 8 && threeAnswerMulti.length <= 10, `Expected 8~10 3-answer multi_correct, got ${threeAnswerMulti.length}`);
+
+  const midtermSingleNeg = subjectData.examQuestions.filter(
+    (q) => q.chapterId === 'midterm' && q.type === 'single_negative'
+  );
+  assert.ok(midtermSingleNeg.length >= 1, 'Expected at least 1 single_negative question in midterm');
+
+  const rawJsonString = JSON.stringify(subjectRaw);
+  assert.equal(rawJsonString.includes('상업 인증'), false, 'Legacy term "상업 인증" must be unified to "상업용 초정밀 서비스(CAS)"');
 
   // 단원 필터링 검증
   const ch09And10 = filterQuestionsByChapters(subjectData.examQuestions, ['ch09', 'ch10']);
-  assert.equal(ch09And10.length, 17);
+  assert.equal(ch09And10.length, 18);
 
   // 셔플 불변성 검증
   const originalIds = subjectData.chapters.map((c) => c.id);
@@ -114,14 +184,24 @@ function testDataLoadersAndQuizEngine() {
   assert.equal(fullPaper.filter((q) => q.type === 'multi_correct').length, 12);
   assert.equal(fullPaper.filter((q) => q.type === 'single_negative').length, 8);
 
-  // 채점 규칙 검증: multi_correct 부분 점수 없음
-  const multiQ = subjectData.examQuestions.find((q) => q.type === 'multi_correct');
+  // 채점 규칙 검증: multi_correct (정답 2개형 & 정답 3개형 모두 부분 점수 없음)
+  const multiQ = subjectData.examQuestions.find(
+    (q) => q.type === 'multi_correct' && q.choices.filter((c) => c.isCorrect).length === 2
+  );
   const multiCorrectIds = multiQ.choices.filter((c) => c.isCorrect).map((c) => c.id);
   const multiWrongId = multiQ.choices.find((c) => !c.isCorrect).id;
   assert.equal(multiCorrectIds.length, 2);
   assert.equal(gradeQuestion(multiQ, multiCorrectIds).isCorrect, true);
   assert.equal(gradeQuestion(multiQ, [multiCorrectIds[0]]).isCorrect, false);
   assert.equal(gradeQuestion(multiQ, [...multiCorrectIds, multiWrongId]).isCorrect, false);
+
+  const multi3Q = threeAnswerMulti[0];
+  const multi3CorrectIds = multi3Q.choices.filter((c) => c.isCorrect).map((c) => c.id);
+  const multi3WrongId = multi3Q.choices.find((c) => !c.isCorrect).id;
+  assert.equal(multi3CorrectIds.length, 3);
+  assert.equal(gradeQuestion(multi3Q, multi3CorrectIds).isCorrect, true);
+  assert.equal(gradeQuestion(multi3Q, multi3CorrectIds.slice(0, 2)).isCorrect, false);
+  assert.equal(gradeQuestion(multi3Q, [...multi3CorrectIds, multi3WrongId]).isCorrect, false);
 
   // 채점 규칙 검증: single_negative 단일 정답
   const singleQ = subjectData.examQuestions.find((q) => q.type === 'single_negative');

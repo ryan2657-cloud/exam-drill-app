@@ -73,12 +73,45 @@ export function normalizeSubjectData(raw) {
         }))
     : [];
 
+  const studyNotes = Array.isArray(raw.studyNotes)
+    ? raw.studyNotes
+        .filter((note) => isPlainObject(note) && typeof note.id === 'string' && note.id.trim())
+        .map((note) => ({
+          id: note.id.trim(),
+          chapterId: typeof note.chapterId === 'string' ? note.chapterId.trim() : '',
+          title: typeof note.title === 'string' ? note.title.trim() : '',
+          summary: typeof note.summary === 'string' ? note.summary.trim() : '',
+          keyFacts: Array.isArray(note.keyFacts)
+            ? note.keyFacts.filter((item) => typeof item === 'string' && item.trim())
+            : [],
+          comparisonTable:
+            isPlainObject(note.comparisonTable) &&
+            Array.isArray(note.comparisonTable.headers) &&
+            Array.isArray(note.comparisonTable.rows)
+              ? {
+                  headers: note.comparisonTable.headers.map((header) => String(header ?? '')),
+                  rows: note.comparisonTable.rows
+                    .filter(Array.isArray)
+                    .map((row) => row.map((cell) => String(cell ?? ''))),
+                }
+              : null,
+          examTraps: Array.isArray(note.examTraps)
+            ? note.examTraps.filter((item) => typeof item === 'string' && item.trim())
+            : [],
+          diagramId:
+            typeof note.diagramId === 'string' && note.diagramId.trim()
+              ? note.diagramId.trim()
+              : null,
+        }))
+    : [];
+
   return {
     schemaVersion: typeof raw.schemaVersion === 'number' ? raw.schemaVersion : 1,
     subjectId: typeof raw.subjectId === 'string' ? raw.subjectId.trim() : '',
     title: typeof raw.title === 'string' ? raw.title.trim() : '',
     chapters,
     diagrams: Array.isArray(raw.diagrams) ? raw.diagrams.filter(isPlainObject) : [],
+    studyNotes,
     conceptQuestions: Array.isArray(raw.conceptQuestions) ? raw.conceptQuestions.filter(isPlainObject) : [],
     examQuestions: Array.isArray(raw.examQuestions) ? raw.examQuestions.filter(isPlainObject) : [],
   };

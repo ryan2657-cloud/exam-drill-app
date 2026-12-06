@@ -34,7 +34,7 @@
         <div class="card-header">
           <div>
             <h2 id="chapter-filter-heading">단원별 학습 범위 필터</h2>
-            <p class="muted">원하는 단원만 체크하여 개념 드릴과 실전 모의고사 범위를 지정하세요.</p>
+            <p class="muted">원하는 단원만 체크하여 핵심 개념 정리, 개념 드릴, 실전 모의고사 범위를 지정하세요.</p>
           </div>
           <div class="filter-actions">
             <button type="button" id="select-all-btn" class="btn btn-secondary">전체 선택</button>
@@ -76,6 +76,15 @@
           class="mode-tab is-active"
           role="tab"
           aria-selected="true"
+          data-mode="notes"
+        >
+          0단계 · 핵심 개념 정리
+        </button>
+        <button
+          type="button"
+          class="mode-tab"
+          role="tab"
+          aria-selected="false"
           data-mode="concept"
         >
           1단계 · 개념 암기 드릴
@@ -110,8 +119,23 @@
         </button>
       </nav>
 
+      <!-- 0단계: 핵심 개념 정리 -->
+      <section id="stage-notes" class="card stage-panel" aria-labelledby="notes-heading">
+        <div class="card-header">
+          <div>
+            <h2 id="notes-heading">0단계 · 핵심 개념 정리</h2>
+            <p class="muted">문제 풀이 전 단원별 핵심 흐름, 비교표, 시험 단골 함정 포인트를 먼저 익히세요.</p>
+          </div>
+          <div class="filter-actions">
+            <button type="button" id="notes-expand-all-btn" class="btn btn-secondary">모두 펼치기</button>
+            <button type="button" id="notes-collapse-all-btn" class="btn btn-ghost">모두 접기</button>
+          </div>
+        </div>
+        <div id="notes-body"></div>
+      </section>
+
       <!-- 1단계: 개념 암기 드릴 -->
-      <section id="stage-concept" class="card stage-panel" aria-labelledby="concept-heading">
+      <section id="stage-concept" class="card stage-panel" aria-labelledby="concept-heading" hidden>
         <div class="card-header">
           <div>
             <h2 id="concept-heading">1단계 · 개념 암기 드릴</h2>
@@ -178,6 +202,15 @@
         <button type="button" id="diagram-modal-close" class="btn btn-ghost" aria-label="닫기">닫기</button>
       </div>
       <div id="diagram-modal-body" class="modal-body"></div>
+    </dialog>
+
+    <!-- 문항 내 관련 개념 빠른 열람 모달 -->
+    <dialog id="note-modal" class="diagram-modal note-modal" aria-labelledby="note-modal-title">
+      <div class="modal-header">
+        <h3 id="note-modal-title">관련 핵심 개념</h3>
+        <button type="button" id="note-modal-close" class="btn btn-ghost" aria-label="닫기">닫기</button>
+      </div>
+      <div id="note-modal-body" class="modal-body"></div>
     </dialog>
 
     <script type="module" src="./js/app.js"></script>

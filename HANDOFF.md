@@ -2,15 +2,15 @@
 # HANDOFF
 
 ## 현재 목표
-- 다과목 시험 대비 개념·실전 드릴 정적 웹앱 완성 및 멀티 기기 배포
+- 위성항법 0단계 핵심 개념 정리 신설 및 데이터 품질 고도화 완료
 
 ## 완료 항목
-- 위성항법 106문항 스키마 무결성 점검 완료 및 `앱실행.bat`·`scripts/serve.mjs` 구축
-- 모바일/타 기기 접속·설치용 PWA(`manifest.webmanifest`, `sw.js`, `icon.svg`) 및 GitHub Pages 자동 배포(`.github/workflows/pages.yml`) 추가
-- `npm run check` 통과
+- 기본 진입 탭 `0단계 · 핵심 개념 정리`(단원 필터 연동·비교표·함정 콜아웃·도표 인라인 토글·단원 드릴 바로가기) 및 1단계 `[관련 개념 보기]` 모달 구현 (`studyNotes` 폴백 포함)
+- `satellite-nav.json`에 `studyNotes` 17개 삽입, 누락 개념 5대 영역 보강(개념 61 · 실전 59), 복수정답 3개형 10문항·길이 편향 완화·`상업용 초정밀 서비스(CAS)` 통일·`midterm` 단일부정 2문항 추가
+- `tests/check-legacy.mjs` 전수 무결성 검증 확장 및 `npm run check` 통과
 
 ## 진행 중·막힌 점
-- GitHub 저장소 Settings → Pages → Source를 `GitHub Actions`로 1회 선택하면 영구 URL 활성화
+- 없음
 
 ## 다음 1순위 작업
-- 사용자 실사용 피드백 반영 또는 타 과목 JSON 데이터 추가 확장
+- 사용자 화면 검수 후 피드백 반영 또는 신규 과목 JSON 추가
