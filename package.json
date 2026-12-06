@@ -1,9 +1,9 @@
 {
-  "name": "golden-app-template",
-  "version": "0.1.0",
+  "name": "exam-drill-app",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Lightweight starter template for new apps with zero runtime dependencies.",
+  "description": "Zero-dependency multi-subject exam study and mock quiz static web app.",
   "scripts": {
     "check": "node scripts/check.mjs",
     "bundle:full": "npx -y repomix",

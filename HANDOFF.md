@@ -2,15 +2,15 @@
 # HANDOFF
 
 ## 현재 목표
-- 0단계 자연스러운 타이포그래피·빨간 글씨 함정 강조 및 다크 모드 색조 조화 완성
+- SPEC.md 최신화 및 프로젝트 주요 문서(README, BACKLOG, HANDOFF, 규칙·메타) 정합성 점검 완료
 
 ## 완료 항목
-- 함정 카드의 취소선·빨간 테두리·네모칸 제거 → 순수 빨간 글씨(`.hl-trap-wrong`) 단독 강조로 정리
-- 필수 암기 포인트의 `✓` 표시 전부 제거, `부주제:` 인라인 볼드(`.fact-subhead`) 적용, 밑줄 영역의 파란 색 변경 제거(`.hl-underline` 중립 밑줄)
-- 다크 모드 팔레트를 차분한 차콜-슬레이트 톤으로 전면 재정비, 캐시 버전 `20261206-10`(`sw.js` `v10`) 갱신 및 `npm run check` 통과
+- SPEC.md 전면 최신화: 0~3단계·필수 도표·통합 검색·다크 모드·PWA·GitHub Pages·AI 음성 인강, 전체 JSON/localStorage 스키마, 위성항법 1차 데이터 현황(19/65/62/4) 및 검증 규칙 반영
+- 템플릿 잔재 정리: README.md 프로젝트 안내서 작성, BACKLOG.md 실태 반영, package.json 프로젝트명(`exam-drill-app`)·설명 정비
+- `.agents` 규칙·스킬 및 GitHub Actions(`ci.yml`, `pages.yml`)·캐시 버전(`v10`) 이상 없음 확인 및 `npm run check` 통과
 
 ## 진행 중·막힌 점
-- 없음
+- 로컬 작업트리에 미커밋 상태의 AI 인강 개편본(`public/lecture.html`, `public/data/lecture-scripts.json`, `public/audio/lecture/`, `scripts/generate-lecture-audio.py`)이 남아 있으며 이번 문서 커밋에는 포함하지 않고 보존함
 
 ## 다음 1순위 작업
-- 사용자 실사용 피드백 반영 또는 신규 과목 추가
+- 로컬 AI 인강 개편본 화면·음성 최종 확인 후 커밋/배포 동기화 또는 신규 과목 추가
