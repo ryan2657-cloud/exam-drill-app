@@ -406,6 +406,37 @@ body {
   color: var(--warning);
 }
 
+.hint-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--warning-border);
+  background: var(--warning-bg);
+  color: var(--warning);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 0.12s ease;
+}
+
+.hint-btn:hover {
+  filter: brightness(0.95);
+}
+
+.hint-btn.is-used {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #92400e;
+}
+
+.note-modal-footer {
+  margin-top: 14px;
+  display: flex;
+  justify-content: flex-end;
+}
+
 .question-prompt {
   margin: 0 0 14px;
   font-size: 1.03rem;

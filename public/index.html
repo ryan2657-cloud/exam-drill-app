@@ -63,8 +63,8 @@
             <dd id="stat-exams">0문항</dd>
           </div>
           <div class="stat-item">
-            <dt>저장된 오답 · 북마크</dt>
-            <dd id="stat-saved">오답 0 · 북마크 0</dd>
+            <dt>저장된 오답 · 북마크 · 힌트</dt>
+            <dd id="stat-saved">오답 0 · 북마크 0 · 힌트 0</dd>
           </div>
         </dl>
         <p id="exam-config-note" class="muted exam-note"></p>
@@ -105,7 +105,7 @@
           aria-selected="false"
           data-mode="review"
         >
-          3단계 · 오답 · 북마크 복습
+          3단계 · 오답 · 북마크 · 힌트
           <span id="review-badge" class="tab-badge">0</span>
         </button>
         <button
@@ -155,21 +155,29 @@
         <div class="card-header">
           <div>
             <h2 id="exam-heading">2단계 · 실전 변형 모의고사</h2>
-            <p class="muted">매 회차 선지가 무작위로 셔플됩니다. 복수정답형은 모든 정답을 정확히 선택해야 정답 처리됩니다.</p>
+            <p class="muted">실전과 동일하게 복수정답 개수는 기본 숨김 처리됩니다. 막힐 때 힌트를 누르면 해당 개념이 열리고 3단계 힌트 복습에 자동 저장됩니다.</p>
           </div>
           <div class="filter-actions">
+            <button
+              type="button"
+              id="toggle-multi-count-btn"
+              class="btn btn-ghost"
+              aria-pressed="false"
+            >
+              정답 개수 표시: OFF
+            </button>
             <button type="button" id="new-exam-btn" class="btn btn-secondary">새 모의고사 생성</button>
           </div>
         </div>
         <div id="exam-body"></div>
       </section>
 
-      <!-- 3단계: 오답 · 북마크 집중 복습 -->
+      <!-- 3단계: 오답 · 북마크 · 힌트 집중 복습 -->
       <section id="stage-review" class="card stage-panel" aria-labelledby="review-heading" hidden>
         <div class="card-header">
           <div>
-            <h2 id="review-heading">3단계 · 오답 · 북마크 집중 복습</h2>
-            <p class="muted">틀린 문항을 다시 풀어 정답을 맞히면 오답 목록에서 해제할 수 있습니다.</p>
+            <h2 id="review-heading">3단계 · 오답 · 북마크 · 힌트 집중 복습</h2>
+            <p class="muted">틀린 문항이나 힌트를 본 문항을 다시 풀어 정답을 맞히면 해당 목록에서 해제할 수 있습니다.</p>
           </div>
           <div class="sub-filter-group" role="group" aria-label="복습 대상 필터">
             <button type="button" class="chip-btn is-active" data-review-filter="wrong">
@@ -177,6 +185,9 @@
             </button>
             <button type="button" class="chip-btn" data-review-filter="bookmark">
               북마크 (<span id="review-bookmark-count">0</span>)
+            </button>
+            <button type="button" class="chip-btn" data-review-filter="hint">
+              힌트 (<span id="review-hint-count">0</span>)
             </button>
           </div>
         </div>

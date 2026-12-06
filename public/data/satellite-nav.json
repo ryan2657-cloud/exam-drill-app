@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "subjectId": "satellite-nav-2026",
   "title": "위성항법 기말고사",
-  "description": "9~13, 15장 전수 개념 + 중간고사 고오답률 Top 5 변형 (복수정답 60% / 단일부정 40% / 6대 오답 공식 적용)",
+  "description": "9~13, 15장 전수 개념 + 중간고사 고오답률 Top 8 변형 (복수정답 60% / 단일부정 40% / 6대 오답 공식 적용)",
   "chapters": [
     {
       "id": "ch09",
@@ -30,7 +30,7 @@
     },
     {
       "id": "midterm",
-      "title": "[별첨] 중간고사 고오답률 Top 5 연계 변형"
+      "title": "[별첨] 중간고사 고오답률 Top 8 연계 변형"
     }
   ],
   "diagrams": [
@@ -101,7 +101,7 @@
           ],
           [
             "MEO (중궤도)",
-            "2,000~20,000 km / 약 12시간(GPS 기준)",
+            "2,000~20,000 km대 (GPS 약 20,200 km) / 약 12시간",
             "GPS 등 글로벌 항법위성의 주 운용 궤도"
           ],
           [
@@ -467,7 +467,7 @@
             "QZSS (일본)",
             "아태 지역 / QZO 3 + GEO 1",
             "CDMA",
-            "GPS 보완",
+            "일본 특화 측지계 (GPS 호환)",
             "비대칭 8자 궤도(도심 고앙각)"
           ]
         ]
@@ -647,19 +647,24 @@
     {
       "id": "note-midterm-1",
       "chapterId": "midterm",
-      "title": "중간고사 고오답률 Top 5 핵심 정리 (기말 연계)",
-      "summary": "중간고사에서 절반 이상의 학생이 틀렸던 5대 핵심 개념입니다. 교수님의 출제 스타일상 기말고사에서 GPS·DGPS 개념과 결합하거나 수치·방향을 살짝 비틀어 재출제될 가능성이 높으므로 확실히 짚고 넘어가야 합니다.",
+      "title": "중간고사 고오답률 Top 8 핵심 정리 (기말 연계)",
+      "summary": "중간고사에서 오답률이 높았던 8대 핵심 개념(Top 1~7 및 eLoran 특이 문항)입니다. 교수님의 출제 스타일상 기말고사에서 GPS·DGPS 개념과 결합하거나 수치·방향을 살짝 비틀어 재출제될 가능성이 높으므로 확실히 짚고 넘어가야 합니다.",
       "keyFacts": [
         "Top 1. Differential eLoran: 보정 데이터를 별도 전파로 보내지 않고 기존 LORAN 펄스에 포함 전송. 사용자 수신기 내부 지연(Receiver delay)은 비공통 오차이므로 보정 대상 제외",
-        "Top 2. 지오이드 & WGS-84: 지구는 자전 원심력으로 적도직경 > 남북직경인 회전타원체. 중력 방향은 지오이드면에 수직일 뿐 '항상 지구 중심'을 향하지 않음",
-        "Top 3. 전리층 반사: 대류권이 아닌 상층 대기(전리층)가 태양 복사로 이온화됨. 저주파는 낮은 고도에서 반사되고, 고주파는 더 높은 고도에서 반사되거나 투과함",
+        "Top 2. 지오이드 & WGS-84: 적도직경 > 남북직경인 회전타원체. 기준점은 지구 질량중심과 일치하며, 중력 방향은 지오이드면에 수직일 뿐 '항상 지구 중심'을 향하지 않음",
+        "Top 3. 전리층 반사: 대류권이 아닌 상층 대기가 태양 복사로 이온화됨. 야간에는 재결합으로 하층이 소멸하고 밀도 높은 D·E층에서 전파 흡수가 큼. 고주파는 더 높은 고도에서 반사·투과",
         "Top 4. 펄스-도플러 레이더: 물체가 접근하면 반사파 파장 압축·주파수 증가 → 시간 축 물리량인 PRT(펄스 반복 주기)와 PW(펄스폭)가 모두 감소 (멀어지면 모두 증가)",
-        "Top 5. 전파 수평선 거리: D = 3.79√h → 안테나 높이(h)가 아니라 '√h'에 비례 (높이 4배 → 거리 2배). 대기 굴절 때문에 전파 수평선이 가시광선 수평선보다 더 김"
+        "Top 5. 전파 수평선 거리: D = 3.79√h (√h 비례, 높이 4배 → 거리 2배). 대기 굴절로 가시광선 수평선보다 길며, 초굴절/아굴절 조건에 따라 도달 거리가 변동",
+        "Top 6. 대류권 전파: 온도 역전 시 찬 공기가 아래·따뜻한 공기가 위에 위치하며, 안개·눈보다 강우에 의한 전파 감쇠가 큼",
+        "Top 7. 레이더 영상 방해현상: 해면반사, 다중반사, 최소탐지거리 한계, 비·구름 방해 제거 원리 구분",
+        "Top 8(특이). eLoran 펄스 신호: 9th pulse(미국) vs Euro-fix(유럽), 진폭 변조가 아닌 시간 변조(32개 상태 = 2⁵ → 5bit), TOA 기반"
       ],
       "comparisonTable": null,
       "examTraps": [
         "Differential eLoran 보정치를 '별도 전용 전파'로 보낸다고 속이는 함정 주의.",
-        "물체 접근 시 파장이 압축되면서 PRT·PW가 '증가'한다고 속이는 방향 역전 주의 (모두 감소)."
+        "물체 접근 시 파장이 압축되면서 PRT·PW가 '증가'한다고 속이는 방향 역전 주의 (모두 감소).",
+        "온도 역전 시 따뜻한 공기가 아래라고 뒤집거나, 강우보다 안개·눈 감쇠가 크다고 속이는 선지 주의.",
+        "eLoran 펄스 변조를 진폭 변조로 치환하거나 32개 상태의 비트 수(2⁵ → 5bit)를 틀리게 제시하는 함정 주의."
       ],
       "diagramId": null
     }
@@ -1915,6 +1920,98 @@
       "explanation": "소나(SONAR)는 수중에서 파장이 짧아 높은 지향성을 갖는 장점이 있으나, 해면·해저 반사 다중경로 및 음속 수직 변화로 전달속도와 경로가 불안정하다.",
       "keyPoint": "소나(SONAR): 짧은 파장 → 높은 지향성 / 다중경로 → 전달속도·경로 불안정",
       "diagramId": "diag-sofar-axis"
+    },
+    {
+      "id": "drill-062",
+      "chapterId": "midterm",
+      "type": "ox",
+      "prompt": "대류권에서 온도 역전이 발생하면 찬 공기가 아래·따뜻한 공기가 위에 위치하며, 안개나 눈보다 강우에 의한 전파 감쇠가 더 크다.",
+      "answer": "O",
+      "explanation": "온도 역전은 하층에 찬 공기, 상층에 따뜻한 공기가 놓이는 현상이며 대류권 전파 감쇠는 안개·눈보다 강우(비)에 의한 영향이 훨씬 크다.",
+      "keyPoint": "대류권 온도 역전: 찬 공기(아래) + 따뜻한 공기(위) / 강우 감쇠 > 안개·눈 감쇠",
+      "diagramId": null
+    },
+    {
+      "id": "drill-063",
+      "chapterId": "midterm",
+      "type": "single_choice",
+      "prompt": "eLoran 펄스 신호의 지역 방식, 변조 원리 및 1심볼당 전송 비트 수로 옳은 것은?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "미국 9th pulse vs 유럽 Euro-fix, 진폭 변조가 아닌 시간 변조(32개 상태 = 2⁵ → 5bit), TOA 기반",
+          "isCorrect": true,
+          "rationale": "eLoran은 미국 9th pulse·유럽 Euro-fix 방식을 사용하며, 진폭이 아닌 시간 변조로 32개 상태(2⁵ = 5bit)를 표현하고 TOA 기반으로 측위한다."
+        },
+        {
+          "id": "b",
+          "text": "미국 Euro-fix vs 유럽 9th pulse, 시간 변조가 아닌 진폭 변조(32개 상태 = 2⁴ → 4bit), TDOA 전용",
+          "isCorrect": false,
+          "rationale": "미국이 9th pulse, 유럽이 Euro-fix이며 진폭 변조가 아니라 시간 변조이고 32 = 2⁵이므로 5bit이다."
+        },
+        {
+          "id": "c",
+          "text": "미국 9th pulse vs 유럽 Euro-fix, 주파수 변조(16개 상태 = 2⁴ → 4bit), 도플러 편이 기반",
+          "isCorrect": false,
+          "rationale": "eLoran은 시간 변조로 32개 상태(5bit)를 전송하며 TOA 기반이다."
+        },
+        {
+          "id": "d",
+          "text": "미국 Euro-fix vs 유럽 9th pulse, 진폭 변조(64개 상태 = 2⁶ → 6bit), 반송파 위상차 전용",
+          "isCorrect": false,
+          "rationale": "지역 방식, 변조 방식(시간 변조), 상태 수(32개 = 5bit) 모두 틀렸다."
+        }
+      ],
+      "explanation": "eLoran 펄스 신호는 미국 9th pulse·유럽 Euro-fix로 구분되며 진폭 변조가 아닌 시간 변조(32개 상태 = 2⁵ → 5bit)와 TOA 기반을 사용한다.",
+      "trapPoint": "공식 1: 속성 치환",
+      "keyPoint": "eLoran: 9th pulse(미국) vs Euro-fix(유럽), 시간 변조(32 = 2⁵ → 5bit), TOA 기반",
+      "diagramId": null
+    },
+    {
+      "id": "drill-064",
+      "chapterId": "midterm",
+      "type": "ox",
+      "prompt": "전리층은 야간에 태양 복사가 사라지면 재결합으로 하층이 소멸하며, 밀도가 높은 D·E층에서는 전파 흡수가 크게 일어난다.",
+      "answer": "O",
+      "explanation": "전리층은 야간 재결합으로 하층이 소멸하며, 밀도가 높은 하부 D·E층에서는 전파 흡수가 크게 발생한다.",
+      "keyPoint": "전리층: 야간 재결합 → 하층 소멸 / 밀도 높은 D·E층 → 전파 흡수 큼",
+      "diagramId": null
+    },
+    {
+      "id": "drill-065",
+      "chapterId": "midterm",
+      "type": "single_choice",
+      "prompt": "중간고사 기출 핵심인 지오이드 기준점, 전파 수평선 굴절 조건 및 레이더 영상 방해현상에 대한 설명으로 옳은 것은?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "지오이드·WGS-84 기준점은 지구 질량중심과 일치하며, 전파 수평선은 초굴절/아굴절 조건에 따라 도달 거리가 변동하고 레이더 방해현상은 해면반사·다중반사·최소탐지거리 한계·비·구름 방해 제거 원리로 구분된다.",
+          "isCorrect": true,
+          "rationale": "WGS-84 기준점은 지구 질량중심과 일치하고, 대기 초굴절/아굴절에 따라 전파 수평선 거리가 달라지며, 레이더 4대 방해현상 구분이 모두 정확하다."
+        },
+        {
+          "id": "b",
+          "text": "지오이드 기준점은 북극점 지표면에 고정되며, 전파 수평선은 대기 굴절 상태(초굴절/아굴절)와 무관하게 모든 기상 조건에서 항상 동일한 거리를 유지한다.",
+          "isCorrect": false,
+          "rationale": "기준점은 지구 질량중심과 일치하며, 전파 수평선 거리는 초굴절/아굴절 조건에 따라 변동한다."
+        },
+        {
+          "id": "c",
+          "text": "레이더의 해면반사와 비·구름 방해는 물리적 원리가 동일하므로 최소탐지거리 한계와 다중반사를 포함한 모든 방해현상이 단일 필터로 완전히 제거된다.",
+          "isCorrect": false,
+          "rationale": "해면반사, 다중반사, 최소탐지거리 한계, 비·구름 방해 제거 원리는 각각 발생 원인과 대응 원리가 다르다."
+        },
+        {
+          "id": "d",
+          "text": "대류권에서 아굴절이 발생하면 전파가 지표면 쪽으로 강하게 꺾여 전파 수평선 거리가 무한대로 연장되고 지오이드 중력 방향도 항상 지구 중심과 일치한다.",
+          "isCorrect": false,
+          "rationale": "초굴절 시 도달 거리가 늘어나고 아굴절 시 줄어들며, 중력 방향은 항상 지구 중심을 향하지 않는다."
+        }
+      ],
+      "explanation": "지오이드 기준점은 지구 질량중심과 일치하고, 전파 수평선은 초굴절/아굴절 조건에 따라 거리가 변동하며, 레이더 방해현상(해면반사·다중반사·최소탐지거리 한계·비·구름 방해 제거 원리)을 구분해야 한다.",
+      "trapPoint": "공식 1: 속성 치환",
+      "keyPoint": "기준점=지구 질량중심 / 초굴절·아굴절 거리 변동 / 레이더 방해현상 4종 구분",
+      "diagramId": null
     }
   ],
   "examQuestions": [
@@ -1922,7 +2019,7 @@
       "id": "exam-001",
       "chapterId": "ch09",
       "type": "multi_correct",
-      "prompt": "인공위성의 궤도 역학 및 우주속도에 관한 설명으로 옳은 것을 모두 고르시오. (정답 2개)",
+      "prompt": "인공위성의 궤도 역학 및 우주속도에 관한 설명으로 옳은 것을 모두 고르시오.",
       "diagramId": null,
       "choices": [
         {
@@ -1954,13 +2051,14 @@
           "trapTag": "공식 2: 방향·인과 역전"
         }
       ],
-      "summary": "제1우주속도는 약 7.9 km/s, 탈출속력은 √2배인 약 11.2 km/s이며, 고도가 높을수록 속력은 항상 느려지고 주기는 길어진다."
+      "summary": "제1우주속도는 약 7.9 km/s, 탈출속력은 √2배인 약 11.2 km/s이며, 고도가 높을수록 속력은 항상 느려지고 주기는 길어진다.",
+      "noteId": "note-ch09-1"
     },
     {
       "id": "exam-002",
       "chapterId": "ch09",
       "type": "multi_correct",
-      "prompt": "인공위성의 궤도별 분류(LEO, MEO, GEO, HEO)에 관한 설명으로 옳은 것을 모두 고르시오. (정답 3개)",
+      "prompt": "인공위성의 궤도별 분류(LEO, MEO, GEO, HEO)에 관한 설명으로 옳은 것을 모두 고르시오.",
       "diagramId": null,
       "choices": [
         {
@@ -1986,19 +2084,20 @@
         },
         {
           "id": "d",
-          "text": "중궤도(MEO)는 고도 2,000~20,000 km 구간으로, GPS 등 글로벌 항법위성의 주 운용 궤도이다.",
+          "text": "중궤도(MEO)는 고도 2,000~20,000 km대(GPS 약 20,200 km) 구간으로, GPS 등 글로벌 항법위성의 주 운용 궤도이다.",
           "isCorrect": true,
-          "rationale": "참. MEO는 2,000~20,000 km 구간이며 GPS·GLONASS·GALILEO 등 글로벌 항법위성의 주 운용 궤도이다.",
+          "rationale": "참. MEO는 2,000~20,000 km대(GPS 약 20,200 km) 구간이며 GPS·GLONASS·GALILEO 등 글로벌 항법위성의 주 운용 궤도이다.",
           "trapTag": null
         }
       ],
-      "summary": "GEO(36,000 km, 24시간, 고위도 앙각 곤란), LEO(200~2,000 km, 1,000 km 주기 1시간 45분), MEO(2,000~20,000 km, 항법위성 주 운용), HEO(원지점 고위도 배치)를 구분해야 한다."
+      "summary": "GEO(36,000 km, 24시간, 고위도 앙각 곤란), LEO(200~2,000 km, 1,000 km 주기 1시간 45분), MEO(2,000~20,000 km대, GPS 약 20,200 km), HEO(원지점 고위도 배치)를 구분해야 한다.",
+      "noteId": "note-ch09-1"
     },
     {
       "id": "exam-003",
       "chapterId": "ch09",
       "type": "multi_correct",
-      "prompt": "GNSS 체계 분류 및 한국형 위성항법시스템(KPS)에 관한 설명으로 옳은 것을 모두 고르시오. (정답 2개)",
+      "prompt": "GNSS 체계 분류 및 한국형 위성항법시스템(KPS)에 관한 설명으로 옳은 것을 모두 고르시오.",
       "diagramId": null,
       "choices": [
         {
@@ -2030,13 +2129,14 @@
           "trapTag": "공식 1: 속성 치환"
         }
       ],
-      "summary": "독립방식은 위성 신호 단독, 종속방식(DGNSS)은 지상 기준국 보정치 필수이며, KPS는 한반도 지역 특화 정지궤도(GEO) 3기 + 경사궤도(IGSO) 5기(총 8기) 혼합 구성이다."
+      "summary": "독립방식은 위성 신호 단독, 종속방식(DGNSS)은 지상 기준국 보정치 필수이며, KPS는 한반도 지역 특화 정지궤도(GEO) 3기 + 경사궤도(IGSO) 5기(총 8기) 혼합 구성이다.",
+      "noteId": "note-ch09-2"
     },
     {
       "id": "exam-004",
       "chapterId": "ch09",
       "type": "multi_correct",
-      "prompt": "GPS의 우주부문 구성과 반송파·신호 현대화에 관한 설명으로 옳은 것을 모두 고르시오. (정답 3개)",
+      "prompt": "GPS의 우주부문 구성과 반송파·신호 현대화에 관한 설명으로 옳은 것을 모두 고르시오.",
       "diagramId": null,
       "choices": [
         {
@@ -2068,13 +2168,14 @@
           "trapTag": null
         }
       ],
-      "summary": "GPS는 6궤도면·20,200 km·12시간 주기이며 L1(154f₀), L2(120f₀), L5(항공안전용) 및 L1/L2 공유 군용 M 코드를 운용하고 이중주파수로 1/f² 전리층 지연을 제거한다."
+      "summary": "GPS는 6궤도면·20,200 km·12시간 주기이며 L1(154f₀), L2(120f₀), L5(항공안전용) 및 L1/L2 공유 군용 M 코드를 운용하고 이중주파수로 1/f² 전리층 지연을 제거한다.",
+      "noteId": "note-ch09-3"
     },
     {
       "id": "exam-005",
       "chapterId": "ch09",
       "type": "multi_correct",
-      "prompt": "GPS 통제부문 구성과 SA(Selective Availability) 해제에 관한 설명으로 옳은 것을 모두 고르시오. (정답 2개)",
+      "prompt": "GPS 통제부문 구성과 SA(Selective Availability) 해제에 관한 설명으로 옳은 것을 모두 고르시오.",
       "diagramId": null,
       "choices": [
         {
@@ -2106,7 +2207,8 @@
           "trapTag": "공식 2: 방향·인과 역전"
         }
       ],
-      "summary": "통제부문은 MCS 1, GCS 3(명령 송신), MS 5(관찰)이며 2000년 5월 1일 SA(100 m) 해제로 민간 정밀도가 20~30 m로 향상되었다."
+      "summary": "통제부문은 MCS 1, GCS 3(명령 송신), MS 5(관찰)이며 2000년 5월 1일 SA(100 m) 해제로 민간 정밀도가 20~30 m로 향상되었다.",
+      "noteId": "note-ch09-3"
     },
     {
       "id": "exam-006",
@@ -2144,7 +2246,8 @@
           "trapTag": null
         }
       ],
-      "summary": "v = √(GM/r)이므로 고도 r이 증가하면 공전 속력은 감소하고 공전 주기는 증가한다."
+      "summary": "v = √(GM/r)이므로 고도 r이 증가하면 공전 속력은 감소하고 공전 주기는 증가한다.",
+      "noteId": "note-ch09-1"
     },
     {
       "id": "exam-007",
@@ -2182,7 +2285,8 @@
           "trapTag": "공식 2: 방향·인과 역전"
         }
       ],
-      "summary": "전리층 지연은 1/f²에 반비례하므로 주파수가 높을수록 지연이 작아진다."
+      "summary": "전리층 지연은 1/f²에 반비례하므로 주파수가 높을수록 지연이 작아진다.",
+      "noteId": "note-ch09-3"
     },
     {
       "id": "exam-008",
@@ -2220,13 +2324,14 @@
           "trapTag": null
         }
       ],
-      "summary": "적도 36,000 km·24시간은 정지궤도(GEO) 특성이고, GPS는 20,200 km·약 12시간 주기의 MEO 위성이다."
+      "summary": "적도 36,000 km·24시간은 정지궤도(GEO) 특성이고, GPS는 20,200 km·약 12시간 주기의 MEO 위성이다.",
+      "noteId": "note-ch09-3"
     },
     {
       "id": "exam-009",
       "chapterId": "ch10",
       "type": "multi_correct",
-      "prompt": "GPS의 위치 및 속도 결정 메커니즘에 관한 설명으로 옳은 것을 모두 고르시오. (정답 2개)",
+      "prompt": "GPS의 위치 및 속도 결정 메커니즘에 관한 설명으로 옳은 것을 모두 고르시오.",
       "diagramId": null,
       "choices": [
         {
@@ -2258,13 +2363,14 @@
           "trapTag": "공식 1: 속성 치환"
         }
       ],
-      "summary": "GPS는 수동적 삼변측량(최소 4위성), 속도 계측은 도플러 효과, 항법은 실시간 절대위치(단독측위), 측량은 상대위치(상대측위)이다."
+      "summary": "GPS는 수동적 삼변측량(최소 4위성), 속도 계측은 도플러 효과, 항법은 실시간 절대위치(단독측위), 측량은 상대위치(상대측위)이다.",
+      "noteId": "note-ch10-1"
     },
     {
       "id": "exam-010",
       "chapterId": "ch10",
       "type": "multi_correct",
-      "prompt": "BPSK 변조와 GPS 항법메시지 프레임 구조에 관한 설명으로 옳은 것을 모두 고르시오. (정답 3개)",
+      "prompt": "BPSK 변조와 GPS 항법메시지 프레임 구조에 관한 설명으로 옳은 것을 모두 고르시오.",
       "diagramId": "diag-bpsk",
       "choices": [
         {
@@ -2296,13 +2402,14 @@
           "trapTag": "공식 3: 배수·수치 뒤집기"
         }
       ],
-      "summary": "BPSK는 180° 위상 반전이며 50 bps → 1비트 20 ms, Subframe 6초, Frame 30초, Superframe 750초(12.5분)이다."
+      "summary": "BPSK는 180° 위상 반전이며 50 bps → 1비트 20 ms, Subframe 6초, Frame 30초, Superframe 750초(12.5분)이다.",
+      "noteId": "note-ch10-2"
     },
     {
       "id": "exam-011",
       "chapterId": "ch10",
       "type": "multi_correct",
-      "prompt": "GPS 항법메시지 Subframe별 수록 정보와 선형화·키네마틱 측위에 관한 설명으로 옳은 것을 모두 고르시오. (정답 2개)",
+      "prompt": "GPS 항법메시지 Subframe별 수록 정보와 선형화·키네마틱 측위에 관한 설명으로 옳은 것을 모두 고르시오.",
       "diagramId": null,
       "choices": [
         {
@@ -2334,13 +2441,14 @@
           "trapTag": "공식 3: 배수·수치 뒤집기"
         }
       ],
-      "summary": "SF 2·3은 Ephemeris, SF 4·5는 Almanac(750초 분할), 비선형 방정식은 Taylor 급수 선형화 반복 계산, 실시간 cm급은 RTK이다."
+      "summary": "SF 2·3은 Ephemeris, SF 4·5는 Almanac(750초 분할), 비선형 방정식은 Taylor 급수 선형화 반복 계산, 실시간 cm급은 RTK이다.",
+      "noteId": "note-ch10-2"
     },
     {
       "id": "exam-012",
       "chapterId": "ch10",
       "type": "multi_correct",
-      "prompt": "GPS 오차 요소의 크기와 발생 부문에 관한 설명으로 옳은 것을 모두 고르시오. (정답 2개)",
+      "prompt": "GPS 오차 요소의 크기와 발생 부문에 관한 설명으로 옳은 것을 모두 고르시오.",
       "diagramId": null,
       "choices": [
         {
@@ -2372,13 +2480,14 @@
           "trapTag": "공식 3: 배수·수치 뒤집기"
         }
       ],
-      "summary": "전리층 지연(4~5 m)이 단일 최대이며, 우주(시계 3 m, 궤도 4 m)·신호전파(전리층 4~5 m, 대류권 1~2 m)·이용자(다중경로 2.5 m, 잡음 1.5 m)의 최종 합성오차는 약 8 m이다."
+      "summary": "전리층 지연(4~5 m)이 단일 최대이며, 우주(시계 3 m, 궤도 4 m)·신호전파(전리층 4~5 m, 대류권 1~2 m)·이용자(다중경로 2.5 m, 잡음 1.5 m)의 최종 합성오차는 약 8 m이다.",
+      "noteId": "note-ch10-3"
     },
     {
       "id": "exam-013",
       "chapterId": "ch10",
       "type": "multi_correct",
-      "prompt": "DOP(정밀도 저하율)와 위성 기하학적 배치에 관한 설명으로 옳은 것을 모두 고르시오. (정답 2개)",
+      "prompt": "DOP(정밀도 저하율)와 위성 기하학적 배치에 관한 설명으로 옳은 것을 모두 고르시오.",
       "diagramId": null,
       "choices": [
         {
@@ -2410,7 +2519,8 @@
           "trapTag": "공식 1: 속성 치환"
         }
       ],
-      "summary": "DOP는 위성-수신기 단위벡터 사각뿔 체적에 반비례하므로, 위성이 넓게 퍼져 체적이 클수록 DOP가 작아지고 정밀도가 우수해진다."
+      "summary": "DOP는 위성-수신기 단위벡터 사각뿔 체적에 반비례하므로, 위성이 넓게 퍼져 체적이 클수록 DOP가 작아지고 정밀도가 우수해진다.",
+      "noteId": "note-ch10-3"
     },
     {
       "id": "exam-014",
@@ -2448,7 +2558,8 @@
           "trapTag": null
         }
       ],
-      "summary": "GPS 속도 계측은 위치 차분(Δx/Δt)이 아니라 도플러 효과(반송파 주파수 편이)로 직접 수행한다."
+      "summary": "GPS 속도 계측은 위치 차분(Δx/Δt)이 아니라 도플러 효과(반송파 주파수 편이)로 직접 수행한다.",
+      "noteId": "note-ch10-1"
     },
     {
       "id": "exam-015",
@@ -2486,7 +2597,8 @@
           "trapTag": null
         }
       ],
-      "summary": "Subframe 1은 시계·상태, Subframe 2·3은 정밀 Ephemeris, Subframe 4·5는 전체 Almanac(750초 분할)과 전리층 모델이다."
+      "summary": "Subframe 1은 시계·상태, Subframe 2·3은 정밀 Ephemeris, Subframe 4·5는 전체 Almanac(750초 분할)과 전리층 모델이다.",
+      "noteId": "note-ch10-2"
     },
     {
       "id": "exam-016",
@@ -2524,7 +2636,8 @@
           "trapTag": "공식 2: 방향·인과 역전"
         }
       ],
-      "summary": "DOP는 사각뿔 체적에 반비례하므로 위성이 넓게 퍼져 체적이 클수록 DOP가 작고 정밀도가 우수하다."
+      "summary": "DOP는 사각뿔 체적에 반비례하므로 위성이 넓게 퍼져 체적이 클수록 DOP가 작고 정밀도가 우수하다.",
+      "noteId": "note-ch10-3"
     },
     {
       "id": "exam-017",
@@ -2562,13 +2675,14 @@
           "trapTag": "공식 1: 속성 치환"
         }
       ],
-      "summary": "RTK는 고정 기준국 실시간 무선 보정과 반송파 위상차를 결합한 cm급 실시간 상대측위 방식이다."
+      "summary": "RTK는 고정 기준국 실시간 무선 보정과 반송파 위상차를 결합한 cm급 실시간 상대측위 방식이다.",
+      "noteId": "note-ch10-1"
     },
     {
       "id": "exam-018",
       "chapterId": "ch11",
       "type": "multi_correct",
-      "prompt": "GPS 위성 시계의 상대성이론 보정에 관한 설명으로 옳은 것을 모두 고르시오. (정답 2개)",
+      "prompt": "GPS 위성 시계의 상대성이론 보정에 관한 설명으로 옳은 것을 모두 고르시오.",
       "diagramId": null,
       "choices": [
         {
@@ -2600,13 +2714,14 @@
           "trapTag": "공식 2: 방향·인과 역전"
         }
       ],
-      "summary": "일반 상대론 우세로 위성 시계가 하루 약 38 μs(약 11 km) 빨라지므로, 기준 주파수 f₀(10.23 MHz)를 0.00455 Hz 낮게 제작·발사한다."
+      "summary": "일반 상대론 우세로 위성 시계가 하루 약 38 μs(약 11 km) 빨라지므로, 기준 주파수 f₀(10.23 MHz)를 0.00455 Hz 낮게 제작·발사한다.",
+      "noteId": "note-ch11-1"
     },
     {
       "id": "exam-019",
       "chapterId": "ch11",
       "type": "multi_correct",
-      "prompt": "GPS 신호 3요소, 변조 순서 및 L1 반송파 위상 배치에 관한 설명으로 옳은 것을 모두 고르시오. (정답 3개)",
+      "prompt": "GPS 신호 3요소, 변조 순서 및 L1 반송파 위상 배치에 관한 설명으로 옳은 것을 모두 고르시오.",
       "diagramId": "diag-bpsk",
       "choices": [
         {
@@ -2638,13 +2753,14 @@
           "trapTag": null
         }
       ],
-      "summary": "GPS 신호는 반송파 + PN코드 + 항법메시지(50 bps) 3요소이며, 항법메시지를 PN코드로 1차 변조 후 반송파 BPSK에 반영하고 L1에서 C/A(sin)와 P(cos)는 90° 위상 직교 배치된다."
+      "summary": "GPS 신호는 반송파 + PN코드 + 항법메시지(50 bps) 3요소이며, 항법메시지를 PN코드로 1차 변조 후 반송파 BPSK에 반영하고 L1에서 C/A(sin)와 P(cos)는 90° 위상 직교 배치된다.",
+      "noteId": "note-ch11-1"
     },
     {
       "id": "exam-020",
       "chapterId": "ch11",
       "type": "multi_correct",
-      "prompt": "LFSR과 Gold Code의 직교성(상관도)에 관한 설명으로 옳은 것을 모두 고르시오. (정답 2개)",
+      "prompt": "LFSR과 Gold Code의 직교성(상관도)에 관한 설명으로 옳은 것을 모두 고르시오.",
       "diagramId": "diag-gold-code",
       "choices": [
         {
@@ -2676,13 +2792,14 @@
           "trapTag": "공식 5: 그림·정의 오독"
         }
       ],
-      "summary": "LFSR 최대 주기는 2ⁿ - 1(C/A는 2¹⁰ - 1 = 1,023)이며, Gold Code(G1 ⊕ G2)는 상호상관도가 {-1, -65, 63} 3개 값만 가져 직교성을 확보한다."
+      "summary": "LFSR 최대 주기는 2ⁿ - 1(C/A는 2¹⁰ - 1 = 1,023)이며, Gold Code(G1 ⊕ G2)는 상호상관도가 {-1, -65, 63} 3개 값만 가져 직교성을 확보한다.",
+      "noteId": "note-ch11-3"
     },
     {
       "id": "exam-021",
       "chapterId": "ch11",
       "type": "multi_correct",
-      "prompt": "C/A 코드와 P 코드의 물리적 규격, 1/100 해상도 원리 및 포착 순서에 관한 설명으로 옳은 것을 모두 고르시오. (정답 3개)",
+      "prompt": "C/A 코드와 P 코드의 물리적 규격, 1/100 해상도 원리 및 포착 순서에 관한 설명으로 옳은 것을 모두 고르시오.",
       "diagramId": null,
       "choices": [
         {
@@ -2714,13 +2831,14 @@
           "trapTag": null
         }
       ],
-      "summary": "C/A(1.023 MHz, 1 ms, 300 m)로 먼저 동기화 후 P(10.23 MHz, 1주일, 30 m)로 전이하며, 1칩의 1/100 사이클 추적 해상도로 각각 3 m, 0.3 m 해상도를 얻는다."
+      "summary": "C/A(1.023 MHz, 1 ms, 300 m)로 먼저 동기화 후 P(10.23 MHz, 1주일, 30 m)로 전이하며, 1칩의 1/100 사이클 추적 해상도로 각각 3 m, 0.3 m 해상도를 얻는다.",
+      "noteId": "note-ch11-2"
     },
     {
       "id": "exam-022",
       "chapterId": "ch11",
       "type": "multi_correct",
-      "prompt": "P 코드, Y 코드 및 스펙트럼 확산(CDMA) 복조에 관한 설명으로 옳은 것을 모두 고르시오. (정답 2개)",
+      "prompt": "P 코드, Y 코드 및 스펙트럼 확산(CDMA) 복조에 관한 설명으로 옳은 것을 모두 고르시오.",
       "diagramId": "diag-gold-code",
       "choices": [
         {
@@ -2752,13 +2870,14 @@
           "trapTag": "공식 1: 속성 치환"
         }
       ],
-      "summary": "P 코드는 10.23 MHz·1주일(전체 38주)·1칩 30 m·해상도 0.3 m, Y 코드는 P 코드의 군용 암호화, CDMA는 확산·역확산(Despreading)으로 간섭에 강하다."
+      "summary": "P 코드는 10.23 MHz·1주일(전체 38주)·1칩 30 m·해상도 0.3 m, Y 코드는 P 코드의 군용 암호화, CDMA는 확산·역확산(Despreading)으로 간섭에 강하다.",
+      "noteId": "note-ch11-3"
     },
     {
       "id": "exam-023",
       "chapterId": "ch11",
       "type": "multi_correct",
-      "prompt": "Gold Code 상관도 그래프의 해석과 CDMA 다중접속 원리에 관한 설명으로 옳은 것을 모두 고르시오. (정답 2개)",
+      "prompt": "Gold Code 상관도 그래프의 해석과 CDMA 다중접속 원리에 관한 설명으로 옳은 것을 모두 고르시오.",
       "diagramId": "diag-gold-code",
       "choices": [
         {
@@ -2790,7 +2909,8 @@
           "trapTag": "공식 1: 속성 치환"
         }
       ],
-      "summary": "Gold Code(G1 ⊕ G2)는 τ = 0에서 자기상관 피크 1,023을 보이고, 타 위성 간에는 {-1, -65, 63}만 존재해 동일 주파수 내 CDMA 분리가 가능하다."
+      "summary": "Gold Code(G1 ⊕ G2)는 τ = 0에서 자기상관 피크 1,023을 보이고, 타 위성 간에는 {-1, -65, 63}만 존재해 동일 주파수 내 CDMA 분리가 가능하다.",
+      "noteId": "note-ch11-3"
     },
     {
       "id": "exam-024",
@@ -2828,7 +2948,8 @@
           "trapTag": null
         }
       ],
-      "summary": "일반 상대론 우세로 위성 시계가 빨라지므로 기준 주파수 f₀를 0.00455 Hz 낮게 제작·발사한다."
+      "summary": "일반 상대론 우세로 위성 시계가 빨라지므로 기준 주파수 f₀를 0.00455 Hz 낮게 제작·발사한다.",
+      "noteId": "note-ch11-1"
     },
     {
       "id": "exam-025",
@@ -2866,7 +2987,8 @@
           "trapTag": null
         }
       ],
-      "summary": "부호속도(주파수)가 10배 증가하면 1칩 길이(파장)는 1/10로 줄어 30 m가 된다."
+      "summary": "부호속도(주파수)가 10배 증가하면 1칩 길이(파장)는 1/10로 줄어 30 m가 된다.",
+      "noteId": "note-ch11-2"
     },
     {
       "id": "exam-026",
@@ -2904,13 +3026,14 @@
           "trapTag": "공식 1: 속성 치환"
         }
       ],
-      "summary": "초기 시간 동기화는 주기 1 ms의 C/A 코드로 먼저 수행한 뒤 P 코드로 전이한다."
+      "summary": "초기 시간 동기화는 주기 1 ms의 C/A 코드로 먼저 수행한 뒤 P 코드로 전이한다.",
+      "noteId": "note-ch11-3"
     },
     {
       "id": "exam-027",
       "chapterId": "ch12",
       "type": "multi_correct",
-      "prompt": "미국 GPS와 러시아 GLONASS의 특성을 비교한 설명으로 옳은 것을 모두 고르시오. (정답 2개)",
+      "prompt": "미국 GPS와 러시아 GLONASS의 특성을 비교한 설명으로 옳은 것을 모두 고르시오.",
       "diagramId": null,
       "choices": [
         {
@@ -2942,13 +3065,14 @@
           "trapTag": "공식 4: 시스템 교차 오염"
         }
       ],
-      "summary": "GPS는 6궤도면·CDMA·WGS-84, GLONASS는 3궤도면·FDMA·PZ-90이다."
+      "summary": "GPS는 6궤도면·CDMA·WGS-84, GLONASS는 3궤도면·FDMA·PZ-90이다.",
+      "noteId": "note-ch12-1"
     },
     {
       "id": "exam-028",
       "chapterId": "ch12",
       "type": "multi_correct",
-      "prompt": "유럽 GALILEO와 중국 BeiDou에 관한 설명으로 옳은 것을 모두 고르시오. (정답 2개)",
+      "prompt": "유럽 GALILEO와 중국 BeiDou에 관한 설명으로 옳은 것을 모두 고르시오.",
       "diagramId": null,
       "choices": [
         {
@@ -2980,13 +3104,14 @@
           "trapTag": "공식 1: 속성 치환"
         }
       ],
-      "summary": "GALILEO는 민간 독립·GTRF·유료 암호화 상업용 초정밀 서비스(CAS, E6), BeiDou는 GEO 5+MEO 27+IGSO 3·CGCS2000·GALILEO보다 주파수 선점이 핵심이다."
+      "summary": "GALILEO는 민간 독립·GTRF·유료 암호화 상업용 초정밀 서비스(CAS, E6), BeiDou는 GEO 5+MEO 27+IGSO 3·CGCS2000·GALILEO보다 주파수 선점이 핵심이다.",
+      "noteId": "note-ch12-1"
     },
     {
       "id": "exam-029",
       "chapterId": "ch12",
       "type": "multi_correct",
-      "prompt": "일본 QZSS의 비대칭 8자 궤도 특성에 관한 설명으로 옳은 것을 모두 고르시오. (정답 2개)",
+      "prompt": "일본 QZSS의 비대칭 8자 궤도 특성에 관한 설명으로 옳은 것을 모두 고르시오.",
       "diagramId": "diag-qzss-orbit",
       "choices": [
         {
@@ -3018,13 +3143,14 @@
           "trapTag": "공식 4: 시스템 교차 오염"
         }
       ],
-      "summary": "QZSS는 일본 상공 원지점에서 느려져 윗고리가 작고 8시간 체공하므로 최소 3기 QZO(+ GEO 1기)가 필요하며, 아태 지역 항법·CDMA이다."
+      "summary": "QZSS는 일본 상공 원지점에서 느려져 윗고리가 작고 8시간 체공하므로 최소 3기 QZO(+ GEO 1기)가 필요하며, 아태 지역 항법·CDMA이다.",
+      "noteId": "note-ch12-2"
     },
     {
       "id": "exam-030",
       "chapterId": "ch12",
       "type": "multi_correct",
-      "prompt": "전 세계 주요 GNSS의 측지계 및 궤도 구성 비교로 옳은 것을 모두 고르시오. (정답 3개)",
+      "prompt": "전 세계 주요 GNSS의 측지계 및 궤도 구성 비교로 옳은 것을 모두 고르시오.",
       "diagramId": null,
       "choices": [
         {
@@ -3056,13 +3182,14 @@
           "trapTag": "공식 1: 속성 치환"
         }
       ],
-      "summary": "GALILEO(GTRF, MEO 20~30기), BeiDou(CGCS2000, 전 지구적 3단계 완성, GEO 5+MEO 27+IGSO 3), GLONASS(PZ-90, 3궤도면)를 정확히 구분해야 한다."
+      "summary": "GALILEO(GTRF, MEO 20~30기), BeiDou(CGCS2000, 전 지구적 3단계 완성, GEO 5+MEO 27+IGSO 3), GLONASS(PZ-90, 3궤도면)를 정확히 구분해야 한다.",
+      "noteId": "note-ch12-1"
     },
     {
       "id": "exam-031",
       "chapterId": "ch12",
       "type": "multi_correct",
-      "prompt": "QZSS와 BeiDou의 궤도 활용 공통점 및 차이점에 관한 설명으로 옳은 것을 모두 고르시오. (정답 2개)",
+      "prompt": "QZSS와 BeiDou의 궤도 활용 공통점 및 차이점에 관한 설명으로 옳은 것을 모두 고르시오.",
       "diagramId": "diag-qzss-orbit",
       "choices": [
         {
@@ -3094,7 +3221,8 @@
           "trapTag": "공식 3: 배수·수치 뒤집기"
         }
       ],
-      "summary": "BeiDou(GEO 5+MEO 27+IGSO 3, 전 지구적)와 QZSS(QZO 3+GEO 1, 지역 항법) 모두 CDMA이며 아태지역 가시성을 강화한다."
+      "summary": "BeiDou(GEO 5+MEO 27+IGSO 3, 전 지구적)와 QZSS(QZO 3+GEO 1, 지역 항법) 모두 CDMA이며 아태지역 가시성을 강화한다.",
+      "noteId": "note-ch12-2"
     },
     {
       "id": "exam-032",
@@ -3132,7 +3260,8 @@
           "trapTag": null
         }
       ],
-      "summary": "GLONASS는 FDMA와 PZ-90 측지계를 사용하는 것이 GPS(CDMA, WGS-84)와의 핵심 차이이다."
+      "summary": "GLONASS는 FDMA와 PZ-90 측지계를 사용하는 것이 GPS(CDMA, WGS-84)와의 핵심 차이이다.",
+      "noteId": "note-ch12-1"
     },
     {
       "id": "exam-033",
@@ -3170,7 +3299,8 @@
           "trapTag": null
         }
       ],
-      "summary": "GALILEO의 상업용 초정밀 서비스(CAS)는 무료가 아니라 유료 암호화 서비스이다."
+      "summary": "GALILEO의 상업용 초정밀 서비스(CAS)는 무료가 아니라 유료 암호화 서비스이다.",
+      "noteId": "note-ch12-1"
     },
     {
       "id": "exam-034",
@@ -3208,13 +3338,14 @@
           "trapTag": "공식 2: 방향·인과 역전"
         }
       ],
-      "summary": "QZSS는 일본 상공 원지점에서 속도가 느려지므로 윗고리가 작고 8시간 체공한다."
+      "summary": "QZSS는 일본 상공 원지점에서 속도가 느려지므로 윗고리가 작고 8시간 체공한다.",
+      "noteId": "note-ch12-2"
     },
     {
       "id": "exam-035",
       "chapterId": "ch13",
       "type": "multi_correct",
-      "prompt": "DGPS의 보정 원리 및 한계에 관한 설명으로 옳은 것을 모두 고르시오. (정답 2개)",
+      "prompt": "DGPS의 보정 원리 및 한계에 관한 설명으로 옳은 것을 모두 고르시오.",
       "diagramId": null,
       "choices": [
         {
@@ -3246,13 +3377,14 @@
           "trapTag": "공식 3: 배수·수치 뒤집기"
         }
       ],
-      "summary": "DGPS는 동일 위성의 공통 오차만 제거(유효 기선 100~150 해리 = 180~240 km)하며, 다중경로·수신기 내부 잡음은 제거 불가하다."
+      "summary": "DGPS는 동일 위성의 공통 오차만 제거(유효 기선 100~150 해리 = 180~240 km)하며, 다중경로·수신기 내부 잡음은 제거 불가하다.",
+      "noteId": "note-ch13-1"
     },
     {
       "id": "exam-036",
       "chapterId": "ch13",
       "type": "multi_correct",
-      "prompt": "DGNSS 데이터 규격(RTCM, RINEX)과 항공 보강 표준(RTCA)에 관한 설명으로 옳은 것을 모두 고르시오. (정답 2개)",
+      "prompt": "DGNSS 데이터 규격(RTCM, RINEX)과 항공 보강 표준(RTCA)에 관한 설명으로 옳은 것을 모두 고르시오.",
       "diagramId": null,
       "choices": [
         {
@@ -3284,13 +3416,14 @@
           "trapTag": "공식 4: 시스템 교차 오염"
         }
       ],
-      "summary": "RTCM(실시간 보정, v2.x 30비트, v3.x RTK) vs RINEX(사후 분석), DO-229(SBAS) vs DO-246(GBAS)를 정확히 구분해야 한다."
+      "summary": "RTCM(실시간 보정, v2.x 30비트, v3.x RTK) vs RINEX(사후 분석), DO-229(SBAS) vs DO-246(GBAS)를 정확히 구분해야 한다.",
+      "noteId": "note-ch13-1"
     },
     {
       "id": "exam-037",
       "chapterId": "ch13",
       "type": "multi_correct",
-      "prompt": "SBAS와 GBAS의 시스템 특성 및 커버리지 한계 비교로 옳은 것을 모두 고르시오. (정답 3개)",
+      "prompt": "SBAS와 GBAS의 시스템 특성 및 커버리지 한계 비교로 옳은 것을 모두 고르시오.",
       "diagramId": null,
       "choices": [
         {
@@ -3322,13 +3455,14 @@
           "trapTag": null
         }
       ],
-      "summary": "SBAS(정지궤도 위성 광역, WAAS CAT-I/EGNOS/MSAS, 극지방 보정 불가)와 GBAS(지상 VHF 108~118 MHz, 공항 국지, CAT-II/III)를 구분해야 한다."
+      "summary": "SBAS(정지궤도 위성 광역, WAAS CAT-I/EGNOS/MSAS, 극지방 보정 불가)와 GBAS(지상 VHF 108~118 MHz, 공항 국지, CAT-II/III)를 구분해야 한다.",
+      "noteId": "note-ch13-2"
     },
     {
       "id": "exam-038",
       "chapterId": "ch13",
       "type": "multi_correct",
-      "prompt": "의사위성(Pseudolite)의 작동 원리, 한계 및 실제 운용 현황에 관한 설명으로 옳은 것을 모두 고르시오. (정답 3개)",
+      "prompt": "의사위성(Pseudolite)의 작동 원리, 한계 및 실제 운용 현황에 관한 설명으로 옳은 것을 모두 고르시오.",
       "diagramId": null,
       "choices": [
         {
@@ -3360,13 +3494,14 @@
           "trapTag": null
         }
       ],
-      "summary": "의사위성은 예비 PN코드로 기존 수신기 활용·DOP 개선이 가능하지만, 근거리 Near-Far 문제 등으로 실제 공항 GBAS에서는 현재 미사용(지상 VHF 보정치만 송출)된다."
+      "summary": "의사위성은 예비 PN코드로 기존 수신기 활용·DOP 개선이 가능하지만, 근거리 Near-Far 문제 등으로 실제 공항 GBAS에서는 현재 미사용(지상 VHF 보정치만 송출)된다.",
+      "noteId": "note-ch13-2"
     },
     {
       "id": "exam-039",
       "chapterId": "ch13",
       "type": "multi_correct",
-      "prompt": "한국의 DGPS 인프라, 유효 반경 및 방송 매체에 관한 설명으로 옳은 것을 모두 고르시오. (정답 3개)",
+      "prompt": "한국의 DGPS 인프라, 유효 반경 및 방송 매체에 관한 설명으로 옳은 것을 모두 고르시오.",
       "diagramId": null,
       "choices": [
         {
@@ -3398,7 +3533,8 @@
           "trapTag": "공식 3: 배수·수치 뒤집기"
         }
       ],
-      "summary": "대전위성항법중앙사무소 총괄(해양 11개소·약 185 km, 내륙 6개소·약 80 km), 내륙 NDGPS는 MF(285~325 kHz), DARC는 상용 FM 라디오 방송의 고주파 대역(부반송파)을 사용한다."
+      "summary": "대전위성항법중앙사무소 총괄(해양 11개소·약 185 km, 내륙 6개소·약 80 km), 내륙 NDGPS는 MF(285~325 kHz), DARC는 상용 FM 라디오 방송의 고주파 대역(부반송파)을 사용한다.",
+      "noteId": "note-ch13-3"
     },
     {
       "id": "exam-040",
@@ -3436,7 +3572,8 @@
           "trapTag": null
         }
       ],
-      "summary": "RTCM은 실시간 보정 프로토콜, RINEX는 사후 정밀 분석 포맷이다."
+      "summary": "RTCM은 실시간 보정 프로토콜, RINEX는 사후 정밀 분석 포맷이다.",
+      "noteId": "note-ch13-1"
     },
     {
       "id": "exam-041",
@@ -3474,7 +3611,8 @@
           "trapTag": "공식 4: 시스템 교차 오염"
         }
       ],
-      "summary": "DO-229는 SBAS(위성), DO-246은 GBAS(지상 VHF) 표준이다."
+      "summary": "DO-229는 SBAS(위성), DO-246은 GBAS(지상 VHF) 표준이다.",
+      "noteId": "note-ch13-2"
     },
     {
       "id": "exam-042",
@@ -3512,13 +3650,14 @@
           "trapTag": null
         }
       ],
-      "summary": "의사위성 근거리에서는 강한 신호가 우주 GPS 위성 신호를 가리는 Near-Far 문제가 발생한다."
+      "summary": "의사위성 근거리에서는 강한 신호가 우주 GPS 위성 신호를 가리는 Near-Far 문제가 발생한다.",
+      "noteId": "note-ch13-3"
     },
     {
       "id": "exam-043",
       "chapterId": "ch15",
       "type": "multi_correct",
-      "prompt": "동적위치결정(DP) 시스템과 수중음파(SONAR) 특성에 관한 설명으로 옳은 것을 모두 고르시오. (정답 3개)",
+      "prompt": "동적위치결정(DP) 시스템과 수중음파(SONAR) 특성에 관한 설명으로 옳은 것을 모두 고르시오.",
       "diagramId": null,
       "choices": [
         {
@@ -3550,13 +3689,14 @@
           "trapTag": "공식 1: 속성 치환"
         }
       ],
-      "summary": "DP는 계류삭 없이 스러스터 능동 제어로 위치·선수방위를 유지하며, 해수 전파 감쇠 때문에 파장이 짧고 지향성이 높은 수중음파(SONAR)를 사용하나 다중경로로 경로·속도가 불안정하다."
+      "summary": "DP는 계류삭 없이 스러스터 능동 제어로 위치·선수방위를 유지하며, 해수 전파 감쇠 때문에 파장이 짧고 지향성이 높은 수중음파(SONAR)를 사용하나 다중경로로 경로·속도가 불안정하다.",
+      "noteId": "note-ch15-1"
     },
     {
       "id": "exam-044",
       "chapterId": "ch15",
       "type": "multi_correct",
-      "prompt": "수중 음속 수직 프로파일과 SOFAR 축에 관한 설명으로 옳은 것을 모두 고르시오. (정답 2개)",
+      "prompt": "수중 음속 수직 프로파일과 SOFAR 축에 관한 설명으로 옳은 것을 모두 고르시오.",
       "diagramId": "diag-sofar-axis",
       "choices": [
         {
@@ -3588,13 +3728,14 @@
           "trapTag": "공식 5: 그림·정의 오독"
         }
       ],
-      "summary": "평균 1,500 m/s, 수온↑·수압↑→음속↑, 수온약층(감소)과 심해층(재증가) 사이 최저 음속점이 SOFAR 축이며, 음파는 빠른 곳→느린 곳으로 굴절한다."
+      "summary": "평균 1,500 m/s, 수온↑·수압↑→음속↑, 수온약층(감소)과 심해층(재증가) 사이 최저 음속점이 SOFAR 축이며, 음파는 빠른 곳→느린 곳으로 굴절한다.",
+      "noteId": "note-ch15-1"
     },
     {
       "id": "exam-045",
       "chapterId": "ch15",
       "type": "multi_correct",
-      "prompt": "수중 음파 굴절 법칙과 해수층별 음속 특성에 관한 설명으로 옳은 것을 모두 고르시오. (정답 2개)",
+      "prompt": "수중 음파 굴절 법칙과 해수층별 음속 특성에 관한 설명으로 옳은 것을 모두 고르시오.",
       "diagramId": "diag-sofar-axis",
       "choices": [
         {
@@ -3626,13 +3767,14 @@
           "trapTag": "공식 3: 배수·수치 뒤집기"
         }
       ],
-      "summary": "음파는 항상 빠른 곳→느린 곳으로 굴절하며, 해수표면층(균일)→수온약층(수온 급강하)→SOFAR 축(중간 수심 최저)→심해층(등온·수압 지배) 순이다."
+      "summary": "음파는 항상 빠른 곳→느린 곳으로 굴절하며, 해수표면층(균일)→수온약층(수온 급강하)→SOFAR 축(중간 수심 최저)→심해층(등온·수압 지배) 순이다.",
+      "noteId": "note-ch15-1"
     },
     {
       "id": "exam-046",
       "chapterId": "ch15",
       "type": "multi_correct",
-      "prompt": "선박자동식별시스템(AIS)의 규격 및 방송 주기에 관한 설명으로 옳은 것을 모두 고르시오. (정답 2개)",
+      "prompt": "선박자동식별시스템(AIS)의 규격 및 방송 주기에 관한 설명으로 옳은 것을 모두 고르시오.",
       "diagramId": null,
       "choices": [
         {
@@ -3664,7 +3806,8 @@
           "trapTag": "공식 4: 시스템 교차 오염"
         }
       ],
-      "summary": "AIS는 300톤↑ 국제항해선·모든 여객선 의무, VHF 161.975/162.025 MHz, SOTDMA, 동적 정보 3분·정적 정보 6분 주기이다."
+      "summary": "AIS는 300톤↑ 국제항해선·모든 여객선 의무, VHF 161.975/162.025 MHz, SOTDMA, 동적 정보 3분·정적 정보 6분 주기이다.",
+      "noteId": "note-ch15-2"
     },
     {
       "id": "exam-047",
@@ -3702,7 +3845,8 @@
           "trapTag": "공식 2: 방향·인과 역전"
         }
       ],
-      "summary": "음파 굴절 방향은 항상 음속이 빠른 곳 → 느린 곳 쪽이다."
+      "summary": "음파 굴절 방향은 항상 음속이 빠른 곳 → 느린 곳 쪽이다.",
+      "noteId": "note-ch15-1"
     },
     {
       "id": "exam-048",
@@ -3740,13 +3884,14 @@
           "trapTag": "공식 3: 배수·수치 뒤집기"
         }
       ],
-      "summary": "AIS 방송 주기는 동적 정보 3분, 정적 정보 6분이다."
+      "summary": "AIS 방송 주기는 동적 정보 3분, 정적 정보 6분이다.",
+      "noteId": "note-ch15-2"
     },
     {
       "id": "exam-049",
       "chapterId": "midterm",
       "type": "multi_correct",
-      "prompt": "[중간 고오답률 Top 1 변형] Differential eLoran의 보정신호 전송 및 보정 범위에 관한 설명으로 옳은 것을 모두 고르시오. (정답 2개)",
+      "prompt": "[중간 고오답률 Top 1 변형] Differential eLoran의 보정신호 전송 및 보정 범위에 관한 설명으로 옳은 것을 모두 고르시오.",
       "diagramId": null,
       "choices": [
         {
@@ -3778,13 +3923,14 @@
           "trapTag": "공식 1: 속성 치환"
         }
       ],
-      "summary": "Differential eLoran은 보정치를 기존 LORAN 펄스에 포함 전송하며, 수신기 내부 지연은 보정에서 제외된다."
+      "summary": "Differential eLoran은 보정치를 기존 LORAN 펄스에 포함 전송하며, 수신기 내부 지연은 보정에서 제외된다.",
+      "noteId": "note-midterm-1"
     },
     {
       "id": "exam-050",
       "chapterId": "midterm",
       "type": "multi_correct",
-      "prompt": "[중간 고오답률 Top 2 변형] 지오이드 형상, WGS-84 타원체 및 중력 방향에 관한 설명으로 옳은 것을 모두 고르시오. (정답 2개)",
+      "prompt": "[중간 고오답률 Top 2 변형] 지오이드 형상, WGS-84 타원체 및 중력 방향에 관한 설명으로 옳은 것을 모두 고르시오.",
       "diagramId": null,
       "choices": [
         {
@@ -3816,13 +3962,14 @@
           "trapTag": "공식 2: 방향·인과 역전"
         }
       ],
-      "summary": "WGS-84 기준 적도직경 > 남북직경이며, 중력 방향은 지오이드면에 수직이지 항상 지구 중심을 향하는 것이 아니다."
+      "summary": "WGS-84 기준 적도직경 > 남북직경이며, 중력 방향은 지오이드면에 수직이지 항상 지구 중심을 향하는 것이 아니다.",
+      "noteId": "note-midterm-1"
     },
     {
       "id": "exam-051",
       "chapterId": "midterm",
       "type": "multi_correct",
-      "prompt": "[중간 고오답률 Top 3 변형] 전리층의 형성과 주파수별 전파 반사 거동에 관한 설명으로 옳은 것을 모두 고르시오. (정답 2개)",
+      "prompt": "[중간 고오답률 Top 3 변형] 전리층의 형성과 주파수별 전파 반사 거동에 관한 설명으로 옳은 것을 모두 고르시오.",
       "diagramId": null,
       "choices": [
         {
@@ -3854,13 +4001,14 @@
           "trapTag": "공식 2: 방향·인과 역전"
         }
       ],
-      "summary": "대류권이 아닌 상층 대기 이온화로 전리층이 형성되며, 고주파는 저주파보다 더 높은 고도에서 반사·투과한다."
+      "summary": "대류권이 아닌 상층 대기 이온화로 전리층이 형성되며, 고주파는 저주파보다 더 높은 고도에서 반사·투과한다.",
+      "noteId": "note-midterm-1"
     },
     {
       "id": "exam-052",
       "chapterId": "midterm",
       "type": "multi_correct",
-      "prompt": "[중간 고오답률 Top 4 변형] 펄스-도플러 레이더의 도플러 효과에 관한 설명으로 옳은 것을 모두 고르시오. (정답 2개)",
+      "prompt": "[중간 고오답률 Top 4 변형] 펄스-도플러 레이더의 도플러 효과에 관한 설명으로 옳은 것을 모두 고르시오.",
       "diagramId": null,
       "choices": [
         {
@@ -3892,13 +4040,14 @@
           "trapTag": "공식 2: 방향·인과 역전"
         }
       ],
-      "summary": "접근 물체는 파장 압축·주파수 증가·PRT 및 PW 모두 감소, 멀어지는 물체는 그 반대이다."
+      "summary": "접근 물체는 파장 압축·주파수 증가·PRT 및 PW 모두 감소, 멀어지는 물체는 그 반대이다.",
+      "noteId": "note-midterm-1"
     },
     {
       "id": "exam-053",
       "chapterId": "midterm",
       "type": "multi_correct",
-      "prompt": "[중간 고오답률 Top 5 변형] 전파 수평선 거리 공식과 가시광선 수평선 비교로 옳은 것을 모두 고르시오. (정답 2개)",
+      "prompt": "[중간 고오답률 Top 5 변형] 전파 수평선 거리 공식과 가시광선 수평선 비교로 옳은 것을 모두 고르시오.",
       "diagramId": null,
       "choices": [
         {
@@ -3930,13 +4079,14 @@
           "trapTag": "공식 2: 방향·인과 역전"
         }
       ],
-      "summary": "전파 수평선 공식은 D = 3.79√h(√h에 비례)이며, 가시광선 수평선보다 전파 수평선이 더 길다."
+      "summary": "전파 수평선 공식은 D = 3.79√h(√h에 비례)이며, 가시광선 수평선보다 전파 수평선이 더 길다.",
+      "noteId": "note-midterm-1"
     },
     {
       "id": "exam-054",
       "chapterId": "midterm",
       "type": "multi_correct",
-      "prompt": "[중간·기말 통합] 무계산기 비례·배수 추론 및 안테나·수평선 공식에 관한 설명으로 옳은 것을 모두 고르시오. (정답 2개)",
+      "prompt": "[중간·기말 통합] 무계산기 비례·배수 추론 및 안테나·수평선 공식에 관한 설명으로 옳은 것을 모두 고르시오.",
       "diagramId": null,
       "choices": [
         {
@@ -3968,13 +4118,14 @@
           "trapTag": "공식 3: 배수·수치 뒤집기"
         }
       ],
-      "summary": "D = 3.79√h에서 높이 4배 시 거리는 √4 = 2배, 전리층 지연(1/f²)은 주파수 2배 시 1/4배가 된다. 반대로 P 코드 1칩은 1/10배(30 m), 탈출속력은 √2배이다."
+      "summary": "D = 3.79√h에서 높이 4배 시 거리는 √4 = 2배, 전리층 지연(1/f²)은 주파수 2배 시 1/4배가 된다. 반대로 P 코드 1칩은 1/10배(30 m), 탈출속력은 √2배이다.",
+      "noteId": "note-midterm-1"
     },
     {
       "id": "exam-055",
       "chapterId": "ch10",
       "type": "multi_correct",
-      "prompt": "GPS 의사거리(Pseudorange) 측정을 위한 PN 코드 방식과 반송파 위상 측정 방식의 비교로 옳은 것을 모두 고르시오. (정답 2개)",
+      "prompt": "GPS 의사거리(Pseudorange) 측정을 위한 PN 코드 방식과 반송파 위상 측정 방식의 비교로 옳은 것을 모두 고르시오.",
       "diagramId": null,
       "choices": [
         {
@@ -4006,13 +4157,14 @@
           "trapTag": "공식 1: 속성 치환"
         }
       ],
-      "summary": "의사거리 측정 2방식 중 PN 코드 방식은 상관 연산 기반(실시간 항법), 반송파 위상 측정 방식은 VLBI 원리·미지정수 추정 기반(고정밀 상대측위)이다."
+      "summary": "의사거리 측정 2방식 중 PN 코드 방식은 상관 연산 기반(실시간 항법), 반송파 위상 측정 방식은 VLBI 원리·미지정수 추정 기반(고정밀 상대측위)이다.",
+      "noteId": "note-ch10-1"
     },
     {
       "id": "exam-056",
       "chapterId": "ch11",
       "type": "multi_correct",
-      "prompt": "GPS 위성 신호의 2단계 변조 순서와 PN 코드 1/100 칩 해상도 원리에 관한 설명으로 옳은 것을 모두 고르시오. (정답 2개)",
+      "prompt": "GPS 위성 신호의 2단계 변조 순서와 PN 코드 1/100 칩 해상도 원리에 관한 설명으로 옳은 것을 모두 고르시오.",
       "diagramId": "diag-bpsk",
       "choices": [
         {
@@ -4044,7 +4196,8 @@
           "trapTag": "공식 3: 배수·수치 뒤집기"
         }
       ],
-      "summary": "GPS 신호는 항법메시지(50 bps) → PN 코드 1차 변조 → 반송파 BPSK 순서로 변조되며, 1칩의 1/100 사이클 추적 해상도로 C/A 3 m, P 0.3 m 해상도를 얻는다."
+      "summary": "GPS 신호는 항법메시지(50 bps) → PN 코드 1차 변조 → 반송파 BPSK 순서로 변조되며, 1칩의 1/100 사이클 추적 해상도로 C/A 3 m, P 0.3 m 해상도를 얻는다.",
+      "noteId": "note-ch11-2"
     },
     {
       "id": "exam-057",
@@ -4082,7 +4235,8 @@
           "trapTag": null
         }
       ],
-      "summary": "실제 공항 GBAS에서는 Near-Far 문제 등으로 의사위성을 현재 미사용하며 지상 VHF(108~118 MHz) 보정치만 송출한다."
+      "summary": "실제 공항 GBAS에서는 Near-Far 문제 등으로 의사위성을 현재 미사용하며 지상 VHF(108~118 MHz) 보정치만 송출한다.",
+      "noteId": "note-ch13-3"
     },
     {
       "id": "exam-058",
@@ -4120,7 +4274,8 @@
           "trapTag": null
         }
       ],
-      "summary": "전리층은 대류권이 아닌 상층 대기가 이온화되어 형성되며, 저주파는 낮은 고도에서, 고주파는 더 높은 고도에서 반사(또는 투과)된다."
+      "summary": "전리층은 대류권이 아닌 상층 대기가 이온화되어 형성되며, 저주파는 낮은 고도에서, 고주파는 더 높은 고도에서 반사(또는 투과)된다.",
+      "noteId": "note-midterm-1"
     },
     {
       "id": "exam-059",
@@ -4158,7 +4313,125 @@
           "trapTag": "공식 3: 배수·수치 뒤집기"
         }
       ],
-      "summary": "전파 수평선 거리는 D = 3.79√h로 √h에 비례하므로 안테나 높이를 4배로 높이면 거리는 2배가 된다."
+      "summary": "전파 수평선 거리는 D = 3.79√h로 √h에 비례하므로 안테나 높이를 4배로 높이면 거리는 2배가 된다.",
+      "noteId": "note-midterm-1"
+    },
+    {
+      "id": "exam-060",
+      "chapterId": "midterm",
+      "type": "multi_correct",
+      "prompt": "[중간 고오답률 Top 6~7 변형] 대류권 전파 특성 및 레이더 영상 방해현상에 관한 설명으로 옳은 것을 모두 고르시오.",
+      "diagramId": null,
+      "choices": [
+        {
+          "id": "a",
+          "text": "대류권에서 온도 역전이 발생하면 찬 공기가 아래에, 따뜻한 공기가 위에 위치하게 된다.",
+          "isCorrect": true,
+          "rationale": "참. 일반적인 기온 감률과 반대로 찬 공기가 아래, 따뜻한 공기가 위에 위치하는 것이 온도 역전이다.",
+          "trapTag": null
+        },
+        {
+          "id": "b",
+          "text": "대류권 전파 감쇠는 안개나 눈보다 강우(비)에 의한 감쇠 효과가 훨씬 크게 나타난다.",
+          "isCorrect": true,
+          "rationale": "참. 강우에 의한 전파 감쇠가 안개·눈보다 크다.",
+          "trapTag": null
+        },
+        {
+          "id": "c",
+          "text": "온도 역전 시에는 따뜻한 공기가 지표면 아래에 깔리고 찬 공기가 상층에 위치하며, 강우보다 안개에 의한 감쇠가 항상 더 크다.",
+          "isCorrect": false,
+          "rationale": "거짓. 온도 역전은 찬 공기가 아래·따뜻한 공기가 위이며, 안개·눈보다 강우 감쇠가 크다.",
+          "trapTag": "공식 2: 방향·인과 역전"
+        },
+        {
+          "id": "d",
+          "text": "레이더 영상 방해현상에는 해면반사, 다중반사, 최소탐지거리 한계, 비·구름 방해가 있으며 각각의 발생 및 제거 원리를 구분해 적용한다.",
+          "isCorrect": true,
+          "rationale": "참. 해면반사, 다중반사, 최소탐지거리 한계, 비·구름 방해 제거 원리의 구분이 핵심이다.",
+          "trapTag": null
+        }
+      ],
+      "summary": "대류권 온도 역전은 찬 공기(아래)·따뜻한 공기(위) 구조이고 강우 감쇠가 안개·눈보다 크며, 레이더 영상 방해현상 4종(해면반사·다중반사·최소탐지거리·비/구름 방해)을 구분해야 한다.",
+      "noteId": "note-midterm-1"
+    },
+    {
+      "id": "exam-061",
+      "chapterId": "midterm",
+      "type": "multi_correct",
+      "prompt": "[중간 고오답률 Top 2·3·5·8 통합] 지오이드, 전리층, 전파 수평선 및 eLoran 펄스 신호에 관한 설명으로 옳은 것을 모두 고르시오.",
+      "diagramId": null,
+      "choices": [
+        {
+          "id": "a",
+          "text": "WGS-84 회전타원체 및 지오이드의 기준점은 지구 질량중심과 일치하지만, 지표면 중력 방향이 항상 지구 중심을 향하는 것은 아니다.",
+          "isCorrect": true,
+          "rationale": "참. 기준점은 지구 질량중심과 일치하며, 중력 방향은 지오이드면에 수직일 뿐 항상 지구 중심을 향하지 않는다.",
+          "trapTag": null
+        },
+        {
+          "id": "b",
+          "text": "전리층은 야간에 재결합으로 하층이 소멸하며, 밀도가 높은 D·E층에서 전파 흡수가 크게 발생한다.",
+          "isCorrect": true,
+          "rationale": "참. 야간 재결합으로 하층이 소멸하고, 밀도 높은 D·E층에서 전파 흡수가 크다.",
+          "trapTag": null
+        },
+        {
+          "id": "c",
+          "text": "eLoran 펄스 신호는 미국 9th pulse·유럽 Euro-fix 방식으로 구분되며, 진폭 변조가 아닌 시간 변조(32개 상태 = 2⁵ → 5bit)와 TOA 기반을 사용한다.",
+          "isCorrect": true,
+          "rationale": "참. eLoran은 9th pulse(미국)/Euro-fix(유럽), 시간 변조(32개 상태 = 2⁵ → 5bit), TOA 기반이다.",
+          "trapTag": null
+        },
+        {
+          "id": "d",
+          "text": "전파 수평선 거리는 대기 초굴절·아굴절 조건과 무관하게 일정하며, eLoran 펄스 신호는 진폭 변조로 16개 상태(4bit)를 전송한다.",
+          "isCorrect": false,
+          "rationale": "거짓. 전파 수평선은 초굴절/아굴절 조건에 따라 도달 거리가 변동하며, eLoran은 시간 변조(32개 상태 = 5bit)이다.",
+          "trapTag": "공식 1: 속성 치환"
+        }
+      ],
+      "summary": "기준점=지구 질량중심, 야간 하층 전리층 소멸 및 D·E층 흡수, 초굴절/아굴절에 따른 전파 수평선 거리 변동, eLoran 9th pulse vs Euro-fix·시간 변조(32=2⁵→5bit)·TOA 기반이 핵심이다.",
+      "noteId": "note-midterm-1"
+    },
+    {
+      "id": "exam-062",
+      "chapterId": "midterm",
+      "type": "single_negative",
+      "prompt": "[중간 고오답률 Top 6~8 종합] 대류권 전파, 레이더 방해현상 및 eLoran 펄스 신호에 관한 설명으로 옳지 않은 것은?",
+      "diagramId": null,
+      "choices": [
+        {
+          "id": "a",
+          "text": "대류권에서 온도 역전 시 찬 공기가 아래, 따뜻한 공기가 위에 위치하며 전파 굴절에 영향을 준다.",
+          "isCorrect": false,
+          "rationale": "옳은 설명이다. 온도 역전의 정의에 부합한다.",
+          "trapTag": null
+        },
+        {
+          "id": "b",
+          "text": "대류권 전파 감쇠는 안개나 눈보다 강우(비)에 의한 감쇠가 더 크다.",
+          "isCorrect": false,
+          "rationale": "옳은 설명이다. 강우 감쇠가 안개·눈보다 크다.",
+          "trapTag": null
+        },
+        {
+          "id": "c",
+          "text": "eLoran 펄스 신호는 미국 9th pulse와 유럽 Euro-fix 방식으로 나뉘며 TOA 기반 측위를 수행한다.",
+          "isCorrect": false,
+          "rationale": "옳은 설명이다. 미국 9th pulse, 유럽 Euro-fix, TOA 기반이 정확하다.",
+          "trapTag": null
+        },
+        {
+          "id": "d",
+          "text": "eLoran 펄스 데이터 전송은 시간 변조가 아닌 진폭 변조를 사용하며, 32개 상태는 2⁴이므로 1심볼당 4bit를 전송한다.",
+          "isCorrect": true,
+          "rationale": "거짓(정답). eLoran은 진폭 변조가 아닌 시간 변조를 사용하며, 32개 상태는 2⁵이므로 5bit를 전송한다.",
+          "trapTag": "공식 3: 배수·수치 뒤집기"
+        }
+      ],
+      "summary": "eLoran 펄스 신호는 진폭 변조가 아닌 시간 변조를 사용하며, 32개 상태 = 2⁵이므로 5bit를 전송한다.",
+      "noteId": "note-midterm-1"
     }
   ]
 }

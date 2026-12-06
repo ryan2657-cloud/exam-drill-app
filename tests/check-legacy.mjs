@@ -45,7 +45,15 @@ function testLegacyStorageMigration() {
   assert.deepEqual(progress.selectedChapterIds, ['ch09', 'ch10']);
   assert.deepEqual(progress.wrongIds, ['e-09-01', 'e-11-01']);
   assert.deepEqual(progress.bookmarkIds, ['c-10-01', 'e-13-01']);
+  assert.deepEqual(progress.hintIds, []);
   assert.deepEqual(progress.completedConceptIds, ['c-09-01']);
+
+  // hintIds 구버전 별칭(hints) 및 중복 제거 호환 검증
+  const hintMigrated = normalizeStorageState({
+    selectedSubjectId: 'satellite-nav-2026',
+    hints: ['exam-001', 'exam-002', 'exam-001'],
+  });
+  assert.deepEqual(hintMigrated.subjects['satellite-nav-2026'].hintIds, ['exam-001', 'exam-002']);
 
   // 초기 템플릿 형태({ items: [{ id, text }] }) 호환 방어
   const templateLegacy = normalizeStorageState({
@@ -83,8 +91,8 @@ function testDataLoadersAndQuizEngine() {
   assert.equal(subjectData.chapters.length, 7);
   assert.equal(subjectData.diagrams.length, 4);
   assert.equal(subjectData.studyNotes.length, 17);
-  assert.equal(subjectData.conceptQuestions.length, 61);
-  assert.equal(subjectData.examQuestions.length, 59);
+  assert.equal(subjectData.conceptQuestions.length, 65);
+  assert.equal(subjectData.examQuestions.length, 62);
 
   // studyNotes 미포함 타 과목 JSON 폴백 방어 검증
   const withoutNotes = normalizeSubjectData({
@@ -131,21 +139,42 @@ function testDataLoadersAndQuizEngine() {
       assert.equal(correctCount, 1, `Expected 1 correct choice for ${q.id}, got ${correctCount}`);
     } else if (q.type === 'multi_correct') {
       const correctCount = q.choices.filter((c) => c.isCorrect === true).length;
-      const match = String(q.prompt).match(/정답\s*(\d+)개/);
-      assert.ok(match, `Missing (정답 N개) marker in prompt for ${q.id}`);
       assert.equal(
-        Number(match[1]),
-        correctCount,
-        `Prompt answer count (${match[1]}) != isCorrect count (${correctCount}) for ${q.id}`
+        /\(정답\s*\d+개\)/.test(String(q.prompt)),
+        false,
+        `multi_correct prompt must not reveal answer count: ${q.id}`
       );
+      assert.ok(
+        correctCount >= 2 && correctCount <= 3,
+        `Expected 2 or 3 correct choices for ${q.id}, got ${correctCount}`
+      );
+    }
+    if (q.noteId !== undefined && q.noteId !== null) {
+      assert.ok(noteIds.has(q.noteId), `Invalid noteId reference: ${q.id} -> ${q.noteId}`);
     }
   }
 
-  // multi_correct 3개 정답형 비율(8~10개), midterm 균형, CAS 용어 통일 검증
+  // 모든 실전 문항에 유효한 힌트 개념(noteId)이 연결되어 있는지 검증
+  for (const eq of subjectData.examQuestions) {
+    assert.ok(noteIds.has(eq.noteId), `Missing valid noteId for exam question: ${eq.id}`);
+  }
+
+  // note-ch09-1 MEO, note-ch12-1 QZSS, note-midterm-1 Top 1~8 정확성 검증
+  const ch09Note1 = subjectData.studyNotes.find((n) => n.id === 'note-ch09-1');
+  assert.equal(
+    ch09Note1.comparisonTable.rows[1][1],
+    '2,000~20,000 km대 (GPS 약 20,200 km) / 약 12시간'
+  );
+  const ch12Note1 = subjectData.studyNotes.find((n) => n.id === 'note-ch12-1');
+  assert.equal(ch12Note1.comparisonTable.rows[4][3], '일본 특화 측지계 (GPS 호환)');
+  const midtermNote = subjectData.studyNotes.find((n) => n.id === 'note-midterm-1');
+  assert.equal(midtermNote.keyFacts.length, 8);
+
+  // multi_correct 3개 정답형 비율, midterm 균형, CAS 용어 통일 검증
   const threeAnswerMulti = subjectData.examQuestions.filter(
     (q) => q.type === 'multi_correct' && q.choices.filter((c) => c.isCorrect).length === 3
   );
-  assert.ok(threeAnswerMulti.length >= 8 && threeAnswerMulti.length <= 10, `Expected 8~10 3-answer multi_correct, got ${threeAnswerMulti.length}`);
+  assert.ok(threeAnswerMulti.length >= 10, `Expected at least 10 3-answer multi_correct, got ${threeAnswerMulti.length}`);
 
   const midtermSingleNeg = subjectData.examQuestions.filter(
     (q) => q.chapterId === 'midterm' && q.type === 'single_negative'

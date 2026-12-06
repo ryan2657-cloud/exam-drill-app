@@ -40,11 +40,13 @@ const ui = {
   notesBody: document.getElementById('notes-body'),
   conceptFilterBtns: Array.from(document.querySelectorAll('[data-concept-filter]')),
   conceptBody: document.getElementById('concept-body'),
+  toggleMultiCountBtn: document.getElementById('toggle-multi-count-btn'),
   newExamBtn: document.getElementById('new-exam-btn'),
   examBody: document.getElementById('exam-body'),
   reviewFilterBtns: Array.from(document.querySelectorAll('[data-review-filter]')),
   reviewWrongCount: document.getElementById('review-wrong-count'),
   reviewBookmarkCount: document.getElementById('review-bookmark-count'),
+  reviewHintCount: document.getElementById('review-hint-count'),
   reviewBody: document.getElementById('review-body'),
   diagramsGrid: document.getElementById('diagrams-grid'),
   diagramModal: document.getElementById('diagram-modal'),
@@ -72,6 +74,7 @@ let conceptCurrentResult = null;
 let examPaper = [];
 let examAnswers = {};
 let examResult = null;
+let showMultiCountHint = false;
 
 let reviewFilter = 'wrong';
 let reviewSessions = {}; // { [questionId]: { question, selected: string[], result: object | null } }
@@ -110,7 +113,12 @@ function getChapterStudyNotes(chapterId) {
   return currentSubjectData.studyNotes.filter((note) => note.chapterId === chapterId);
 }
 
-function getQuestionTypeLabel(questionOrType) {
+function getStudyNoteById(noteId) {
+  if (!currentSubjectData || !Array.isArray(currentSubjectData.studyNotes) || !noteId) return null;
+  return currentSubjectData.studyNotes.find((note) => note.id === noteId) || null;
+}
+
+function getQuestionTypeLabel(questionOrType, { showCount = false } = {}) {
   const type = typeof questionOrType === 'string' ? questionOrType : questionOrType?.type;
   switch (type) {
     case 'ox':
@@ -118,10 +126,11 @@ function getQuestionTypeLabel(questionOrType) {
     case 'single_choice':
       return '개념 4지선다';
     case 'multi_correct': {
-      const correctCount = Array.isArray(questionOrType?.choices)
-        ? questionOrType.choices.filter((c) => c && c.isCorrect === true).length
-        : 0;
-      return correctCount > 0 ? `복수정답형 (정답 ${correctCount}개)` : '복수정답형';
+      if (showCount && Array.isArray(questionOrType?.choices)) {
+        const correctCount = questionOrType.choices.filter((c) => c && c.isCorrect === true).length;
+        if (correctCount > 0) return `복수정답형 (정답 ${correctCount}개)`;
+      }
+      return '복수정답형';
     }
     case 'single_negative':
       return '단일부정형 (정답 1개)';
@@ -141,7 +150,13 @@ function resolveSelectedChapterIds(subjectData, progress) {
 
 function getCurrentProgress() {
   if (!currentSubjectMeta) {
-    return { selectedChapterIds: [], wrongIds: [], bookmarkIds: [], completedConceptIds: [] };
+    return {
+      selectedChapterIds: [],
+      wrongIds: [],
+      bookmarkIds: [],
+      hintIds: [],
+      completedConceptIds: [],
+    };
   }
   return getSubjectProgress(appState, currentSubjectMeta.id);
 }
@@ -167,6 +182,21 @@ function removeWrongId(questionId) {
   mutateCurrentProgress((prev) => ({
     ...prev,
     wrongIds: prev.wrongIds.filter((id) => id !== questionId),
+  }));
+}
+
+function addHintId(questionId) {
+  if (!questionId) return;
+  mutateCurrentProgress((prev) => ({
+    ...prev,
+    hintIds: Array.from(new Set([...(prev.hintIds || []), questionId])),
+  }));
+}
+
+function removeHintId(questionId) {
+  mutateCurrentProgress((prev) => ({
+    ...prev,
+    hintIds: (prev.hintIds || []).filter((id) => id !== questionId),
   }));
 }
 
@@ -332,19 +362,35 @@ function createStudyNoteCardElement(note) {
   return card;
 }
 
-function openChapterNotesModal(chapterId) {
-  const notes = getChapterStudyNotes(chapterId);
-  if (!ui.noteModal || notes.length === 0) return;
+function openChapterNotesModal(chapterId, { focusNoteId = null, customTitle = null } = {}) {
+  const chapterNotes = getChapterStudyNotes(chapterId);
+  const focusedNote = focusNoteId ? getStudyNoteById(focusNoteId) : null;
+  const displayNotes = focusedNote ? [focusedNote] : chapterNotes;
+  if (!ui.noteModal || displayNotes.length === 0) return;
 
-  ui.noteModalTitle.textContent = `${getChapterLabel(chapterId)} 핵심 개념 요약`;
+  ui.noteModalTitle.textContent = customTitle || `${getChapterLabel(chapterId)} 핵심 개념 요약`;
   ui.noteModalBody.innerHTML = '';
 
   const list = document.createElement('div');
   list.className = 'note-chapter-list';
-  for (const note of notes) {
+  for (const note of displayNotes) {
     list.appendChild(createStudyNoteCardElement(note));
   }
   ui.noteModalBody.appendChild(list);
+
+  if (focusedNote && chapterNotes.length > 1) {
+    const footer = document.createElement('div');
+    footer.className = 'note-modal-footer';
+    const allBtn = document.createElement('button');
+    allBtn.type = 'button';
+    allBtn.className = 'btn btn-ghost';
+    allBtn.textContent = `이 단원 전체 개념 보기 (${chapterNotes.length}주제)`;
+    allBtn.addEventListener('click', () => {
+      openChapterNotesModal(chapterId, { focusNoteId: null });
+    });
+    footer.appendChild(allBtn);
+    ui.noteModalBody.appendChild(footer);
+  }
 
   if (typeof ui.noteModal.showModal === 'function') {
     ui.noteModal.showModal();
@@ -353,15 +399,37 @@ function openChapterNotesModal(chapterId) {
   }
 }
 
-function createNoteQuickButton(chapterId) {
+function createNoteQuickButton(chapterId, focusNoteId = null) {
   const notes = getChapterStudyNotes(chapterId);
-  if (notes.length === 0) return null;
+  if (notes.length === 0 && !getStudyNoteById(focusNoteId)) return null;
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'btn btn-secondary';
   btn.textContent = '관련 개념 보기';
   btn.addEventListener('click', () => {
-    openChapterNotesModal(chapterId);
+    openChapterNotesModal(chapterId, { focusNoteId });
+  });
+  return btn;
+}
+
+function createExamHintButton(question, onAfterUse) {
+  const hasConcept =
+    Boolean(getStudyNoteById(question.noteId)) || getChapterStudyNotes(question.chapterId).length > 0;
+  if (!hasConcept) return null;
+
+  const progress = getCurrentProgress();
+  const isUsed = (progress.hintIds || []).includes(question.id);
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = `hint-btn${isUsed ? ' is-used' : ''}`;
+  btn.textContent = isUsed ? '💡 힌트 사용됨' : '💡 힌트';
+  btn.addEventListener('click', () => {
+    addHintId(question.id);
+    if (typeof onAfterUse === 'function') onAfterUse();
+    openChapterNotesModal(question.chapterId, {
+      focusNoteId: question.noteId || null,
+      customTitle: `💡 힌트 · ${getChapterLabel(question.chapterId)}`,
+    });
   });
   return btn;
 }
@@ -531,10 +599,11 @@ function renderSummary() {
     selectedIds
   );
 
+  const hintCount = (progress.hintIds || []).length;
   ui.statChapters.textContent = `${selectedIds.length} / ${currentSubjectData.chapters.length}`;
   ui.statConcepts.textContent = `${filteredConcepts.length}문항`;
   ui.statExams.textContent = `${filteredExams.length}문항`;
-  ui.statSaved.textContent = `오답 ${progress.wrongIds.length} · 북마크 ${progress.bookmarkIds.length}`;
+  ui.statSaved.textContent = `오답 ${progress.wrongIds.length} · 북마크 ${progress.bookmarkIds.length} · 힌트 ${hintCount}`;
 
   const cfg = currentSubjectMeta.examConfig;
   const multiPct = Math.round(cfg.multiCorrectRatio * 100);
@@ -548,10 +617,12 @@ function renderSummary() {
 
 function updateReviewCounts() {
   const progress = getCurrentProgress();
-  const uniqueTotal = new Set([...progress.wrongIds, ...progress.bookmarkIds]).size;
+  const hintIds = progress.hintIds || [];
+  const uniqueTotal = new Set([...progress.wrongIds, ...progress.bookmarkIds, ...hintIds]).size;
   if (ui.reviewBadge) ui.reviewBadge.textContent = String(uniqueTotal);
   if (ui.reviewWrongCount) ui.reviewWrongCount.textContent = String(progress.wrongIds.length);
   if (ui.reviewBookmarkCount) ui.reviewBookmarkCount.textContent = String(progress.bookmarkIds.length);
+  if (ui.reviewHintCount) ui.reviewHintCount.textContent = String(hintIds.length);
 }
 
 // =========================================================
@@ -1001,7 +1072,7 @@ function renderExamStage() {
     typeBadge.className = `badge ${
       question.type === 'multi_correct' ? 'badge-warning' : ''
     }`;
-    typeBadge.textContent = getQuestionTypeLabel(question);
+    typeBadge.textContent = getQuestionTypeLabel(question, { showCount: showMultiCountHint });
     badges.appendChild(typeBadge);
 
     const chBadge = document.createElement('span');
@@ -1018,6 +1089,8 @@ function renderExamStage() {
 
     const actions = document.createElement('div');
     actions.className = 'question-actions-inline';
+    const hintBtn = createExamHintButton(question, () => renderExamStage());
+    if (hintBtn) actions.appendChild(hintBtn);
     const diagramBtn = createDiagramQuickButton(question.chapterId);
     if (diagramBtn) actions.appendChild(diagramBtn);
     actions.appendChild(createBookmarkButton(question.id, () => renderExamStage()));
@@ -1167,17 +1240,28 @@ function renderReviewStage() {
   updateReviewCounts();
 
   const progress = getCurrentProgress();
-  const targetIds = reviewFilter === 'wrong' ? progress.wrongIds : progress.bookmarkIds;
+  const targetIds =
+    reviewFilter === 'wrong'
+      ? progress.wrongIds
+      : reviewFilter === 'bookmark'
+        ? progress.bookmarkIds
+        : progress.hintIds || [];
   const questionMap = getAllSubjectQuestionsById();
   const items = targetIds.map((id) => questionMap.get(id)).filter(Boolean);
 
   if (items.length === 0) {
     const empty = document.createElement('div');
     empty.className = 'empty-state';
-    empty.textContent =
-      reviewFilter === 'wrong'
-        ? '저장된 오답 문항이 없습니다. 1·2단계에서 틀린 문항이 여기에 자동으로 모입니다.'
-        : '북마크한 문항이 없습니다. 각 문항의 ☆ 북마크 버튼을 눌러 추가하세요.';
+    if (reviewFilter === 'wrong') {
+      empty.textContent =
+        '저장된 오답 문항이 없습니다. 1·2단계에서 틀린 문항이 여기에 자동으로 모입니다.';
+    } else if (reviewFilter === 'bookmark') {
+      empty.textContent =
+        '북마크한 문항이 없습니다. 각 문항의 ☆ 북마크 버튼을 눌러 추가하세요.';
+    } else {
+      empty.textContent =
+        '힌트를 사용한 문항이 없습니다. 2단계 실전 모의고사에서 💡 힌트를 누른 문항이 여기에 자동으로 모입니다.';
+    }
     ui.reviewBody.appendChild(empty);
     return;
   }
@@ -1207,12 +1291,12 @@ function renderReviewStage() {
 
     const typeBadge = document.createElement('span');
     typeBadge.className = 'badge';
-    typeBadge.textContent = getQuestionTypeLabel(question);
+    typeBadge.textContent = getQuestionTypeLabel(question, { showCount: showMultiCountHint });
     badges.appendChild(typeBadge);
 
     const actions = document.createElement('div');
     actions.className = 'question-actions-inline';
-    const noteBtn = createNoteQuickButton(question.chapterId);
+    const noteBtn = createNoteQuickButton(question.chapterId, question.noteId || null);
     if (noteBtn) actions.appendChild(noteBtn);
     const diagramBtn = createDiagramQuickButton(question.chapterId);
     if (diagramBtn) actions.appendChild(diagramBtn);
@@ -1369,6 +1453,19 @@ function renderReviewStage() {
           renderReviewStage();
         });
         actionBar.appendChild(resolveBtn);
+      }
+
+      if ((progress.hintIds || []).includes(question.id) && session.result.isCorrect) {
+        const resolveHintBtn = document.createElement('button');
+        resolveHintBtn.type = 'button';
+        resolveHintBtn.className = 'btn btn-success';
+        resolveHintBtn.textContent = '힌트 목록에서 해제';
+        resolveHintBtn.addEventListener('click', () => {
+          delete reviewSessions[question.id];
+          removeHintId(question.id);
+          renderReviewStage();
+        });
+        actionBar.appendChild(resolveHintBtn);
       }
 
       feedback.appendChild(actionBar);
@@ -1537,6 +1634,20 @@ async function init() {
         }
         rebuildConceptDeck();
         renderConceptStage();
+      });
+    }
+
+    if (ui.toggleMultiCountBtn) {
+      ui.toggleMultiCountBtn.addEventListener('click', () => {
+        showMultiCountHint = !showMultiCountHint;
+        ui.toggleMultiCountBtn.textContent = showMultiCountHint
+          ? '정답 개수 표시: ON'
+          : '정답 개수 표시: OFF';
+        ui.toggleMultiCountBtn.setAttribute('aria-pressed', String(showMultiCountHint));
+        ui.toggleMultiCountBtn.classList.toggle('btn-secondary', showMultiCountHint);
+        ui.toggleMultiCountBtn.classList.toggle('btn-ghost', !showMultiCountHint);
+        if (activeMode === 'exam') renderExamStage();
+        else if (activeMode === 'review') renderReviewStage();
       });
     }
 
