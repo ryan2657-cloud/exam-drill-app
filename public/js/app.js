@@ -15,9 +15,15 @@ import {
   updateSubjectProgress,
 } from './storage.js';
 
+const THEME_STORAGE_KEY = 'exam-drill-app:theme';
+
 const ui = {
   subjectSelect: document.getElementById('subject-select'),
   subjectDescription: document.getElementById('subject-description'),
+  themeToggleBtn: document.getElementById('theme-toggle-btn'),
+  globalSearchInput: document.getElementById('global-search-input'),
+  globalSearchClearBtn: document.getElementById('global-search-clear-btn'),
+  globalSearchResults: document.getElementById('global-search-results'),
   chapterList: document.getElementById('chapter-filter-list'),
   selectAllBtn: document.getElementById('select-all-btn'),
   clearAllBtn: document.getElementById('clear-all-btn'),
@@ -36,6 +42,7 @@ const ui = {
     review: document.getElementById('stage-review'),
     diagrams: document.getElementById('stage-diagrams'),
   },
+  notesViewBtns: Array.from(document.querySelectorAll('[data-notes-view]')),
   notesExpandAllBtn: document.getElementById('notes-expand-all-btn'),
   notesCollapseAllBtn: document.getElementById('notes-collapse-all-btn'),
   notesBody: document.getElementById('notes-body'),
@@ -48,6 +55,9 @@ const ui = {
   newExamBtn: document.getElementById('new-exam-btn'),
   examBody: document.getElementById('exam-body'),
   reviewFilterBtns: Array.from(document.querySelectorAll('[data-review-filter]')),
+  reviewViewBtns: Array.from(document.querySelectorAll('[data-review-view]')),
+  reviewChapterSelect: document.getElementById('review-chapter-select'),
+  reviewClearBtn: document.getElementById('review-clear-btn'),
   reviewWrongCount: document.getElementById('review-wrong-count'),
   reviewBookmarkCount: document.getElementById('review-bookmark-count'),
   reviewHintCount: document.getElementById('review-hint-count'),
@@ -70,6 +80,7 @@ let currentSubjectData = null;
 
 // UI 세션 상태
 let activeMode = 'notes';
+let notesViewMode = 'full'; // 'full' | 'traps'
 let conceptFilter = 'all';
 let conceptUnmasteredOnly = false;
 let conceptShuffled = false;
@@ -89,7 +100,36 @@ let examResult = null;
 let showMultiCountHint = false;
 
 let reviewFilter = 'wrong';
+let reviewViewMode = 'single'; // 'single' | 'list'
+let reviewChapterFilter = 'all';
+let reviewIndex = 0;
 let reviewSessions = {}; // { [questionId]: { question, selected: string[], result: object | null } }
+
+// 문항별 비차단 개념/힌트 사이드 패널 상태: { [paneKey]: { showAll: boolean, title: string } }
+let openInlineNotes = {};
+
+function loadSavedTheme() {
+  try {
+    const saved = globalThis.localStorage?.getItem(THEME_STORAGE_KEY);
+    return saved === 'dark' ? 'dark' : 'light';
+  } catch {
+    return 'light';
+  }
+}
+
+function applyTheme(theme) {
+  const normalized = theme === 'dark' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', normalized);
+  if (ui.themeToggleBtn) {
+    ui.themeToggleBtn.textContent = normalized === 'dark' ? '☀️ 라이트 모드' : '🌙 다크 모드';
+    ui.themeToggleBtn.setAttribute('aria-pressed', String(normalized === 'dark'));
+  }
+  try {
+    globalThis.localStorage?.setItem(THEME_STORAGE_KEY, normalized);
+  } catch {
+    // ignore storage errors
+  }
+}
 
 function showError(message) {
   if (!ui.statusBanner) return;
@@ -168,6 +208,7 @@ function getCurrentProgress() {
       bookmarkIds: [],
       hintIds: [],
       completedConceptIds: [],
+      completedNoteIds: [],
     };
   }
   return getSubjectProgress(appState, currentSubjectMeta.id);
@@ -219,6 +260,18 @@ function markConceptCompleted(questionId) {
   }));
 }
 
+function toggleNoteCompleted(noteId) {
+  if (!noteId) return;
+  mutateCurrentProgress((prev) => {
+    const list = prev.completedNoteIds || [];
+    const exists = list.includes(noteId);
+    return {
+      ...prev,
+      completedNoteIds: exists ? list.filter((id) => id !== noteId) : [...list, noteId],
+    };
+  });
+}
+
 function toggleBookmark(questionId) {
   mutateCurrentProgress((prev) => {
     const exists = prev.bookmarkIds.includes(questionId);
@@ -247,14 +300,48 @@ function openDiagramModal(diagrams, titleText = '관련 필수 도표') {
   }
 }
 
-function createStudyNoteCardElement(note) {
+function createStudyNoteCardElement(note, { showCheck = false, onAfterCheck = null } = {}) {
   const card = document.createElement('article');
   card.className = 'note-card';
+  card.dataset.noteId = note.id;
 
-  const title = document.createElement('h3');
-  title.className = 'note-title';
-  title.textContent = note.title || '핵심 개념';
-  card.appendChild(title);
+  const progress = getCurrentProgress();
+  const isChecked = (progress.completedNoteIds || []).includes(note.id);
+  if (showCheck && isChecked) {
+    card.classList.add('is-checked');
+  }
+
+  if (showCheck) {
+    const top = document.createElement('div');
+    top.className = 'note-card-top';
+
+    const title = document.createElement('h3');
+    title.className = 'note-title';
+    title.textContent = note.title || '핵심 개념';
+
+    const checkLabel = document.createElement('label');
+    checkLabel.className = 'note-check-label';
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = isChecked;
+    cb.addEventListener('change', () => {
+      toggleNoteCompleted(note.id);
+      if (typeof onAfterCheck === 'function') onAfterCheck();
+    });
+    const cbText = document.createElement('span');
+    cbText.textContent = isChecked ? '암기 완료' : '암기 체크';
+    checkLabel.appendChild(cb);
+    checkLabel.appendChild(cbText);
+
+    top.appendChild(title);
+    top.appendChild(checkLabel);
+    card.appendChild(top);
+  } else {
+    const title = document.createElement('h3');
+    title.className = 'note-title';
+    title.textContent = note.title || '핵심 개념';
+    card.appendChild(title);
+  }
 
   if (note.summary) {
     const summary = document.createElement('p');
@@ -415,37 +502,118 @@ function openChapterNotesModal(chapterId, { focusNoteId = null, customTitle = nu
   }
 }
 
-function createNoteQuickButton(chapterId, focusNoteId = null) {
+function createInlineNotePane({ paneKey, chapterId, focusNoteId, onRefresh }) {
+  const state = openInlineNotes[paneKey];
+  if (!state) return null;
+
+  const chapterNotes = getChapterStudyNotes(chapterId);
+  const focusedNote = focusNoteId ? getStudyNoteById(focusNoteId) : null;
+  const displayNotes = !state.showAll && focusedNote ? [focusedNote] : chapterNotes;
+  if (displayNotes.length === 0) return null;
+
+  const pane = document.createElement('aside');
+  pane.className = 'inline-note-pane';
+  pane.setAttribute('aria-label', state.title || '관련 핵심 개념');
+
+  const header = document.createElement('div');
+  header.className = 'inline-note-pane-header';
+
+  const title = document.createElement('p');
+  title.className = 'inline-note-pane-title';
+  title.textContent = state.title || `관련 개념 · ${getChapterLabel(chapterId)}`;
+
+  const closeBtn = document.createElement('button');
+  closeBtn.type = 'button';
+  closeBtn.className = 'btn btn-ghost';
+  closeBtn.textContent = '닫기';
+  closeBtn.addEventListener('click', () => {
+    delete openInlineNotes[paneKey];
+    if (typeof onRefresh === 'function') onRefresh();
+  });
+
+  header.appendChild(title);
+  header.appendChild(closeBtn);
+  pane.appendChild(header);
+
+  const body = document.createElement('div');
+  body.className = 'inline-note-pane-body';
+
+  for (const note of displayNotes) {
+    body.appendChild(createStudyNoteCardElement(note, { showCheck: false }));
+  }
+
+  if (focusedNote && chapterNotes.length > 1) {
+    const toggleAllBtn = document.createElement('button');
+    toggleAllBtn.type = 'button';
+    toggleAllBtn.className = 'btn btn-ghost';
+    toggleAllBtn.textContent = state.showAll
+      ? '이 문제 핵심 주제만 보기'
+      : `이 단원 전체 개념 보기 (${chapterNotes.length}주제)`;
+    toggleAllBtn.addEventListener('click', () => {
+      openInlineNotes[paneKey] = {
+        ...state,
+        showAll: !state.showAll,
+      };
+      if (typeof onRefresh === 'function') onRefresh();
+    });
+    body.appendChild(toggleAllBtn);
+  }
+
+  pane.appendChild(body);
+  return pane;
+}
+
+function createNoteQuickButton(chapterId, focusNoteId = null, paneKey = null, onRefresh = null) {
   const notes = getChapterStudyNotes(chapterId);
   if (notes.length === 0 && !getStudyNoteById(focusNoteId)) return null;
+  const isOpen = paneKey ? Boolean(openInlineNotes[paneKey]) : false;
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'btn btn-secondary';
-  btn.textContent = '관련 개념 보기';
+  btn.textContent = isOpen ? '관련 개념 닫기' : '관련 개념 보기';
   btn.addEventListener('click', () => {
-    openChapterNotesModal(chapterId, { focusNoteId });
+    if (paneKey) {
+      if (openInlineNotes[paneKey]) {
+        delete openInlineNotes[paneKey];
+      } else {
+        openInlineNotes[paneKey] = {
+          showAll: false,
+          title: `관련 개념 · ${getChapterLabel(chapterId)}`,
+        };
+      }
+      if (typeof onRefresh === 'function') onRefresh();
+    } else {
+      openChapterNotesModal(chapterId, { focusNoteId });
+    }
   });
   return btn;
 }
 
-function createExamHintButton(question, onAfterUse) {
+function createExamHintButton(question, paneKey, onAfterUse) {
   const hasConcept =
     Boolean(getStudyNoteById(question.noteId)) || getChapterStudyNotes(question.chapterId).length > 0;
   if (!hasConcept) return null;
 
   const progress = getCurrentProgress();
   const isUsed = (progress.hintIds || []).includes(question.id);
+  const isOpen = paneKey ? Boolean(openInlineNotes[paneKey]) : false;
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = `hint-btn${isUsed ? ' is-used' : ''}`;
-  btn.textContent = isUsed ? '💡 힌트 사용됨' : '💡 힌트';
+  btn.textContent = isOpen ? '💡 힌트 닫기' : isUsed ? '💡 힌트 사용됨' : '💡 힌트';
   btn.addEventListener('click', () => {
-    addHintId(question.id);
+    if (paneKey && openInlineNotes[paneKey]) {
+      delete openInlineNotes[paneKey];
+    } else {
+      addHintId(question.id);
+      if (paneKey) {
+        openInlineNotes[paneKey] = {
+          showAll: false,
+          title: `💡 힌트 · ${getChapterLabel(question.chapterId)}`,
+        };
+      }
+    }
     if (typeof onAfterUse === 'function') onAfterUse();
-    openChapterNotesModal(question.chapterId, {
-      focusNoteId: question.noteId || null,
-      customTitle: `💡 힌트 · ${getChapterLabel(question.chapterId)}`,
-    });
   });
   return btn;
 }
@@ -643,6 +811,242 @@ function updateReviewCounts() {
 }
 
 // =========================================================
+// Global Keyword Search
+// =========================================================
+function ensureChapterSelected(chapterId) {
+  if (!currentSubjectData || !chapterId) return;
+  const current = resolveSelectedChapterIds(currentSubjectData, getCurrentProgress());
+  if (current.includes(chapterId)) return;
+  const nextSet = new Set([...current, chapterId]);
+  const ordered = currentSubjectData.chapters.map((ch) => ch.id).filter((id) => nextSet.has(id));
+  persistSelectedChapters(ordered);
+}
+
+function clearGlobalSearch() {
+  if (ui.globalSearchInput) ui.globalSearchInput.value = '';
+  if (ui.globalSearchClearBtn) ui.globalSearchClearBtn.hidden = true;
+  if (ui.globalSearchResults) {
+    ui.globalSearchResults.innerHTML = '';
+    ui.globalSearchResults.hidden = true;
+  }
+}
+
+function renderGlobalSearch() {
+  if (!ui.globalSearchInput || !ui.globalSearchResults || !currentSubjectData) return;
+  const query = ui.globalSearchInput.value.trim();
+  if (ui.globalSearchClearBtn) ui.globalSearchClearBtn.hidden = query.length === 0;
+
+  if (!query) {
+    ui.globalSearchResults.innerHTML = '';
+    ui.globalSearchResults.hidden = true;
+    return;
+  }
+
+  const needle = query.toLowerCase();
+  const matchesText = (str) => typeof str === 'string' && str.toLowerCase().includes(needle);
+
+  const noteHits = (currentSubjectData.studyNotes || []).filter((n) => {
+    if (matchesText(n.title) || matchesText(n.summary)) return true;
+    if ((n.keyFacts || []).some(matchesText)) return true;
+    if ((n.examTraps || []).some(matchesText)) return true;
+    if (n.comparisonTable) {
+      if ((n.comparisonTable.headers || []).some(matchesText)) return true;
+      if ((n.comparisonTable.rows || []).some((row) => row.some(matchesText))) return true;
+    }
+    return false;
+  });
+
+  const conceptHits = currentSubjectData.conceptQuestions.filter(
+    (q) =>
+      matchesText(q.prompt) ||
+      matchesText(q.explanation) ||
+      matchesText(q.keyPoint) ||
+      matchesText(q.trapPoint) ||
+      (Array.isArray(q.choices) && q.choices.some((c) => matchesText(c.text) || matchesText(c.rationale)))
+  );
+
+  const examHits = currentSubjectData.examQuestions.filter(
+    (q) =>
+      matchesText(q.prompt) ||
+      matchesText(q.summary) ||
+      (Array.isArray(q.choices) && q.choices.some((c) => matchesText(c.text) || matchesText(c.rationale)))
+  );
+
+  ui.globalSearchResults.innerHTML = '';
+  ui.globalSearchResults.hidden = false;
+
+  const totalHits = noteHits.length + conceptHits.length + examHits.length;
+  if (totalHits === 0) {
+    const empty = document.createElement('p');
+    empty.className = 'muted';
+    empty.textContent = `"${query}"에 일치하는 개념이나 문항이 없습니다.`;
+    ui.globalSearchResults.appendChild(empty);
+    return;
+  }
+
+  const MAX_PER_GROUP = 6;
+
+  if (noteHits.length > 0) {
+    const group = document.createElement('div');
+    const title = document.createElement('p');
+    title.className = 'search-group-title';
+    title.textContent = `0단계 핵심 개념 (${noteHits.length}건)`;
+    group.appendChild(title);
+
+    const list = document.createElement('div');
+    list.className = 'search-hit-list';
+    for (const note of noteHits.slice(0, MAX_PER_GROUP)) {
+      const item = document.createElement('div');
+      item.className = 'search-hit-item';
+
+      const textBox = document.createElement('div');
+      textBox.className = 'search-hit-text';
+      const t = document.createElement('p');
+      t.className = 'search-hit-title';
+      t.textContent = `${getChapterLabel(note.chapterId)} · ${note.title}`;
+      const sub = document.createElement('p');
+      sub.className = 'search-hit-sub';
+      sub.textContent = note.summary;
+      textBox.appendChild(t);
+      textBox.appendChild(sub);
+
+      const goBtn = document.createElement('button');
+      goBtn.type = 'button';
+      goBtn.className = 'btn btn-secondary';
+      goBtn.textContent = '개념 보기';
+      goBtn.addEventListener('click', () => {
+        notesViewMode = 'full';
+        for (const b of ui.notesViewBtns) {
+          b.classList.toggle('is-active', b.dataset.notesView === 'full');
+        }
+        ensureChapterSelected(note.chapterId);
+        setActiveMode('notes');
+        const targetEl = ui.notesBody?.querySelector(`[data-note-id="${note.id}"]`);
+        if (targetEl && typeof targetEl.scrollIntoView === 'function') {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+
+      item.appendChild(textBox);
+      item.appendChild(goBtn);
+      list.appendChild(item);
+    }
+    group.appendChild(list);
+    ui.globalSearchResults.appendChild(group);
+  }
+
+  if (conceptHits.length > 0) {
+    const group = document.createElement('div');
+    const title = document.createElement('p');
+    title.className = 'search-group-title';
+    title.textContent = `1단계 개념 드릴 (${conceptHits.length}건)`;
+    group.appendChild(title);
+
+    const list = document.createElement('div');
+    list.className = 'search-hit-list';
+    for (const q of conceptHits.slice(0, MAX_PER_GROUP)) {
+      const item = document.createElement('div');
+      item.className = 'search-hit-item';
+
+      const textBox = document.createElement('div');
+      textBox.className = 'search-hit-text';
+      const t = document.createElement('p');
+      t.className = 'search-hit-title';
+      t.textContent = q.prompt;
+      const sub = document.createElement('p');
+      sub.className = 'search-hit-sub';
+      sub.textContent = `${getChapterLabel(q.chapterId)} · ${getQuestionTypeLabel(q)}`;
+      textBox.appendChild(t);
+      textBox.appendChild(sub);
+
+      const goBtn = document.createElement('button');
+      goBtn.type = 'button';
+      goBtn.className = 'btn btn-secondary';
+      goBtn.textContent = '바로 풀기';
+      goBtn.addEventListener('click', () => {
+        conceptFilter = 'all';
+        conceptUnmasteredOnly = false;
+        for (const b of ui.conceptFilterBtns) {
+          b.classList.toggle('is-active', b.dataset.conceptFilter === 'all');
+        }
+        if (ui.conceptUnmasteredBtn) {
+          ui.conceptUnmasteredBtn.classList.remove('is-active');
+          ui.conceptUnmasteredBtn.setAttribute('aria-pressed', 'false');
+        }
+        ensureChapterSelected(q.chapterId);
+        rebuildConceptDeck();
+        const foundIdx = conceptDeck.findIndex((itemQ) => itemQ.id === q.id);
+        if (foundIdx >= 0) conceptIndex = foundIdx;
+        conceptCurrentResult = null;
+        clearGlobalSearch();
+        setActiveMode('concept');
+        ui.stagePanels.concept?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      item.appendChild(textBox);
+      item.appendChild(goBtn);
+      list.appendChild(item);
+    }
+    group.appendChild(list);
+    ui.globalSearchResults.appendChild(group);
+  }
+
+  if (examHits.length > 0) {
+    const group = document.createElement('div');
+    const title = document.createElement('p');
+    title.className = 'search-group-title';
+    title.textContent = `2단계 실전 문항 (${examHits.length}건)`;
+    group.appendChild(title);
+
+    const list = document.createElement('div');
+    list.className = 'search-hit-list';
+    for (const q of examHits.slice(0, MAX_PER_GROUP)) {
+      const item = document.createElement('div');
+      item.className = 'search-hit-item';
+
+      const textBox = document.createElement('div');
+      textBox.className = 'search-hit-text';
+      const t = document.createElement('p');
+      t.className = 'search-hit-title';
+      t.textContent = q.prompt;
+      const sub = document.createElement('p');
+      sub.className = 'search-hit-sub';
+      sub.textContent = `${getChapterLabel(q.chapterId)} · ${getQuestionTypeLabel(q)}`;
+      textBox.appendChild(t);
+      textBox.appendChild(sub);
+
+      const goBtn = document.createElement('button');
+      goBtn.type = 'button';
+      goBtn.className = 'btn btn-secondary';
+      goBtn.textContent = '바로 풀기';
+      goBtn.addEventListener('click', () => {
+        ensureChapterSelected(q.chapterId);
+        examMode = 'instant';
+        for (const b of ui.examModeBtns) {
+          b.classList.toggle('is-active', b.dataset.examMode === 'instant');
+        }
+        if (examInstantDeck.length === 0) generateNewExamPaper();
+        let foundIdx = examInstantDeck.findIndex((itemQ) => itemQ.id === q.id);
+        if (foundIdx < 0) {
+          examInstantDeck.unshift(shuffleQuestionChoices(q));
+          foundIdx = 0;
+        }
+        examInstantIndex = foundIdx;
+        clearGlobalSearch();
+        setActiveMode('exam');
+        ui.stagePanels.exam?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      item.appendChild(textBox);
+      item.appendChild(goBtn);
+      list.appendChild(item);
+    }
+    group.appendChild(list);
+    ui.globalSearchResults.appendChild(group);
+  }
+}
+
+// =========================================================
 // Stage 0: 핵심 개념 정리
 // =========================================================
 function startChapterConceptDrill(chapterId) {
@@ -702,9 +1106,20 @@ function renderNotesStage() {
   listWrap.className = 'note-chapter-list';
   let renderedSections = 0;
 
+  const progress = getCurrentProgress();
+  const checkedNoteSet = new Set(progress.completedNoteIds || []);
+
   for (const chapter of visibleChapters) {
     const chapterNotes = allNotes.filter((n) => n.chapterId === chapter.id);
     if (chapterNotes.length === 0) continue;
+
+    if (notesViewMode === 'traps') {
+      const notesWithTraps = chapterNotes.filter(
+        (n) => Array.isArray(n.examTraps) && n.examTraps.length > 0
+      );
+      if (notesWithTraps.length === 0) continue;
+    }
+
     renderedSections += 1;
 
     const details = document.createElement('details');
@@ -728,9 +1143,13 @@ function renderNotesStage() {
     heading.appendChild(chevron);
     heading.appendChild(labelText);
 
+    const checkedCount = chapterNotes.filter((n) => checkedNoteSet.has(n.id)).length;
     const countBadge = document.createElement('span');
-    countBadge.className = 'badge badge-primary';
-    countBadge.textContent = `${chapterNotes.length}개 주제`;
+    countBadge.className = `badge ${checkedCount === chapterNotes.length ? 'badge-success' : 'badge-primary'}`;
+    countBadge.textContent =
+      notesViewMode === 'traps'
+        ? `함정 ${chapterNotes.reduce((sum, n) => sum + (n.examTraps?.length || 0), 0)}건`
+        : `${checkedCount} / ${chapterNotes.length} 암기`;
 
     summary.appendChild(heading);
     summary.appendChild(countBadge);
@@ -739,8 +1158,40 @@ function renderNotesStage() {
     const content = document.createElement('div');
     content.className = 'note-chapter-content';
 
-    for (const note of chapterNotes) {
-      content.appendChild(createStudyNoteCardElement(note));
+    if (notesViewMode === 'traps') {
+      for (const note of chapterNotes) {
+        if (!Array.isArray(note.examTraps) || note.examTraps.length === 0) continue;
+        const trapCard = document.createElement('article');
+        trapCard.className = 'trap-only-card';
+        trapCard.dataset.noteId = note.id;
+
+        const title = document.createElement('h3');
+        title.className = 'note-title';
+        title.textContent = note.title || '핵심 개념';
+        trapCard.appendChild(title);
+
+        const callout = document.createElement('div');
+        callout.className = 'note-traps-callout';
+        const trapList = document.createElement('ul');
+        trapList.className = 'note-traps-list';
+        for (const trap of note.examTraps) {
+          const li = document.createElement('li');
+          li.textContent = trap;
+          trapList.appendChild(li);
+        }
+        callout.appendChild(trapList);
+        trapCard.appendChild(callout);
+        content.appendChild(trapCard);
+      }
+    } else {
+      for (const note of chapterNotes) {
+        content.appendChild(
+          createStudyNoteCardElement(note, {
+            showCheck: true,
+            onAfterCheck: () => renderNotesStage(),
+          })
+        );
+      }
     }
 
     const chapterDrillCount = currentSubjectData.conceptQuestions.filter(
@@ -836,9 +1287,12 @@ function renderConceptStage() {
   const question = conceptDeck[conceptIndex];
   const progress = getCurrentProgress();
   const isCompleted = progress.completedConceptIds.includes(question.id);
+  const notePaneKey = `concept-${question.id}`;
 
   const card = document.createElement('article');
   card.className = 'question-card';
+  const mainCol = document.createElement('div');
+  mainCol.className = 'question-main-col';
 
   const metaRow = document.createElement('div');
   metaRow.className = 'question-meta-row';
@@ -871,7 +1325,12 @@ function renderConceptStage() {
   const actions = document.createElement('div');
   actions.className = 'question-actions-inline';
 
-  const noteBtn = createNoteQuickButton(question.chapterId, question.noteId || null);
+  const noteBtn = createNoteQuickButton(
+    question.chapterId,
+    question.noteId || null,
+    notePaneKey,
+    () => renderConceptStage()
+  );
   if (noteBtn) actions.appendChild(noteBtn);
   const diagramBtn = createDiagramQuickButton(question.diagramId);
   if (diagramBtn) actions.appendChild(diagramBtn);
@@ -879,12 +1338,12 @@ function renderConceptStage() {
 
   metaRow.appendChild(badges);
   metaRow.appendChild(actions);
-  card.appendChild(metaRow);
+  mainCol.appendChild(metaRow);
 
   const prompt = document.createElement('p');
   prompt.className = 'question-prompt';
   prompt.textContent = question.prompt;
-  card.appendChild(prompt);
+  mainCol.appendChild(prompt);
 
   const handleAnswer = (answerInput) => {
     if (conceptCurrentResult) return;
@@ -919,7 +1378,7 @@ function renderConceptStage() {
       btn.addEventListener('click', () => handleAnswer(value));
       oxGrid.appendChild(btn);
     }
-    card.appendChild(oxGrid);
+    mainCol.appendChild(oxGrid);
   } else {
     const choiceList = document.createElement('div');
     choiceList.className = 'choice-list';
@@ -948,7 +1407,7 @@ function renderConceptStage() {
       btn.addEventListener('click', () => handleAnswer(choice.id));
       choiceList.appendChild(btn);
     });
-    card.appendChild(choiceList);
+    mainCol.appendChild(choiceList);
   }
 
   if (conceptCurrentResult) {
@@ -987,7 +1446,19 @@ function renderConceptStage() {
       feedback.appendChild(renderChoiceReviews(conceptCurrentResult.choiceReviews));
     }
 
-    card.appendChild(feedback);
+    mainCol.appendChild(feedback);
+  }
+
+  card.appendChild(mainCol);
+  const inlinePane = createInlineNotePane({
+    paneKey: notePaneKey,
+    chapterId: question.chapterId,
+    focusNoteId: question.noteId || null,
+    onRefresh: () => renderConceptStage(),
+  });
+  if (inlinePane) {
+    card.classList.add('has-side-note');
+    card.appendChild(inlinePane);
   }
 
   ui.conceptBody.appendChild(card);
@@ -1115,8 +1586,11 @@ function createExamQuestionCard({
   allowSingleSubmit = false,
   onSingleSubmit = null,
 }) {
+  const paneKey = `${inputNamePrefix}-${question.id}`;
   const card = document.createElement('article');
   card.className = 'question-card';
+  const mainCol = document.createElement('div');
+  mainCol.className = 'question-main-col';
 
   const metaRow = document.createElement('div');
   metaRow.className = 'question-meta-row';
@@ -1148,7 +1622,7 @@ function createExamQuestionCard({
 
   const actions = document.createElement('div');
   actions.className = 'question-actions-inline';
-  const hintBtn = createExamHintButton(question, onRefresh);
+  const hintBtn = createExamHintButton(question, paneKey, onRefresh);
   if (hintBtn) actions.appendChild(hintBtn);
   const diagramBtn = createDiagramQuickButton(question.diagramId);
   if (diagramBtn) actions.appendChild(diagramBtn);
@@ -1156,12 +1630,12 @@ function createExamQuestionCard({
 
   metaRow.appendChild(badges);
   metaRow.appendChild(actions);
-  card.appendChild(metaRow);
+  mainCol.appendChild(metaRow);
 
   const prompt = document.createElement('p');
   prompt.className = 'question-prompt';
   prompt.textContent = question.prompt;
-  card.appendChild(prompt);
+  mainCol.appendChild(prompt);
 
   const choiceList = document.createElement('div');
   choiceList.className = 'choice-list';
@@ -1204,7 +1678,7 @@ function createExamQuestionCard({
     choiceList.appendChild(label);
   });
 
-  card.appendChild(choiceList);
+  mainCol.appendChild(choiceList);
 
   if (allowSingleSubmit && !qResult && typeof onSingleSubmit === 'function') {
     const submitRow = document.createElement('div');
@@ -1225,7 +1699,7 @@ function createExamQuestionCard({
 
     submitRow.appendChild(guide);
     submitRow.appendChild(checkBtn);
-    card.appendChild(submitRow);
+    mainCol.appendChild(submitRow);
   }
 
   if (qResult) {
@@ -1247,7 +1721,19 @@ function createExamQuestionCard({
     }
 
     feedback.appendChild(renderChoiceReviews(qResult.choiceReviews));
-    card.appendChild(feedback);
+    mainCol.appendChild(feedback);
+  }
+
+  card.appendChild(mainCol);
+  const inlinePane = createInlineNotePane({
+    paneKey,
+    chapterId: question.chapterId,
+    focusNoteId: question.noteId || null,
+    onRefresh,
+  });
+  if (inlinePane) {
+    card.classList.add('has-side-note');
+    card.appendChild(inlinePane);
   }
 
   return card;
@@ -1505,6 +1991,90 @@ function getReviewSession(question) {
   return reviewSessions[question.id];
 }
 
+function renderReviewChapterSelect() {
+  if (!ui.reviewChapterSelect || !currentSubjectData) return;
+  ui.reviewChapterSelect.innerHTML = '';
+
+  const allOpt = document.createElement('option');
+  allOpt.value = 'all';
+  allOpt.textContent = '전체 단원';
+  allOpt.selected = reviewChapterFilter === 'all';
+  ui.reviewChapterSelect.appendChild(allOpt);
+
+  for (const ch of currentSubjectData.chapters) {
+    const opt = document.createElement('option');
+    opt.value = ch.id;
+    opt.textContent = getChapterLabel(ch.id);
+    opt.selected = reviewChapterFilter === ch.id;
+    ui.reviewChapterSelect.appendChild(opt);
+  }
+}
+
+function removeFromCurrentReviewList(questionId) {
+  delete reviewSessions[questionId];
+  delete openInlineNotes[`review-${questionId}`];
+  if (reviewFilter === 'wrong') {
+    removeWrongId(questionId);
+  } else if (reviewFilter === 'bookmark') {
+    const progress = getCurrentProgress();
+    if (progress.bookmarkIds.includes(questionId)) {
+      toggleBookmark(questionId);
+    }
+  } else if (reviewFilter === 'hint') {
+    removeHintId(questionId);
+  }
+  renderReviewStage();
+}
+
+function clearCurrentReviewList() {
+  const progress = getCurrentProgress();
+  const questionMap = getAllSubjectQuestionsById();
+  const currentIds =
+    reviewFilter === 'wrong'
+      ? progress.wrongIds
+      : reviewFilter === 'bookmark'
+        ? progress.bookmarkIds
+        : progress.hintIds || [];
+
+  const toRemove = currentIds.filter((id) => {
+    if (reviewChapterFilter === 'all') return true;
+    const q = questionMap.get(id);
+    return q && q.chapterId === reviewChapterFilter;
+  });
+
+  if (toRemove.length === 0) return;
+
+  const listLabel =
+    reviewFilter === 'wrong' ? '오답 목록' : reviewFilter === 'bookmark' ? '북마크' : '힌트 목록';
+  const scopeLabel =
+    reviewChapterFilter === 'all' ? '전체 단원' : getChapterLabel(reviewChapterFilter);
+  if (
+    typeof globalThis.confirm === 'function' &&
+    !globalThis.confirm(`${scopeLabel}의 ${listLabel} ${toRemove.length}문항을 모두 삭제할까요?`)
+  ) {
+    return;
+  }
+
+  const removeSet = new Set(toRemove);
+  for (const id of toRemove) {
+    delete reviewSessions[id];
+    delete openInlineNotes[`review-${id}`];
+  }
+
+  mutateCurrentProgress((prev) => {
+    if (reviewFilter === 'wrong') {
+      return { ...prev, wrongIds: prev.wrongIds.filter((id) => !removeSet.has(id)) };
+    }
+    if (reviewFilter === 'bookmark') {
+      return { ...prev, bookmarkIds: prev.bookmarkIds.filter((id) => !removeSet.has(id)) };
+    }
+    return { ...prev, hintIds: (prev.hintIds || []).filter((id) => !removeSet.has(id)) };
+  });
+
+  reviewIndex = 0;
+  renderReviewStage();
+}
+
 function renderReviewStage() {
   ui.reviewBody.innerHTML = '';
   updateReviewCounts();
@@ -1517,12 +2087,22 @@ function renderReviewStage() {
         ? progress.bookmarkIds
         : progress.hintIds || [];
   const questionMap = getAllSubjectQuestionsById();
-  const items = targetIds.map((id) => questionMap.get(id)).filter(Boolean);
+  const allItems = targetIds.map((id) => questionMap.get(id)).filter(Boolean);
+  const items =
+    reviewChapterFilter === 'all'
+      ? allItems
+      : allItems.filter((q) => q.chapterId === reviewChapterFilter);
+
+  if (ui.reviewClearBtn) {
+    ui.reviewClearBtn.disabled = items.length === 0;
+  }
 
   if (items.length === 0) {
     const empty = document.createElement('div');
     empty.className = 'empty-state';
-    if (reviewFilter === 'wrong') {
+    if (reviewChapterFilter !== 'all' && allItems.length > 0) {
+      empty.textContent = '선택한 단원에 해당하는 복습 문항이 없습니다. 단원 필터를 "전체 단원"으로 바꿔보세요.';
+    } else if (reviewFilter === 'wrong') {
       empty.textContent =
         '저장된 오답 문항이 없습니다. 1·2단계에서 틀린 문항이 여기에 자동으로 모입니다.';
     } else if (reviewFilter === 'bookmark') {
@@ -1530,18 +2110,30 @@ function renderReviewStage() {
         '북마크한 문항이 없습니다. 각 문항의 ☆ 북마크 버튼을 눌러 추가하세요.';
     } else {
       empty.textContent =
-        '힌트를 사용한 문항이 없습니다. 2단계 실전 모의고사에서 💡 힌트를 누른 문항이 여기에 자동으로 모입니다.';
+        '힌트를 사용한 문항이 없습니다. 2단계 실전 문제에서 💡 힌트를 누른 문항이 여기에 자동으로 모입니다.';
     }
     ui.reviewBody.appendChild(empty);
     return;
   }
 
-  items.forEach((rawQuestion, idx) => {
+  if (reviewIndex >= items.length) {
+    reviewIndex = Math.max(0, items.length - 1);
+  }
+
+  const visibleEntries =
+    reviewViewMode === 'single'
+      ? [{ rawQuestion: items[reviewIndex], displayIdx: reviewIndex }]
+      : items.map((rawQuestion, idx) => ({ rawQuestion, displayIdx: idx }));
+
+  visibleEntries.forEach(({ rawQuestion, displayIdx }) => {
     const session = getReviewSession(rawQuestion);
     const question = session.question;
+    const paneKey = `review-${question.id}`;
 
     const card = document.createElement('article');
     card.className = 'question-card';
+    const mainCol = document.createElement('div');
+    mainCol.className = 'question-main-col';
 
     const metaRow = document.createElement('div');
     metaRow.className = 'question-meta-row';
@@ -1551,7 +2143,7 @@ function renderReviewStage() {
 
     const idxBadge = document.createElement('span');
     idxBadge.className = 'badge badge-primary';
-    idxBadge.textContent = `복습 ${idx + 1}`;
+    idxBadge.textContent = `복습 ${displayIdx + 1} / ${items.length}`;
     badges.appendChild(idxBadge);
 
     const chBadge = document.createElement('span');
@@ -1566,20 +2158,34 @@ function renderReviewStage() {
 
     const actions = document.createElement('div');
     actions.className = 'question-actions-inline';
-    const noteBtn = createNoteQuickButton(question.chapterId, question.noteId || null);
+    const noteBtn = createNoteQuickButton(
+      question.chapterId,
+      question.noteId || null,
+      paneKey,
+      () => renderReviewStage()
+    );
     if (noteBtn) actions.appendChild(noteBtn);
     const diagramBtn = createDiagramQuickButton(question.diagramId);
     if (diagramBtn) actions.appendChild(diagramBtn);
-    actions.appendChild(createBookmarkButton(question.id, () => renderReviewStage()));
+    if (reviewFilter !== 'bookmark') {
+      actions.appendChild(createBookmarkButton(question.id, () => renderReviewStage()));
+    }
+
+    const removeBtn = document.createElement('button');
+    removeBtn.type = 'button';
+    removeBtn.className = 'remove-item-btn';
+    removeBtn.textContent = '✕ 목록에서 삭제';
+    removeBtn.addEventListener('click', () => removeFromCurrentReviewList(question.id));
+    actions.appendChild(removeBtn);
 
     metaRow.appendChild(badges);
     metaRow.appendChild(actions);
-    card.appendChild(metaRow);
+    mainCol.appendChild(metaRow);
 
     const prompt = document.createElement('p');
     prompt.className = 'question-prompt';
     prompt.textContent = question.prompt;
-    card.appendChild(prompt);
+    mainCol.appendChild(prompt);
 
     if (question.type === 'ox') {
       const oxGrid = document.createElement('div');
@@ -1601,7 +2207,7 @@ function renderReviewStage() {
         });
         oxGrid.appendChild(btn);
       }
-      card.appendChild(oxGrid);
+      mainCol.appendChild(oxGrid);
     } else {
       const choiceList = document.createElement('div');
       choiceList.className = 'choice-list';
@@ -1650,7 +2256,7 @@ function renderReviewStage() {
         label.appendChild(text);
         choiceList.appendChild(label);
       });
-      card.appendChild(choiceList);
+      mainCol.appendChild(choiceList);
 
       if (!session.result) {
         const checkWrap = document.createElement('div');
@@ -1665,7 +2271,7 @@ function renderReviewStage() {
           renderReviewStage();
         });
         checkWrap.appendChild(checkBtn);
-        card.appendChild(checkWrap);
+        mainCol.appendChild(checkWrap);
       }
     }
 
@@ -1746,11 +2352,52 @@ function renderReviewStage() {
       }
 
       feedback.appendChild(actionBar);
-      card.appendChild(feedback);
+      mainCol.appendChild(feedback);
+    }
+
+    card.appendChild(mainCol);
+    const inlinePane = createInlineNotePane({
+      paneKey,
+      chapterId: question.chapterId,
+      focusNoteId: question.noteId || null,
+      onRefresh: () => renderReviewStage(),
+    });
+    if (inlinePane) {
+      card.classList.add('has-side-note');
+      card.appendChild(inlinePane);
     }
 
     ui.reviewBody.appendChild(card);
   });
+
+  if (reviewViewMode === 'single' && items.length > 1) {
+    const navFooter = document.createElement('div');
+    navFooter.className = 'stage-footer';
+
+    const prevBtn = document.createElement('button');
+    prevBtn.type = 'button';
+    prevBtn.className = 'btn btn-ghost';
+    prevBtn.textContent = '← 이전 복습 문항';
+    prevBtn.disabled = reviewIndex === 0;
+    prevBtn.addEventListener('click', () => {
+      reviewIndex = Math.max(0, reviewIndex - 1);
+      renderReviewStage();
+    });
+
+    const nextBtn = document.createElement('button');
+    nextBtn.type = 'button';
+    nextBtn.className = 'btn btn-primary';
+    nextBtn.textContent = reviewIndex + 1 < items.length ? '다음 복습 문항 →' : '마지막 문항';
+    nextBtn.disabled = reviewIndex + 1 >= items.length;
+    nextBtn.addEventListener('click', () => {
+      reviewIndex = Math.min(items.length - 1, reviewIndex + 1);
+      renderReviewStage();
+    });
+
+    navFooter.appendChild(prevBtn);
+    navFooter.appendChild(nextBtn);
+    ui.reviewBody.appendChild(navFooter);
+  }
 }
 
 // =========================================================
@@ -1847,7 +2494,12 @@ async function selectSubject(subjectId) {
       selectedSubjectId: target.id,
     });
     reviewSessions = {};
+    openInlineNotes = {};
+    reviewChapterFilter = 'all';
+    reviewIndex = 0;
+    clearGlobalSearch();
     renderChapterFilter();
+    renderReviewChapterSelect();
     renderSummary();
     updateReviewCounts();
     rebuildConceptDeck();
@@ -1860,6 +2512,23 @@ async function selectSubject(subjectId) {
 }
 
 async function init() {
+  applyTheme(loadSavedTheme());
+
+  if (ui.themeToggleBtn) {
+    ui.themeToggleBtn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+  }
+
+  if (ui.globalSearchInput) {
+    ui.globalSearchInput.addEventListener('input', () => renderGlobalSearch());
+  }
+
+  if (ui.globalSearchClearBtn) {
+    ui.globalSearchClearBtn.addEventListener('click', () => clearGlobalSearch());
+  }
+
   try {
     const index = await loadSubjects('./data/subjects.json');
     subjectsIndex = index.subjects;
@@ -1885,6 +2554,16 @@ async function init() {
 
     for (const tab of ui.modeTabs) {
       tab.addEventListener('click', () => setActiveMode(tab.dataset.mode));
+    }
+
+    for (const btn of ui.notesViewBtns) {
+      btn.addEventListener('click', () => {
+        notesViewMode = btn.dataset.notesView === 'traps' ? 'traps' : 'full';
+        for (const item of ui.notesViewBtns) {
+          item.classList.toggle('is-active', item === btn);
+        }
+        renderNotesStage();
+      });
     }
 
     if (ui.notesExpandAllBtn) {
@@ -1964,11 +2643,35 @@ async function init() {
     for (const btn of ui.reviewFilterBtns) {
       btn.addEventListener('click', () => {
         reviewFilter = btn.dataset.reviewFilter;
+        reviewIndex = 0;
         for (const item of ui.reviewFilterBtns) {
           item.classList.toggle('is-active', item === btn);
         }
         renderReviewStage();
       });
+    }
+
+    for (const btn of ui.reviewViewBtns) {
+      btn.addEventListener('click', () => {
+        reviewViewMode = btn.dataset.reviewView === 'list' ? 'list' : 'single';
+        reviewIndex = 0;
+        for (const item of ui.reviewViewBtns) {
+          item.classList.toggle('is-active', item === btn);
+        }
+        renderReviewStage();
+      });
+    }
+
+    if (ui.reviewChapterSelect) {
+      ui.reviewChapterSelect.addEventListener('change', () => {
+        reviewChapterFilter = ui.reviewChapterSelect.value || 'all';
+        reviewIndex = 0;
+        renderReviewStage();
+      });
+    }
+
+    if (ui.reviewClearBtn) {
+      ui.reviewClearBtn.addEventListener('click', () => clearCurrentReviewList());
     }
 
     ui.diagramModalClose.addEventListener('click', () => {

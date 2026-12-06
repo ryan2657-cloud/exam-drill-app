@@ -47,13 +47,16 @@ function testLegacyStorageMigration() {
   assert.deepEqual(progress.bookmarkIds, ['c-10-01', 'e-13-01']);
   assert.deepEqual(progress.hintIds, []);
   assert.deepEqual(progress.completedConceptIds, ['c-09-01']);
+  assert.deepEqual(progress.completedNoteIds, []);
 
-  // hintIds 구버전 별칭(hints) 및 중복 제거 호환 검증
+  // hintIds / completedNoteIds 구버전 별칭(hints, checkedNotes) 및 중복 제거 호환 검증
   const hintMigrated = normalizeStorageState({
     selectedSubjectId: 'satellite-nav-2026',
     hints: ['exam-001', 'exam-002', 'exam-001'],
+    checkedNotes: ['note-ch09-1', 'note-ch09-1'],
   });
   assert.deepEqual(hintMigrated.subjects['satellite-nav-2026'].hintIds, ['exam-001', 'exam-002']);
+  assert.deepEqual(hintMigrated.subjects['satellite-nav-2026'].completedNoteIds, ['note-ch09-1']);
 
   // 초기 템플릿 형태({ items: [{ id, text }] }) 호환 방어
   const templateLegacy = normalizeStorageState({

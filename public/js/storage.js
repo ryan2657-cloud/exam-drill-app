@@ -32,6 +32,7 @@ export function createEmptySubjectProgress() {
     bookmarkIds: [],
     hintIds: [],
     completedConceptIds: [],
+    completedNoteIds: [],
     updatedAt: null,
   };
 }
@@ -71,6 +72,9 @@ function normalizeSubjectProgress(rawProgress) {
   const completedConceptIds = normalizeStringIdList(
     rawProgress.completedConceptIds ?? rawProgress.completedIds ?? rawProgress.completedConcepts
   );
+  const completedNoteIds = normalizeStringIdList(
+    rawProgress.completedNoteIds ?? rawProgress.checkedNotes
+  );
 
   return {
     selectedChapterIds,
@@ -78,6 +82,7 @@ function normalizeSubjectProgress(rawProgress) {
     bookmarkIds,
     hintIds,
     completedConceptIds,
+    completedNoteIds,
     updatedAt: typeof rawProgress.updatedAt === 'string' ? rawProgress.updatedAt : null,
   };
 }
@@ -121,6 +126,7 @@ export function normalizeStorageState(raw) {
     Array.isArray(parsed.hints) ||
     Array.isArray(parsed.completedConceptIds) ||
     Array.isArray(parsed.completedIds) ||
+    Array.isArray(parsed.completedNoteIds) ||
     Array.isArray(parsed.selectedChapterIds) ||
     Array.isArray(parsed.selectedChapters) ||
     Array.isArray(parsed.items);
