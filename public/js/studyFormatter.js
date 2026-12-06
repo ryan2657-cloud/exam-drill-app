@@ -1,221 +1,303 @@
-const NUM_FORMULA_PATTERN = [
+// =========================================================================
+// 0단계 핵심 개념 정리 시각화 포매터 (절제된 3색 포인트 + 오답 키워드 단독 강조)
+// - 파란 밑줄 (.hl-blue-line): 핵심 원리·공식
+// - 노란 형광펜 (.hl-yellow): 핵심 암기 수치·단위·규격
+// - 민트 칩 (.hl-mint): 핵심 조건·방향 결론
+// - 빨간 오답 강조 (.hl-trap-wrong): 함정 문장 내 오답 키워드만 단독 강조
+// =========================================================================
+
+const SUMMARY_BLUE_CLAUSES = [
+  '고도가 높을수록 중력이 약해지므로 천천히 돌고 한 바퀴 도는 시간\\(주기\\)이 길어지며',
+  '한반도 상공 높은 각도\\(고앙각\\)에 위성을 집중 배치',
+  '전리층 통과 시 생기는 지연 오차를 수학적으로 없앨 수 있습니다',
+  '수동적\\(Passive\\) 삼변측량 방식',
+  '최소 4개 위성이 필수',
+  '반송파의 위상만 180° 확 뒤집는 BPSK 방식',
+  '단일 항목 중 가장 큰 오차는 전리층 지연\\(4~5 m\\)',
+  '사방으로 넓게 퍼져 있어야 위치 교차점이 정확하게 잡히는데',
+  '위성 시계가 지상보다 하루 약 38 μs 빨라지므로',
+  '발사할 때부터 시계 기준 주파수를 살짝 낮춰서 쏘아 올립니다',
+  '눈금의 1/100까지 정밀하게 추적할 수 있어 각각 3 m, 0\\.3 m 해상도',
+  '서로 겹치지 않는 직교성',
+  '원하는 위성 신호만 1,023으로 크게 솟아오르고',
+  '러시아 GLONASS만 FDMA와 PZ-90을 쓴다는 점',
+  '북쪽 고리가 작고 남쪽 고리가 큰 \'비대칭 8자\' 모양',
+  '\'공통 오차\'만 지울 수 있습니다',
+  '\'고장 시 즉시 경고하는 무결성\\(Integrity\\)\'이 핵심',
+  '동일 위성 조합이 유지되는 거리가 짧아 커버리지 반경이 훨씬 좁습니다',
+  '수온과 수압이 변해 음속이 꺾이고 음파가 휘어지는\\(굴절\\) 원리',
+  '시간 슬롯을 알아서 나누어 쓰는 SOTDMA 방식',
+  '진폭이 아니라 시간 변조로 5bit\\(32개 상태\\)를 표현',
+  '수치·방향을 살짝 비틀어 재출제',
+];
+
+const KEYFACT_BLUE_PATTERNS = [
+  '√2\\s*×\\s*제1우주속도\\s*≈\\s*11\\.2\\s*km/s',
   'v_esc\\s*=\\s*√\\([^)]+\\)',
   'v\\s*=\\s*√\\([^)]+\\)',
   'D\\s*=\\s*3\\.79√h',
-  '2¹⁰\\s*-\\s*1',
-  '2ⁿ\\s*[+-]\\s*1',
+  'DOP\\s*∝\\s*1\\s*/\\s*체적',
+  '2¹⁰\\s*-\\s*1\\s*=\\s*1,023칩',
+  '2ⁿ\\s*-\\s*1',
+  '300\\s*m\\s*×\\s*1/100\\s*=\\s*3\\s*m',
+  '30\\s*m\\s*×\\s*1/100\\s*=\\s*0\\.3\\s*m',
+  '24시간\\s*÷\\s*8시간\\s*=\\s*최소\\s*3기',
+  '32개\\s*상태\\s*=\\s*2⁵\\s*→\\s*5bit',
+  '주파수\\s*제곱에\\s*반비례\\(1/f²\\)',
+  '반송파\\s*주파수\\s*편이\\(도플러\\s*효과\\)',
+  'Taylor\\s*급수로\\s*선형화',
+  '90°\\s*위상\\s*직교\\(Quadrature\\)',
+  '180°\\s*반전',
+  '두\\s*원시\\s*다항식\\(G1,\\s*G2\\)\\s*출력을\\s*XOR\\(⊕\\)\\s*결합',
+  '동일\\s*고유\\s*PN\\s*코드로\\s*역확산\\(Despreading\\)',
+  '원지점\\(고도\\s*높음→속도\\s*느림\\)을\\s*고위도에\\s*배치',
+  '빠른\\s*영역에서\\s*느린\\s*영역\\(SOFAR\\s*축\\)\\s*쪽으로\\s*굴절',
+  '진폭\\s*변조가\\s*아닌\\s*시간\\s*변조',
+];
+
+const KEYFACT_MINT_PATTERNS = [
+  '약\\s*160\\s*km\\s*이상',
+  '공전\\s*속력은\\s*느려지고\\(↓\\),\\s*공전\\s*주기는\\s*길어짐\\(↑\\)',
+  '사각뿔\\s*체적\\s*커짐\\(↑\\)\\s*→\\s*DOP\\s*작아짐\\(↓\\)\\s*→\\s*측위\\s*정밀도\\s*우수\\(↑\\)',
+  '정지궤도\\(GEO\\)\\s*위성\\s*3기\\s*\\+\\s*경사궤도\\(IGSO\\)\\s*위성\\s*5기',
+  '최소\\s*4개\\s*위성\\s*필수',
+  '0\\.00455\\s*Hz\\s*낮게\\s*제작·발사',
+  'C/A\\s*코드로\\s*먼저\\s*시간\\s*동기화\\s*완료\\s*후\\s*대응\\s*P\\s*코드로\\s*전이',
+  '유일하게[^,]+FDMA\\s*방식과\\s*PZ-90\\s*측지계',
+  '민간\\s*독립\\s*글로벌\\s*GNSS',
+  '중복\\s*주파수\\s*국제\\s*우선권\\s*선점',
+  '\'동일\\s*위성\'에만\\s*적용\\s*가능',
+  '극지방\\s*보정\\s*불가',
+  '실제\\s*공항\\s*GBAS에서는\\s*현재\\s*미사용',
+  '크기와\\s*무관하게\\s*모든\\s*여객선',
+  '기준점은\\s*지구\\s*질량중심과\\s*일치',
+  'PRT\\(펄스\\s*반복\\s*주기\\)와\\s*PW\\(펄스폭\\)가\\s*모두\\s*감소',
+  '찬\\s*공기가\\s*아래·따뜻한\\s*공기가\\s*위에\\s*위치',
+  '안개·눈보다\\s*강우에\\s*의한\\s*전파\\s*감쇠가\\s*큼',
+  '기존\\s*LORAN\\s*펄스에\\s*포함\\s*전송',
+  '보정\\s*대상\\s*제외',
+  '높은\\s*지향성',
+  '약\\s*12시간',
+];
+
+const YELLOW_NUM_PATTERNS = [
+  'GPS\\s*약\\s*20,200\\s*km',
+  '약\\s*36,000\\s*km\\s*/\\s*24시간',
+  '약\\s*20,200\\s*km',
+  '약\\s*1,500\\s*m/s',
+  '약\\s*185\\s*km',
+  '약\\s*80\\s*km',
+  '약\\s*100~150\\s*해리',
+  '약\\s*180~240\\s*km',
+  '약\\s*38\\s*μs',
+  '약\\s*11\\s*km',
+  '약\\s*8\\.0\\s*m',
+  '약\\s*8시간',
+  '7\\.9\\s*km/s',
+  '11\\.2\\s*km/s',
+  '154f₀\\s*\\(1575\\.42\\s*MHz[^)]*\\)',
+  '120f₀\\s*\\(1227\\.6\\s*MHz[^)]*\\)',
+  '1176\\.45\\s*MHz',
+  '10\\.23\\s*MHz',
+  '1\\.023\\s*MHz',
+  '285~325\\s*kHz',
+  '108~118\\s*MHz',
+  '161\\.975\\s*MHz',
+  '162\\.025\\s*MHz',
+  '1260~1300\\s*MHz',
+  '2000년\\s*5월\\s*1일',
+  '50\\s*bps',
+  '20\\s*ms',
+  '6초\\s*\\(300비트\\)',
+  '30초',
+  '750초\\s*\\(12\\.5분\\)',
+  '4~5\\s*m',
   '\\{-1,\\s*-65,\\s*63\\}',
-  '1/f²',
-  'f²',
-  '√2배',
-  '√2',
-  '√h',
-  'Δx/Δt',
-  '1/100',
-  '1/50초',
-  '1/10',
-  '2⁵',
-  '2⁴',
-  '154f₀',
-  '120f₀',
-  'f₀/10',
-  'f₀',
-  'τ\\s*=\\s*0',
-  'tᵤ',
-  'RTCA\\s*DO-\\d+',
-  'DO-\\d+',
+  '1,023',
+  '300\\s*m',
+  '30\\s*m',
+  '3\\s*m',
+  '0\\.3\\s*m',
+  '1\\s*ms',
+  '3분\\s*주기',
+  '6분\\s*주기',
+  '총톤수\\s*300톤\\s*이상',
+  'RTCA\\s*DO-229',
+  'RTCA\\s*DO-246',
   'RTCM\\s*SC-104',
   'WGS-84',
   'PZ-90',
   'CGCS2000',
   'GTRF',
-  'CAT-(?:III|II/III|II|I)',
-  'L-band',
-  'v[23]\\.x',
-  '9th\\s*pulse',
-  'Euro-fix',
-  '2000년\\s*5월\\s*1일',
-  '\\d[\\d,.~·/\\-]*\\s*(?:km/s|m/s|MHz|kHz|Hz|bps|ms|μs|km대|km|m|해리|시간|분|초|주일|주|기|개소|개|배|톤|비트|칩|°|bit|항성일)',
-  'cm급',
-  '수\\s*m급',
-].join('|');
+  'CAT-II\\s*/\\s*III',
+  'CAT-I',
+  '9th\\s*pulse\\(미국\\)',
+  'Euro-fix\\(유럽\\)',
+  '총\\s*8기',
+  'MCS\\)\\s*1개소',
+  'GCS\\)\\s*3개소',
+  'MS\\)\\s*5개소',
+  '해양\\s*기준국\\s*11개소',
+  '내륙\\s*기준국\\s*6개소',
+];
 
-const TERM_PATTERN = [
-  'C/A\\s*코드',
-  'P\\s*코드',
-  'Y\\s*코드',
-  'M\\s*코드',
-  'PN\\s*코드',
-  'Gold\\s*Code',
-  'Open\\s*Service',
-  'Near-Far',
-  'SOFAR\\s*축',
-  'Subframe\\s*[\\d·~,]+',
-  'Superframe',
-  'Frame',
-  'Ephemeris',
-  'Almanac',
-  'DGNSS',
-  'GNSS',
-  'KPS',
-  'GLONASS',
-  'GALILEO',
-  'BeiDou',
-  'QZSS',
-  'GPS',
-  'LEO',
-  'MEO',
-  'GEO',
-  'HEO',
-  'IGSO',
-  'QZO',
-  'MCS',
-  'GCS',
-  'MS',
-  'SA',
-  'BPSK',
-  'VLBI',
-  'RTK',
-  'DOP',
-  'LFSR',
-  'CDMA',
-  'FDMA',
-  'CAS',
-  'DGPS',
-  'RINEX',
-  'SBAS',
-  'GBAS',
-  'NDGPS',
-  'DARC',
-  'SONAR',
-  'SOTDMA',
-  'AIS',
-  'DP',
-  'eLoran',
-  'TOA',
-  'PRT',
-  'PW',
-  'XOR',
-  'L1',
-  'L2',
-  'L5',
-  'E6',
-  'VHF',
-  'MF',
-  'FM',
-  '상업용\\s*초정밀\\s*서비스',
-  '제1우주속도',
-  '제2우주속도',
-  '탈출속력',
-  '만유인력',
-  '원심력',
-  '원지점',
-  '근지점',
-  '독립방식',
-  '종속방식',
-  '주통제국',
-  '지상안테나',
-  '감시국',
-  '이중주파수',
-  '전리층\\s*지연',
-  '대류권\\s*지연',
-  '전리층',
-  '대류권',
-  '수동적\\(Passive\\)',
-  '삼변측량',
-  '도플러\\s*효과',
-  '의사거리',
-  '반송파\\s*위상',
-  '상대측위',
-  '단독측위',
-  '항법메시지',
-  '정밀\\s*궤도력',
-  '개략\\s*궤도',
-  '개략궤도',
-  '다중경로',
-  '일반\\s*상대론',
-  '특수\\s*상대론',
-  '상대성이론',
-  '위상\\s*직교',
-  '위상\\s*반전',
-  '역확산',
-  '직교성',
-  '자기상관',
-  '상호상관',
-  '스펙트럼\\s*확산',
-  '무결성',
-  '의사위성',
-  '유효\\s*기선거리',
-  '공통\\s*오차',
-  '비공통\\s*오차',
-  '동일\\s*위성',
-  '계절\\s*수온약층',
-  '수온약층',
-  '심해\\s*등온층',
-  '등온층',
-  '해수표면층',
-  '음파\\s*굴절',
-  '굴절',
-  '지향성',
-  '동적\\s*정보',
-  '정적\\s*정보',
-  '지오이드',
-  '지구\\s*질량중심',
-  '온도\\s*역전',
-  '강우',
-  '시간\\s*변조',
-  '진폭\\s*변조',
-  '초굴절',
-  '아굴절',
-  '비대칭\\s*8자',
-  '준천정위성',
-  '정지궤도',
-  '경사궤도',
-  '저궤도',
-  '중궤도',
-  '장타원궤도',
-  '민간\\s*독립',
-  '유료\\s*암호화',
-  '반비례',
-  '정비례',
-].join('|');
+const SUMMARY_REGEX = new RegExp(`(${SUMMARY_BLUE_CLAUSES.join('|')})`, 'gu');
 
-const MASTER_TOKEN_REGEX = new RegExp(
-  `\\*\\*([^*]+)\\*\\*|(${NUM_FORMULA_PATTERN})|(↑)|(↓)|(→|↔|\\bvs\\b)|(?<![A-Za-z0-9])(${TERM_PATTERN})(?![A-Za-z0-9])`,
+const FACT_REGEX = new RegExp(
+  `(${KEYFACT_BLUE_PATTERNS.join('|')})|(${KEYFACT_MINT_PATTERNS.join('|')})|(${YELLOW_NUM_PATTERNS.join('|')})`,
+  'gu'
+);
+
+const TABLE_REGEX = new RegExp(
+  `(${KEYFACT_BLUE_PATTERNS.join('|')})|(${KEYFACT_MINT_PATTERNS.join('|')})|(${YELLOW_NUM_PATTERNS.join('|')})`,
   'gu'
 );
 
 /**
- * 평문(또는 **강조** 포함 문자열)을 안전한 시각 토큰 배열로 분해한다.
+ * 함정 문장에서 "오답 키워드" 위치만 정밀하게 찾아낸다.
+ * 원문 구조는 절대 변경하지 않고, 오답 키워드만 강조할 수 있게 구간을 반환한다.
  */
-export function tokenizeStudyText(text) {
+const EXPLICIT_WRONG_KEYWORDS = [
+  '속력이\\s*빨라진다고',
+  '독립방식이라고',
+  '감시국\\(MS\\)이\\s*위성에\\s*직접\\s*명령을\\s*송신',
+  '이전\\s*위치와\\s*현재\\s*위치의\\s*차이\\(Δx/Δt\\)',
+  '진폭변조나\\s*90°\\s*위상\\s*회전',
+  '한쪽에\\s*좁게\\s*몰릴수록\\s*정밀도가\\s*높아진다',
+  'P\\s*코드로\\s*먼저\\s*동기화하고\\s*C/A로\\s*넘어간다',
+  'GPS\\(CDMA\\)',
+  'GLONASS에\\s*CDMA나\\s*WGS-84',
+  'GALILEO(?=가\\s*아니라)',
+  '일본\\s*상공에서\\s*속도가\\s*빨라져\\s*윗고리가\\s*크다고',
+  '다중경로나\\s*수신기\\s*내부\\s*잡음까지\\s*완벽히\\s*제거',
+  '우주\\s*GPS\\s*신호가\\s*선명해진다',
+  '전\\s*구간에서\\s*계속\\s*증가\\(또는\\s*감소\\)',
+  '소형\\s*여객선은\\s*제외된다',
+  '수신기\\s*내부\\s*지연까지\\s*보정',
+  '진폭\\s*변조',
+  '4bit',
+  '대류권으로\\s*치환',
+  '고주파가\\s*저주파보다\\s*낮은\\s*위치에서\\s*반사',
+  '안테나\\s*높이\\(h\\)에\\s*정비례',
+  '따뜻한\\s*공기가\\s*아래에\\s*위치',
+  '맞바꾸는',
+  '뒤바꾸는',
+  '교차\\s*오염',
+];
+
+const TRAP_WRONG_REGEX = new RegExp(
+  `'([^']+)'|(${EXPLICIT_WRONG_KEYWORDS.join('|')})`,
+  'gu'
+);
+
+function findTopLevelArrowPos(text) {
+  let inQuote = false;
+  let depth = 0;
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text[i];
+    if (ch === "'") {
+      inQuote = !inQuote;
+    } else if (!inQuote) {
+      if (ch === '(') depth += 1;
+      else if (ch === ')' && depth > 0) depth -= 1;
+      else if (depth === 0 && text.slice(i, i + 3) === ' → ') return i;
+    }
+  }
+  return -1;
+}
+
+/**
+ * 작은따옴표 안의 내용이 '정답' 강조인지 '오답' 강조인지 문맥으로 판별한다.
+ * 예: '2배'가 아니라 '√2배' → '2배'만 오답, '√2배'는 정답이므로 오답 강조 제외.
+ */
+function isQuotedTextRightAnswer(fullText, matchStart, matchEnd) {
+  const before = fullText.slice(Math.max(0, matchStart - 28), matchStart);
+  const after = fullText.slice(matchEnd, Math.min(fullText.length, matchEnd + 16));
+
+  // "... 아니라 ... '정답'" 패턴
+  if (/아니라\s*(?:항상\s+|반대로\s+|속도가\s*느려지는\s+|1\/10인\s+)?$/u.test(before)) {
+    return true;
+  }
+  // "→ ... '정답'" 패턴 (화살표 오른쪽은 정답 영역)
+  const arrowPos = findTopLevelArrowPos(fullText);
+  if (arrowPos !== -1 && matchStart > arrowPos) {
+    return true;
+  }
+  // "'작을수록' 좋고", "'클수록' 좋다" 등 긍정 서술
+  if (/^\s*(?:좋고|좋다|이다|으로\s*굴절|여객선이\s*의무)/u.test(after) && !/아니라/u.test(after)) {
+    if (!/(?:속이|바꾸|착각|함정|치환|역전|보낸다고)/u.test(before)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/**
+ * 텍스트를 모드별(summary | fact | table | trap) 토큰 배열로 무손실 분해한다.
+ */
+export function tokenizeStudyText(text, mode = 'fact') {
   if (typeof text !== 'string' || !text) return [];
 
+  if (mode === 'trap') {
+    const tokens = [];
+    let lastIndex = 0;
+    const arrowPos = findTopLevelArrowPos(text);
+    TRAP_WRONG_REGEX.lastIndex = 0;
+
+    let match;
+    while ((match = TRAP_WRONG_REGEX.exec(text)) !== null) {
+      const start = match.index;
+      const end = TRAP_WRONG_REGEX.lastIndex;
+
+      if (match[1] !== undefined) {
+        if (isQuotedTextRightAnswer(text, start, end)) {
+          continue;
+        }
+        if (start > lastIndex) {
+          tokens.push({ type: 'text', value: text.slice(lastIndex, start) });
+        }
+        tokens.push({ type: 'trap_wrong', value: match[0] });
+        lastIndex = end;
+      } else if (match[2] !== undefined) {
+        if (arrowPos !== -1 && start > arrowPos) {
+          continue;
+        }
+        if (start > lastIndex) {
+          tokens.push({ type: 'text', value: text.slice(lastIndex, start) });
+        }
+        tokens.push({ type: 'trap_wrong', value: match[2] });
+        lastIndex = end;
+      }
+    }
+
+    if (lastIndex < text.length) {
+      tokens.push({ type: 'text', value: text.slice(lastIndex) });
+    }
+    return tokens;
+  }
+
+  const regex = mode === 'summary' ? SUMMARY_REGEX : mode === 'table' ? TABLE_REGEX : FACT_REGEX;
   const tokens = [];
   let lastIndex = 0;
-  MASTER_TOKEN_REGEX.lastIndex = 0;
+  regex.lastIndex = 0;
 
   let match;
-  while ((match = MASTER_TOKEN_REGEX.exec(text)) !== null) {
+  while ((match = regex.exec(text)) !== null) {
     if (match.index > lastIndex) {
       tokens.push({ type: 'text', value: text.slice(lastIndex, match.index) });
     }
 
-    if (match[1] !== undefined) {
-      tokens.push({ type: 'bold', value: match[1] });
+    if (mode === 'summary') {
+      tokens.push({ type: 'blue', value: match[1] });
+    } else if (match[1] !== undefined) {
+      tokens.push({ type: 'blue', value: match[1] });
     } else if (match[2] !== undefined) {
-      tokens.push({ type: 'num', value: match[2] });
+      tokens.push({ type: 'mint', value: match[2] });
     } else if (match[3] !== undefined) {
-      tokens.push({ type: 'up', value: match[3] });
-    } else if (match[4] !== undefined) {
-      tokens.push({ type: 'down', value: match[4] });
-    } else if (match[5] !== undefined) {
-      tokens.push({ type: 'flow', value: match[5] });
-    } else if (match[6] !== undefined) {
-      tokens.push({ type: 'term', value: match[6] });
+      tokens.push({ type: 'yellow', value: match[3] });
     }
 
-    lastIndex = MASTER_TOKEN_REGEX.lastIndex;
+    lastIndex = regex.lastIndex;
   }
 
   if (lastIndex < text.length) {
@@ -226,147 +308,33 @@ export function tokenizeStudyText(text) {
 }
 
 /**
- * keyFact 문자열을 "항목 라벨 : 핵심 내용" 2단 구조로 분리한다.
- */
-export function splitKeyFact(factText) {
-  if (typeof factText !== 'string') return { label: null, body: '' };
-  const idx = factText.indexOf(':');
-  if (idx <= 0 || idx > 42) {
-    return { label: null, body: factText.trim() };
-  }
-
-  const label = factText.slice(0, idx).trim();
-  const body = factText.slice(idx + 1).trim();
-
-  // 괄호가 열리고 닫히지 않은 상태에서 콜론이 나온 경우는 분할하지 않음
-  const openParens = (label.match(/\(/g) || []).length;
-  const closeParens = (label.match(/\)/g) || []).length;
-  if (!label || !body || openParens !== closeParens) {
-    return { label: null, body: factText.trim() };
-  }
-
-  return { label, body };
-}
-
-/**
- * 따옴표('...') 및 괄호(...) 바깥에 있는 첫 번째 ' → ' 위치를 찾는다.
- */
-function findTopLevelArrowIndex(text) {
-  let inSingleQuote = false;
-  let parenDepth = 0;
-  for (let i = 0; i < text.length; i += 1) {
-    const ch = text[i];
-    if (ch === "'") {
-      inSingleQuote = !inSingleQuote;
-      continue;
-    }
-    if (!inSingleQuote) {
-      if (ch === '(') {
-        parenDepth += 1;
-        continue;
-      }
-      if (ch === ')' && parenDepth > 0) {
-        parenDepth -= 1;
-        continue;
-      }
-      if (parenDepth === 0 && text.slice(i, i + 3) === ' → ') {
-        return i;
-      }
-    }
-  }
-  return -1;
-}
-
-/**
- * 시험 단골 함정 문장을 "❌ 오답 함정 / ✅ 정답" 대비 구조로 분석한다.
- */
-export function parseTrapStructure(trapText) {
-  const raw = typeof trapText === 'string' ? trapText.trim() : '';
-  if (!raw) return { kind: 'plain', text: '' };
-
-  // 1) "오답 함정 설명 → 올바른 정답" 형태
-  const arrowIdx = findTopLevelArrowIndex(raw);
-  if (arrowIdx > 0) {
-    const wrongPart = raw.slice(0, arrowIdx).trim();
-    const rightPart = raw.slice(arrowIdx + 3).trim();
-    if (wrongPart && rightPart) {
-      return { kind: 'split', wrongPart, rightPart };
-    }
-  }
-
-  // 2) "... '오답'가/이 아니라 ... '정답'..." 형태
-  const notButQuoted = raw.match(
-    /^(.*?)'([^']+)'(?:가|이)\s*아니라\s*(?:항상\s+|반대로\s+|속도가\s*느려지는\s+|1\/10인\s+)?'([^']+)'(.*)$/u
-  );
-  if (notButQuoted) {
-    return {
-      kind: 'not_but',
-      prefix: notButQuoted[1],
-      wrong: notButQuoted[2],
-      right: notButQuoted[3],
-      suffix: notButQuoted[4],
-    };
-  }
-
-  // 3) "... A가/이 아니라 B이다" 형태 (예: GPS(CDMA)가 아니라 러시아 GLONASS(FDMA)이다)
-  const notButPlain = raw.match(/^(.*?)\s+([^\s]+)(?:가|이)\s*아니라\s+(.+?)(이다\.?)$/u);
-  if (notButPlain) {
-    return {
-      kind: 'not_but',
-      prefix: `${notButPlain[1]} `,
-      wrong: notButPlain[2],
-      right: notButPlain[3],
-      suffix: notButPlain[4],
-    };
-  }
-
-  // 4) "... 주의 (정답 요약)." 형태
-  const cautionParen = raw.match(/^(.*?주의)\s*\(([^()]+)\)\.?$/u);
-  if (cautionParen) {
-    const rightPart = cautionParen[2].replace(/^정답:\s*/u, '').trim();
-    return {
-      kind: 'split',
-      wrongPart: cautionParen[1].trim(),
-      rightPart,
-    };
-  }
-
-  return { kind: 'plain', text: raw };
-}
-
-/**
  * DOM 환경에서 토큰 배열을 안전하게 DocumentFragment로 변환한다.
  */
-export function buildFormattedFragment(text, doc = globalThis.document) {
+export function buildFormattedFragment(text, mode = 'fact', doc = globalThis.document) {
   const fragment = doc.createDocumentFragment();
-  const tokens = tokenizeStudyText(text);
+  const tokens = tokenizeStudyText(text, mode);
 
   for (const token of tokens) {
     if (token.type === 'text') {
       fragment.appendChild(doc.createTextNode(token.value));
-    } else if (token.type === 'bold' || token.type === 'term') {
-      const strong = doc.createElement('strong');
-      strong.className = 'hl-term';
-      strong.textContent = token.value;
-      fragment.appendChild(strong);
-    } else if (token.type === 'num') {
+    } else if (token.type === 'blue') {
       const span = doc.createElement('span');
-      span.className = 'hl-num';
+      span.className = 'hl-blue-line';
       span.textContent = token.value;
       fragment.appendChild(span);
-    } else if (token.type === 'up') {
+    } else if (token.type === 'mint') {
       const span = doc.createElement('span');
-      span.className = 'hl-arrow hl-up';
+      span.className = 'hl-mint';
+      span.textContent = `✓ ${token.value}`;
+      fragment.appendChild(span);
+    } else if (token.type === 'yellow') {
+      const span = doc.createElement('span');
+      span.className = 'hl-yellow';
       span.textContent = token.value;
       fragment.appendChild(span);
-    } else if (token.type === 'down') {
+    } else if (token.type === 'trap_wrong') {
       const span = doc.createElement('span');
-      span.className = 'hl-arrow hl-down';
-      span.textContent = token.value;
-      fragment.appendChild(span);
-    } else if (token.type === 'flow') {
-      const span = doc.createElement('span');
-      span.className = 'hl-arrow hl-flow';
+      span.className = 'hl-trap-wrong';
       span.textContent = token.value;
       fragment.appendChild(span);
     }
@@ -376,105 +344,22 @@ export function buildFormattedFragment(text, doc = globalThis.document) {
 }
 
 /**
- * 함정 포인트 1건을 "❌ 오답 함정 → ✅ 정답" 시각 대비 요소로 생성한다.
+ * 시험 출제 함정 1건을 원문 그대로 유지하고 오답 키워드만 강조해 렌더링한다.
  */
 export function createFormattedTrapElement(trapText, doc = globalThis.document) {
   const li = doc.createElement('li');
   li.className = 'trap-item-row';
 
-  const parsed = parseTrapStructure(trapText);
-
-  if (parsed.kind === 'split') {
-    const wrongLine = doc.createElement('div');
-    wrongLine.className = 'trap-line trap-line-wrong';
-
-    const wrongTag = doc.createElement('span');
-    wrongTag.className = 'trap-chip trap-chip-wrong';
-    wrongTag.textContent = '❌ 함정';
-    wrongLine.appendChild(wrongTag);
-
-    const wrongSpan = doc.createElement('span');
-    wrongSpan.className = 'trap-wrong-text';
-    wrongSpan.appendChild(buildFormattedFragment(parsed.wrongPart, doc));
-    wrongLine.appendChild(wrongSpan);
-
-    const rightLine = doc.createElement('div');
-    rightLine.className = 'trap-line trap-line-right';
-
-    const rightTag = doc.createElement('span');
-    rightTag.className = 'trap-chip trap-chip-right';
-    rightTag.textContent = '✅ 정답';
-    rightLine.appendChild(rightTag);
-
-    const rightSpan = doc.createElement('span');
-    rightSpan.className = 'trap-right-text';
-    rightSpan.appendChild(buildFormattedFragment(parsed.rightPart, doc));
-    rightLine.appendChild(rightSpan);
-
-    li.appendChild(wrongLine);
-    li.appendChild(rightLine);
-    return li;
-  }
-
-  if (parsed.kind === 'not_but') {
-    const line = doc.createElement('div');
-    line.className = 'trap-line trap-line-inline';
-
-    if (parsed.prefix) {
-      line.appendChild(buildFormattedFragment(parsed.prefix, doc));
-    }
-
-    const del = doc.createElement('del');
-    del.className = 'trap-inline-wrong';
-    del.textContent = `❌ ${parsed.wrong}`;
-    line.appendChild(del);
-
-    const arrow = doc.createElement('span');
-    arrow.className = 'hl-arrow hl-flow';
-    arrow.textContent = ' → ';
-    line.appendChild(arrow);
-
-    const right = doc.createElement('strong');
-    right.className = 'trap-inline-right';
-    right.textContent = `✅ ${parsed.right}`;
-    line.appendChild(right);
-
-    if (parsed.suffix) {
-      line.appendChild(buildFormattedFragment(parsed.suffix, doc));
-    }
-
-    li.appendChild(line);
-    return li;
-  }
-
-  // 일반 함정 문장: 작은따옴표로 강조된 오답 예시가 있으면 빨간 취소선으로 강조
-  const line = doc.createElement('div');
-  line.className = 'trap-line trap-line-inline';
-
-  const warnTag = doc.createElement('span');
-  warnTag.className = 'trap-chip trap-chip-wrong';
-  warnTag.textContent = '❌ 주의';
-  line.appendChild(warnTag);
+  const icon = doc.createElement('span');
+  icon.className = 'trap-row-icon';
+  icon.setAttribute('aria-hidden', 'true');
+  icon.textContent = '⚠';
+  li.appendChild(icon);
 
   const body = doc.createElement('span');
-  const hasTrapVerb = /속이|치환|바꾸|착각|역전|함정/.test(parsed.text);
-  if (hasTrapVerb && parsed.text.includes("'")) {
-    const parts = parsed.text.split(/('[^']+')/gu);
-    for (const part of parts) {
-      if (part.startsWith("'") && part.endsWith("'") && part.length > 2) {
-        const del = doc.createElement('del');
-        del.className = 'trap-inline-wrong';
-        del.textContent = part.slice(1, -1);
-        body.appendChild(del);
-      } else if (part) {
-        body.appendChild(buildFormattedFragment(part, doc));
-      }
-    }
-  } else {
-    body.appendChild(buildFormattedFragment(parsed.text, doc));
-  }
+  body.className = 'trap-row-text';
+  body.appendChild(buildFormattedFragment(trapText, 'trap', doc));
+  li.appendChild(body);
 
-  line.appendChild(body);
-  li.appendChild(line);
   return li;
 }

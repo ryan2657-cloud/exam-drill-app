@@ -1,5 +1,5 @@
-import { loadSubjectData, loadSubjects } from './dataLoader.js?v=20261206-8';
-import { createDiagramCardElement } from './diagrams.js?v=20261206-8';
+import { loadSubjectData, loadSubjects } from './dataLoader.js?v=20261206-9';
+import { createDiagramCardElement } from './diagrams.js?v=20261206-9';
 import {
   buildExamPaper,
   filterQuestionsByChapters,
@@ -7,18 +7,17 @@ import {
   gradeQuestion,
   shuffleArray,
   shuffleQuestionChoices,
-} from './quizEngine.js?v=20261206-8';
+} from './quizEngine.js?v=20261206-9';
 import {
   getSubjectProgress,
   loadAppState,
   saveAppState,
   updateSubjectProgress,
-} from './storage.js?v=20261206-8';
+} from './storage.js?v=20261206-9';
 import {
   buildFormattedFragment,
   createFormattedTrapElement,
-  splitKeyFact,
-} from './studyFormatter.js?v=20261206-8';
+} from './studyFormatter.js?v=20261206-9';
 
 const THEME_STORAGE_KEY = 'exam-drill-app:theme';
 
@@ -351,7 +350,7 @@ function createStudyNoteCardElement(note, { showCheck = false, onAfterCheck = nu
   if (note.summary) {
     const summary = document.createElement('p');
     summary.className = 'note-summary';
-    summary.appendChild(buildFormattedFragment(note.summary));
+    summary.appendChild(buildFormattedFragment(note.summary, 'summary'));
     card.appendChild(summary);
   }
 
@@ -359,26 +358,24 @@ function createStudyNoteCardElement(note, { showCheck = false, onAfterCheck = nu
     const factsWrap = document.createElement('div');
     const label = document.createElement('p');
     label.className = 'note-section-label';
-    label.textContent = '필수 암기 핵심 포인트';
+    label.textContent = '필수 암기 포인트';
     factsWrap.appendChild(label);
 
     const list = document.createElement('ul');
     list.className = 'note-facts';
     for (const fact of note.keyFacts) {
-      const { label: factLabel, body: factBody } = splitKeyFact(fact);
       const li = document.createElement('li');
-      li.className = factLabel ? 'fact-row' : 'fact-row is-plain';
+      li.className = 'fact-row';
 
-      if (factLabel) {
-        const labelEl = document.createElement('span');
-        labelEl.className = 'fact-label';
-        labelEl.textContent = factLabel;
-        li.appendChild(labelEl);
-      }
+      const icon = document.createElement('span');
+      icon.className = 'fact-check-icon';
+      icon.setAttribute('aria-hidden', 'true');
+      icon.textContent = '✓';
+      li.appendChild(icon);
 
       const bodyEl = document.createElement('div');
       bodyEl.className = 'fact-body';
-      bodyEl.appendChild(buildFormattedFragment(factBody));
+      bodyEl.appendChild(buildFormattedFragment(fact, 'fact'));
       li.appendChild(bodyEl);
 
       list.appendChild(li);
@@ -393,6 +390,12 @@ function createStudyNoteCardElement(note, { showCheck = false, onAfterCheck = nu
     Array.isArray(note.comparisonTable.rows) &&
     note.comparisonTable.headers.length > 0
   ) {
+    const tableSection = document.createElement('div');
+    const tableLabel = document.createElement('p');
+    tableLabel.className = 'note-section-label';
+    tableLabel.textContent = '핵심 비교표';
+    tableSection.appendChild(tableLabel);
+
     const tableWrap = document.createElement('div');
     tableWrap.className = 'note-table-wrap';
 
@@ -416,12 +419,9 @@ function createStudyNoteCardElement(note, { showCheck = false, onAfterCheck = nu
       row.forEach((cellText, cellIdx) => {
         const td = document.createElement('td');
         if (cellIdx === 0) {
-          const strong = document.createElement('strong');
-          strong.className = 'hl-term';
-          strong.textContent = cellText;
-          td.appendChild(strong);
+          td.textContent = cellText;
         } else {
-          td.appendChild(buildFormattedFragment(cellText));
+          td.appendChild(buildFormattedFragment(cellText, 'table'));
         }
         tr.appendChild(td);
       });
@@ -429,7 +429,8 @@ function createStudyNoteCardElement(note, { showCheck = false, onAfterCheck = nu
     }
     table.appendChild(tbody);
     tableWrap.appendChild(table);
-    card.appendChild(tableWrap);
+    tableSection.appendChild(tableWrap);
+    card.appendChild(tableSection);
   }
 
   if (Array.isArray(note.examTraps) && note.examTraps.length > 0) {
@@ -438,7 +439,7 @@ function createStudyNoteCardElement(note, { showCheck = false, onAfterCheck = nu
 
     const calloutTitle = document.createElement('p');
     calloutTitle.className = 'note-traps-title';
-    calloutTitle.textContent = '⚠ 시험 단골 함정 포인트 (❌ 오답 함정 → ✅ 정답)';
+    calloutTitle.textContent = '시험 출제 함정 주의';
     callout.appendChild(calloutTitle);
 
     const trapList = document.createElement('ul');

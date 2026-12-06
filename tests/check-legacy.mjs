@@ -20,8 +20,6 @@ import {
   normalizeStorageState,
 } from '../public/js/storage.js';
 import {
-  parseTrapStructure,
-  splitKeyFact,
   tokenizeStudyText,
 } from '../public/js/studyFormatter.js';
 
@@ -259,30 +257,33 @@ function testDataLoadersAndQuizEngine() {
   assert.equal(gradeQuestion(oxQ, oxQ.answer).isCorrect, true);
   assert.equal(gradeQuestion(oxQ, oxWrong).isCorrect, false);
 
-  // studyFormatter 무손실 토큰화, keyFact 2단 분리, examTrap 대비 파싱 검증
+  // studyFormatter 무손실 토큰화(summary/fact/table/trap) 및 오답 키워드 단독 강조 검증
   for (const note of subjectData.studyNotes) {
-    for (const s of [note.summary, ...note.keyFacts, ...note.examTraps]) {
-      const reconstructed = tokenizeStudyText(s)
-        .map((t) => t.value)
-        .join('');
-      assert.equal(reconstructed, s, `studyFormatter round-trip mismatch in ${note.id}`);
+    const summaryRound = tokenizeStudyText(note.summary, 'summary').map((t) => t.value).join('');
+    assert.equal(summaryRound, note.summary, `summary round-trip mismatch in ${note.id}`);
+    for (const fact of note.keyFacts) {
+      assert.equal(tokenizeStudyText(fact, 'fact').map((t) => t.value).join(''), fact);
+    }
+    for (const trap of note.examTraps) {
+      assert.equal(tokenizeStudyText(trap, 'trap').map((t) => t.value).join(''), trap);
     }
   }
-  const factSplit = splitKeyFact('상대성이론 보정: 하루 약 38 μs 빨라짐');
-  assert.equal(factSplit.label, '상대성이론 보정');
-  assert.equal(factSplit.body, '하루 약 38 μs 빨라짐');
 
-  const trapNotBut = parseTrapStructure("탈출속력은 제1우주속도의 '2배'가 아니라 '√2배(약 11.2 km/s)'이다.");
-  assert.equal(trapNotBut.kind, 'not_but');
-  assert.equal(trapNotBut.wrong, '2배');
-  assert.equal(trapNotBut.right, '√2배(약 11.2 km/s)');
+  const trapTokens = tokenizeStudyText(
+    "탈출속력은 제1우주속도의 '2배'가 아니라 '√2배(약 11.2 km/s)'이다.",
+    'trap'
+  );
+  const wrongTrapWords = trapTokens.filter((t) => t.type === 'trap_wrong').map((t) => t.value);
+  assert.deepEqual(wrongTrapWords, ["'2배'"]);
 
-  const trapParen = parseTrapStructure('고도가 높아지면 속력이 빨라진다고 속이는 방향 역전 선지 주의 (고도↑ → 속력↓, 주기↑).');
-  assert.equal(trapParen.kind, 'split');
-  assert.equal(trapParen.rightPart, '고도↑ → 속력↓, 주기↑');
-
-  const trapInlineParen = parseTrapStructure('eLoran 펄스 변조를 진폭 변조로 치환하거나 32개 상태의 비트 수(2⁵ → 5bit)를 4bit 등으로 바꾸는 함정 주의.');
-  assert.equal(trapInlineParen.kind, 'plain');
+  const trapMidtermTokens = tokenizeStudyText(
+    'eLoran 펄스 변조를 진폭 변조로 치환하거나 32개 상태의 비트 수(2⁵ → 5bit)를 4bit 등으로 바꾸는 함정 주의.',
+    'trap'
+  );
+  const midtermWrongWords = trapMidtermTokens
+    .filter((t) => t.type === 'trap_wrong')
+    .map((t) => t.value);
+  assert.deepEqual(midtermWrongWords, ['진폭 변조', '4bit']);
 
   // 전체 시험지 채점 검증
   const graded = gradeExamPaper([multiQ, singleQ], {

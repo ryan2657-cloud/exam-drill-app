@@ -19,15 +19,25 @@
   --warning-bg: #fffbeb;
   --warning-border: #fcd34d;
   --warning-text: #78350f;
-  --table-head-bg: #f1f5f9;
-  --table-stripe-bg: #f8fafc;
-  --hl-num-bg: #dbeafe;
-  --hl-num-text: #1d4ed8;
-  --hl-up: #1d4ed8;
-  --hl-down: #dc2626;
-  --fact-bg: #f8fafc;
-  --fact-label-bg: #e0ecff;
-  --fact-label-text: #1e40af;
+  --table-head-bg: #f8fafc;
+  --table-stripe-bg: #ffffff;
+  --summary-bg: #f8fbff;
+  --summary-accent: #3b82f6;
+  --fact-bg: #f4fdf8;
+  --fact-border: #bbf7d0;
+  --fact-icon-bg: #34d399;
+  --hl-blue-bg: #eff6ff;
+  --hl-blue-line: #3b82f6;
+  --hl-blue-text: #1e3a8a;
+  --hl-mint-bg: #dcfce7;
+  --hl-mint-border: #86efac;
+  --hl-mint-text: #15803d;
+  --hl-yellow-bg: #fef08a;
+  --hl-yellow-text: #713f12;
+  --trap-wrap-bg: #fffdf5;
+  --trap-wrap-border: #fef08a;
+  --trap-row-bg: #fffbeb;
+  --trap-row-border: #fde68a;
   --radius: 12px;
 }
 
@@ -53,14 +63,24 @@
   --warning-border: #a16207;
   --warning-text: #fde68a;
   --table-head-bg: #1e293b;
-  --table-stripe-bg: #162033;
-  --hl-num-bg: rgba(59, 130, 246, 0.24);
-  --hl-num-text: #93c5fd;
-  --hl-up: #60a5fa;
-  --hl-down: #f87171;
-  --fact-bg: #162236;
-  --fact-label-bg: #1e3a5f;
-  --fact-label-text: #93c5fd;
+  --table-stripe-bg: #131c2e;
+  --summary-bg: #142038;
+  --summary-accent: #60a5fa;
+  --fact-bg: #0c2219;
+  --fact-border: #166534;
+  --fact-icon-bg: #22c55e;
+  --hl-blue-bg: rgba(59, 130, 246, 0.22);
+  --hl-blue-line: #60a5fa;
+  --hl-blue-text: #bfdbfe;
+  --hl-mint-bg: rgba(34, 197, 94, 0.18);
+  --hl-mint-border: #166534;
+  --hl-mint-text: #86efac;
+  --hl-yellow-bg: rgba(250, 204, 21, 0.22);
+  --hl-yellow-text: #fef08a;
+  --trap-wrap-bg: #231a08;
+  --trap-wrap-border: #854d0e;
+  --trap-row-bg: #2d210a;
+  --trap-row-border: #a16207;
 }
 
 * {
@@ -986,9 +1006,13 @@ body {
 
 .note-summary {
   margin: 0;
-  font-size: 0.93rem;
+  padding: 14px 16px;
+  border-radius: 10px 10px 4px 4px;
+  background: var(--summary-bg);
+  border-bottom: 2px solid var(--summary-accent);
+  font-size: 0.94rem;
   color: var(--text-soft);
-  line-height: 1.65;
+  line-height: 1.8;
 }
 
 .note-card-top {
@@ -1042,78 +1066,86 @@ body {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  font-size: 0.9rem;
-  color: var(--text);
+  gap: 9px;
+  font-size: 0.91rem;
+  color: var(--text-soft);
 }
 
 .fact-row {
-  display: grid;
-  grid-template-columns: minmax(120px, 185px) minmax(0, 1fr);
+  display: flex;
+  align-items: flex-start;
   gap: 10px;
-  align-items: start;
-  padding: 9px 12px;
-  border-radius: 8px;
+  padding: 11px 14px;
+  border-radius: 10px;
   background: var(--fact-bg);
-  border: 1px solid var(--border);
+  border: 1px solid var(--fact-border);
 }
 
-.fact-row.is-plain {
-  grid-template-columns: 1fr;
-}
-
-.fact-label {
-  display: inline-block;
-  align-self: start;
-  padding: 3px 9px;
-  border-radius: 6px;
-  background: var(--fact-label-bg);
-  color: var(--fact-label-text);
-  font-size: 0.82rem;
-  font-weight: 700;
-  line-height: 1.4;
-  word-break: keep-all;
+.fact-check-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 3px;
+  border-radius: 50%;
+  background: var(--fact-icon-bg);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  flex-shrink: 0;
 }
 
 .fact-body {
   min-width: 0;
-  line-height: 1.6;
+  line-height: 1.75;
   color: var(--text-soft);
 }
 
-/* Inline Rich Highlights */
-.hl-term {
+/* Restrained Screenshot-Style Highlights */
+.hl-blue-line {
+  background: var(--hl-blue-bg);
+  border-bottom: 2px solid var(--hl-blue-line);
+  color: var(--hl-blue-text);
   font-weight: 700;
-  color: var(--text);
+  padding: 1px 4px;
+  border-radius: 3px 3px 0 0;
 }
 
-.hl-num {
+.hl-mint {
   display: inline;
-  padding: 1px 5px;
-  border-radius: 4px;
-  background: var(--hl-num-bg);
-  color: var(--hl-num-text);
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: var(--hl-mint-bg);
+  border: 1px solid var(--hl-mint-border);
+  color: var(--hl-mint-text);
   font-weight: 700;
-  font-variant-numeric: tabular-nums;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
-.hl-arrow {
-  font-weight: 800;
+.hl-yellow {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--hl-yellow-bg);
+  color: var(--hl-yellow-text);
+  font-weight: 700;
 }
 
-.hl-up {
-  color: var(--hl-up);
+.hl-trap-wrong {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--danger-bg);
+  border: 1px dashed var(--danger-border);
+  color: var(--danger);
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  font-weight: 700;
 }
 
-.hl-down {
-  color: var(--hl-down);
-}
-
-.hl-flow {
-  color: var(--muted);
-}
-
-/* Structured Trap Contrast (❌ 함정 → ✅ 정답) */
+/* Warm Cream Trap Card (원문 유지 + 오답 키워드만 강조) */
 .note-traps-list {
   margin: 0;
   padding: 0;
@@ -1121,81 +1153,30 @@ body {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  font-size: 0.87rem;
+  font-size: 0.9rem;
 }
 
 .trap-item-row {
-  padding: 9px 11px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 14px;
   border-radius: 8px;
-  background: var(--surface);
-  border: 1px solid var(--warning-border);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  background: var(--trap-row-bg);
+  border: 1px solid var(--trap-row-border);
+  color: var(--warning-text);
+  line-height: 1.7;
 }
 
-.trap-line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 6px;
-  line-height: 1.55;
-  color: var(--text);
-}
-
-.trap-chip {
-  display: inline-flex;
-  align-items: center;
-  padding: 1px 7px;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  white-space: nowrap;
+.trap-row-icon {
+  color: var(--warning);
+  font-size: 0.92rem;
   flex-shrink: 0;
+  margin-top: 1px;
 }
 
-.trap-chip-wrong {
-  background: var(--danger-bg);
-  border: 1px solid var(--danger-border);
-  color: var(--danger);
-}
-
-.trap-chip-right {
-  background: var(--success-bg);
-  border: 1px solid var(--success-border);
-  color: var(--success);
-}
-
-.trap-wrong-text {
-  color: var(--text-soft);
-}
-
-.trap-right-text {
-  color: var(--text);
-  font-weight: 600;
-}
-
-.trap-inline-wrong {
-  padding: 1px 6px;
-  border-radius: 5px;
-  background: var(--danger-bg);
-  color: var(--danger);
-  text-decoration: line-through;
-  text-decoration-thickness: 1.5px;
-  font-weight: 600;
-}
-
-.trap-inline-right {
-  padding: 1px 6px;
-  border-radius: 5px;
-  background: var(--success-bg);
-  color: var(--success);
-  font-weight: 700;
-}
-
-.inline-note-pane .fact-row {
-  grid-template-columns: 1fr;
-  gap: 6px;
+.trap-row-text {
+  min-width: 0;
 }
 
 .note-table-wrap {
@@ -1215,16 +1196,18 @@ body {
 
 .note-table th,
 .note-table td {
-  padding: 9px 12px;
+  padding: 12px 14px;
   text-align: left;
   border-bottom: 1px solid var(--border);
   vertical-align: top;
+  line-height: 1.65;
+  color: var(--text-soft);
 }
 
 .note-table th {
   background: var(--table-head-bg);
   font-weight: 700;
-  color: var(--text);
+  color: var(--muted);
   white-space: nowrap;
 }
 
@@ -1237,11 +1220,11 @@ body {
 }
 
 .note-traps-callout {
-  padding: 12px 14px;
-  border-radius: 8px;
-  background: var(--warning-bg);
-  border: 1px solid var(--warning-border);
-  border-left: 4px solid var(--warning);
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--trap-wrap-bg);
+  border: 1px solid var(--trap-wrap-border);
+  border-top: 2px solid var(--warning-border);
   color: var(--warning-text);
 }
 
@@ -1463,10 +1446,5 @@ body {
 
   .note-chapter-footer .btn {
     width: 100%;
-  }
-
-  .fact-row {
-    grid-template-columns: 1fr;
-    gap: 6px;
   }
 }
