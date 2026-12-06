@@ -1,5 +1,5 @@
-import { loadSubjectData, loadSubjects } from './dataLoader.js?v=20261206-7';
-import { createDiagramCardElement } from './diagrams.js?v=20261206-7';
+import { loadSubjectData, loadSubjects } from './dataLoader.js?v=20261206-8';
+import { createDiagramCardElement } from './diagrams.js?v=20261206-8';
 import {
   buildExamPaper,
   filterQuestionsByChapters,
@@ -7,13 +7,18 @@ import {
   gradeQuestion,
   shuffleArray,
   shuffleQuestionChoices,
-} from './quizEngine.js?v=20261206-7';
+} from './quizEngine.js?v=20261206-8';
 import {
   getSubjectProgress,
   loadAppState,
   saveAppState,
   updateSubjectProgress,
-} from './storage.js?v=20261206-7';
+} from './storage.js?v=20261206-8';
+import {
+  buildFormattedFragment,
+  createFormattedTrapElement,
+  splitKeyFact,
+} from './studyFormatter.js?v=20261206-8';
 
 const THEME_STORAGE_KEY = 'exam-drill-app:theme';
 
@@ -346,7 +351,7 @@ function createStudyNoteCardElement(note, { showCheck = false, onAfterCheck = nu
   if (note.summary) {
     const summary = document.createElement('p');
     summary.className = 'note-summary';
-    summary.textContent = note.summary;
+    summary.appendChild(buildFormattedFragment(note.summary));
     card.appendChild(summary);
   }
 
@@ -360,8 +365,22 @@ function createStudyNoteCardElement(note, { showCheck = false, onAfterCheck = nu
     const list = document.createElement('ul');
     list.className = 'note-facts';
     for (const fact of note.keyFacts) {
+      const { label: factLabel, body: factBody } = splitKeyFact(fact);
       const li = document.createElement('li');
-      li.textContent = fact;
+      li.className = factLabel ? 'fact-row' : 'fact-row is-plain';
+
+      if (factLabel) {
+        const labelEl = document.createElement('span');
+        labelEl.className = 'fact-label';
+        labelEl.textContent = factLabel;
+        li.appendChild(labelEl);
+      }
+
+      const bodyEl = document.createElement('div');
+      bodyEl.className = 'fact-body';
+      bodyEl.appendChild(buildFormattedFragment(factBody));
+      li.appendChild(bodyEl);
+
       list.appendChild(li);
     }
     factsWrap.appendChild(list);
@@ -394,11 +413,18 @@ function createStudyNoteCardElement(note, { showCheck = false, onAfterCheck = nu
     const tbody = document.createElement('tbody');
     for (const row of note.comparisonTable.rows) {
       const tr = document.createElement('tr');
-      for (const cellText of row) {
+      row.forEach((cellText, cellIdx) => {
         const td = document.createElement('td');
-        td.textContent = cellText;
+        if (cellIdx === 0) {
+          const strong = document.createElement('strong');
+          strong.className = 'hl-term';
+          strong.textContent = cellText;
+          td.appendChild(strong);
+        } else {
+          td.appendChild(buildFormattedFragment(cellText));
+        }
         tr.appendChild(td);
-      }
+      });
       tbody.appendChild(tr);
     }
     table.appendChild(tbody);
@@ -412,15 +438,13 @@ function createStudyNoteCardElement(note, { showCheck = false, onAfterCheck = nu
 
     const calloutTitle = document.createElement('p');
     calloutTitle.className = 'note-traps-title';
-    calloutTitle.textContent = '⚠ 시험 단골 함정 포인트';
+    calloutTitle.textContent = '⚠ 시험 단골 함정 포인트 (❌ 오답 함정 → ✅ 정답)';
     callout.appendChild(calloutTitle);
 
     const trapList = document.createElement('ul');
     trapList.className = 'note-traps-list';
     for (const trap of note.examTraps) {
-      const li = document.createElement('li');
-      li.textContent = trap;
-      trapList.appendChild(li);
+      trapList.appendChild(createFormattedTrapElement(trap));
     }
     callout.appendChild(trapList);
     card.appendChild(callout);
@@ -1175,9 +1199,7 @@ function renderNotesStage() {
         const trapList = document.createElement('ul');
         trapList.className = 'note-traps-list';
         for (const trap of note.examTraps) {
-          const li = document.createElement('li');
-          li.textContent = trap;
-          trapList.appendChild(li);
+          trapList.appendChild(createFormattedTrapElement(trap));
         }
         callout.appendChild(trapList);
         trapCard.appendChild(callout);
