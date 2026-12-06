@@ -96,7 +96,7 @@
           aria-selected="false"
           data-mode="exam"
         >
-          2단계 · 실전 변형 모의고사
+          2단계 · 실전 변형 풀이
         </button>
         <button
           type="button"
@@ -139,34 +139,53 @@
         <div class="card-header">
           <div>
             <h2 id="concept-heading">1단계 · 개념 암기 드릴</h2>
-            <p class="muted">O/X 또는 4지선다를 선택하면 즉시 정답·해설·함정 포인트가 표시됩니다.</p>
+            <p class="muted">O/X 또는 4지선다를 선택하면 즉시 정답·해설·핵심 암기·함정 포인트가 표시됩니다.</p>
           </div>
           <div class="sub-filter-group" role="group" aria-label="개념 문항 유형 필터">
             <button type="button" class="chip-btn is-active" data-concept-filter="all">전체 혼합</button>
             <button type="button" class="chip-btn" data-concept-filter="ox">O/X 퀴즈</button>
             <button type="button" class="chip-btn" data-concept-filter="single_choice">개념 4지선다</button>
+            <button
+              type="button"
+              id="concept-unmastered-btn"
+              class="chip-btn"
+              aria-pressed="false"
+            >
+              미완료만 보기
+            </button>
+            <button type="button" id="concept-shuffle-btn" class="btn btn-secondary">순서 섞기</button>
           </div>
         </div>
         <div id="concept-body"></div>
       </section>
 
-      <!-- 2단계: 실전 변형 모의고사 -->
+      <!-- 2단계: 실전 변형 풀이 -->
       <section id="stage-exam" class="card stage-panel" aria-labelledby="exam-heading" hidden>
         <div class="card-header">
           <div>
-            <h2 id="exam-heading">2단계 · 실전 변형 모의고사</h2>
-            <p class="muted">실전과 동일하게 복수정답 개수는 기본 숨김 처리됩니다. 막힐 때 힌트를 누르면 해당 개념이 열리고 3단계 힌트 복습에 자동 저장됩니다.</p>
+            <h2 id="exam-heading">2단계 · 실전 변형 문제풀이</h2>
+            <p class="muted">한 문제씩 풀고 바로 채점·해설을 확인하거나, 20문항 일괄 모의고사로 점검하세요. 막힐 때 힌트를 누르면 해당 개념이 열리고 3단계 힌트 복습에 저장됩니다.</p>
           </div>
-          <div class="filter-actions">
-            <button
-              type="button"
-              id="toggle-multi-count-btn"
-              class="btn btn-ghost"
-              aria-pressed="false"
-            >
-              정답 개수 표시: OFF
-            </button>
-            <button type="button" id="new-exam-btn" class="btn btn-secondary">새 모의고사 생성</button>
+          <div class="exam-toolbar">
+            <div class="sub-filter-group" role="group" aria-label="실전 풀이 방식 선택">
+              <button type="button" class="chip-btn is-active" data-exam-mode="instant">
+                한 문제씩 바로 채점
+              </button>
+              <button type="button" class="chip-btn" data-exam-mode="batch">
+                일괄 모의고사 (20문항)
+              </button>
+            </div>
+            <div class="filter-actions">
+              <button
+                type="button"
+                id="toggle-multi-count-btn"
+                class="btn btn-ghost"
+                aria-pressed="false"
+              >
+                정답 개수 표시: OFF
+              </button>
+              <button type="button" id="new-exam-btn" class="btn btn-secondary">새 문제 세트</button>
+            </div>
           </div>
         </div>
         <div id="exam-body"></div>

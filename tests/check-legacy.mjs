@@ -90,7 +90,7 @@ function testDataLoadersAndQuizEngine() {
   const subjectData = normalizeSubjectData(subjectRaw);
   assert.equal(subjectData.chapters.length, 7);
   assert.equal(subjectData.diagrams.length, 4);
-  assert.equal(subjectData.studyNotes.length, 17);
+  assert.equal(subjectData.studyNotes.length, 19);
   assert.equal(subjectData.conceptQuestions.length, 65);
   assert.equal(subjectData.examQuestions.length, 62);
 
@@ -170,8 +170,10 @@ function testDataLoadersAndQuizEngine() {
   );
   const ch12Note1 = subjectData.studyNotes.find((n) => n.id === 'note-ch12-1');
   assert.equal(ch12Note1.comparisonTable.rows[4][3], '일본 특화 측지계 (GPS 호환)');
-  const midtermNote = subjectData.studyNotes.find((n) => n.id === 'note-midterm-1');
-  assert.equal(midtermNote.keyFacts.length, 8);
+  const midtermNotes = subjectData.studyNotes.filter((n) => n.chapterId === 'midterm');
+  assert.equal(midtermNotes.length, 3);
+  const midtermFactCount = midtermNotes.reduce((sum, n) => sum + n.keyFacts.length, 0);
+  assert.equal(midtermFactCount, 8);
 
   // multi_correct 3개 정답형 비율, midterm 균형, CAS 용어 통일 검증
   const threeAnswerMulti = subjectData.examQuestions.filter(

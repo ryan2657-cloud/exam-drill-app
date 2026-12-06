@@ -5,6 +5,7 @@ import {
   filterQuestionsByChapters,
   gradeExamPaper,
   gradeQuestion,
+  shuffleArray,
   shuffleQuestionChoices,
 } from './quizEngine.js';
 import {
@@ -39,7 +40,10 @@ const ui = {
   notesCollapseAllBtn: document.getElementById('notes-collapse-all-btn'),
   notesBody: document.getElementById('notes-body'),
   conceptFilterBtns: Array.from(document.querySelectorAll('[data-concept-filter]')),
+  conceptUnmasteredBtn: document.getElementById('concept-unmastered-btn'),
+  conceptShuffleBtn: document.getElementById('concept-shuffle-btn'),
   conceptBody: document.getElementById('concept-body'),
+  examModeBtns: Array.from(document.querySelectorAll('[data-exam-mode]')),
   toggleMultiCountBtn: document.getElementById('toggle-multi-count-btn'),
   newExamBtn: document.getElementById('new-exam-btn'),
   examBody: document.getElementById('exam-body'),
@@ -67,9 +71,17 @@ let currentSubjectData = null;
 // UI 세션 상태
 let activeMode = 'notes';
 let conceptFilter = 'all';
+let conceptUnmasteredOnly = false;
+let conceptShuffled = false;
 let conceptDeck = [];
 let conceptIndex = 0;
 let conceptCurrentResult = null;
+
+let examMode = 'instant'; // 'instant' (한 문제씩 바로 채점) | 'batch' (20문항 일괄 모의고사)
+let examInstantDeck = [];
+let examInstantIndex = 0;
+let examInstantAnswers = {};
+let examInstantResults = {};
 
 let examPaper = [];
 let examAnswers = {};
@@ -453,15 +465,16 @@ function createBookmarkButton(questionId, onAfterToggle) {
   return btn;
 }
 
-function createDiagramQuickButton(chapterId) {
-  const diagrams = getChapterDiagrams(chapterId);
-  if (diagrams.length === 0) return null;
+function createDiagramQuickButton(diagramId) {
+  if (!diagramId) return null;
+  const diagram = getDiagramById(diagramId);
+  if (!diagram) return null;
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'btn btn-secondary';
-  btn.textContent = `도표 보기 (${diagrams.length})`;
+  btn.textContent = '도표 보기';
   btn.addEventListener('click', () => {
-    openDiagramModal(diagrams, `${getChapterLabel(chapterId)} 필수 도표`);
+    openDiagramModal([diagram], `필수 도표 · ${diagram.title}`);
   });
   return btn;
 }
@@ -773,12 +786,18 @@ function rebuildConceptDeck() {
     return;
   }
 
-  const selectedIds = resolveSelectedChapterIds(currentSubjectData, getCurrentProgress());
+  const progress = getCurrentProgress();
+  const selectedIds = resolveSelectedChapterIds(currentSubjectData, progress);
   const byChapter = filterQuestionsByChapters(currentSubjectData.conceptQuestions, selectedIds);
   const byType =
     conceptFilter === 'all' ? byChapter : byChapter.filter((q) => q.type === conceptFilter);
+  const completedSet = new Set(progress.completedConceptIds || []);
+  const filtered = conceptUnmasteredOnly
+    ? byType.filter((q) => !completedSet.has(q.id))
+    : byType;
 
-  conceptDeck = byType.map((q) => (q.type === 'single_choice' ? shuffleQuestionChoices(q) : { ...q }));
+  const ordered = conceptShuffled ? shuffleArray(filtered) : filtered;
+  conceptDeck = ordered.map((q) => (q.type === 'single_choice' ? shuffleQuestionChoices(q) : { ...q }));
   conceptIndex = 0;
   conceptCurrentResult = null;
 }
@@ -789,7 +808,27 @@ function renderConceptStage() {
   if (conceptDeck.length === 0) {
     const empty = document.createElement('div');
     empty.className = 'empty-state';
-    empty.textContent = '선택한 단원 및 유형에 해당하는 개념 문항이 없습니다. 단원 필터를 확인하세요.';
+    if (conceptUnmasteredOnly) {
+      const msg = document.createElement('p');
+      msg.textContent = '선택한 범위의 모든 개념 문항을 암기 완료했습니다!';
+      empty.appendChild(msg);
+      const showAllBtn = document.createElement('button');
+      showAllBtn.type = 'button';
+      showAllBtn.className = 'btn btn-secondary';
+      showAllBtn.textContent = '전체 문항 다시 보기';
+      showAllBtn.addEventListener('click', () => {
+        conceptUnmasteredOnly = false;
+        if (ui.conceptUnmasteredBtn) {
+          ui.conceptUnmasteredBtn.classList.remove('is-active');
+          ui.conceptUnmasteredBtn.setAttribute('aria-pressed', 'false');
+        }
+        rebuildConceptDeck();
+        renderConceptStage();
+      });
+      empty.appendChild(showAllBtn);
+    } else {
+      empty.textContent = '선택한 단원 및 유형에 해당하는 개념 문항이 없습니다. 단원 필터를 확인하세요.';
+    }
     ui.conceptBody.appendChild(empty);
     return;
   }
@@ -834,7 +873,7 @@ function renderConceptStage() {
 
   const noteBtn = createNoteQuickButton(question.chapterId, question.noteId || null);
   if (noteBtn) actions.appendChild(noteBtn);
-  const diagramBtn = createDiagramQuickButton(question.chapterId);
+  const diagramBtn = createDiagramQuickButton(question.diagramId);
   if (diagramBtn) actions.appendChild(diagramBtn);
   actions.appendChild(createBookmarkButton(question.id, () => renderConceptStage()));
 
@@ -930,6 +969,13 @@ function renderConceptStage() {
       feedback.appendChild(exp);
     }
 
+    if (question.keyPoint) {
+      const kp = document.createElement('div');
+      kp.className = 'keypoint-box';
+      kp.textContent = `핵심 암기: ${question.keyPoint}`;
+      feedback.appendChild(kp);
+    }
+
     if (question.trapPoint) {
       const trap = document.createElement('div');
       trap.className = 'trap-box';
@@ -988,29 +1034,340 @@ function renderConceptStage() {
   footer.appendChild(prevBtn);
   footer.appendChild(rightBtns);
   ui.conceptBody.appendChild(footer);
+
+  const shortcutHint = document.createElement('p');
+  shortcutHint.className = 'shortcut-hint';
+  shortcutHint.textContent = 'PC 단축키: O / X 또는 1~4 선택 · Enter / → 다음 문항 · ← 이전 문항';
+  ui.conceptBody.appendChild(shortcutHint);
 }
 
 // =========================================================
-// Stage 2: 실전 변형 모의고사
+// Stage 2: 실전 변형 문제풀이 (한 문제씩 바로 채점 / 일괄 모의고사)
 // =========================================================
 function generateNewExamPaper() {
   if (!currentSubjectData || !currentSubjectMeta) {
     examPaper = [];
     examAnswers = {};
     examResult = null;
+    examInstantDeck = [];
+    examInstantIndex = 0;
+    examInstantAnswers = {};
+    examInstantResults = {};
     return;
   }
 
   const selectedIds = resolveSelectedChapterIds(currentSubjectData, getCurrentProgress());
   const pool = filterQuestionsByChapters(currentSubjectData.examQuestions, selectedIds);
+
   examPaper = buildExamPaper(pool, currentSubjectMeta.examConfig);
   examAnswers = {};
   examResult = null;
+
+  examInstantDeck = shuffleArray(pool).map((q) => shuffleQuestionChoices(q));
+  examInstantIndex = 0;
+  examInstantAnswers = {};
+  examInstantResults = {};
 }
 
-function renderExamStage() {
-  ui.examBody.innerHTML = '';
+function renderChapterAccuracyStrip(gradedPairs) {
+  if (!Array.isArray(gradedPairs) || gradedPairs.length === 0) return null;
 
+  const statsByChapter = new Map();
+  for (const { question, result } of gradedPairs) {
+    if (!question || !result) continue;
+    const prev = statsByChapter.get(question.chapterId) || { total: 0, correct: 0 };
+    prev.total += 1;
+    if (result.isCorrect) prev.correct += 1;
+    statsByChapter.set(question.chapterId, prev);
+  }
+
+  if (statsByChapter.size === 0) return null;
+
+  const strip = document.createElement('div');
+  strip.className = 'chapter-score-strip';
+
+  for (const ch of currentSubjectData.chapters) {
+    const stat = statsByChapter.get(ch.id);
+    if (!stat) continue;
+    const pct = Math.round((stat.correct / stat.total) * 100);
+    const pill = document.createElement('button');
+    pill.type = 'button';
+    pill.className = `chapter-score-pill ${pct < 70 ? 'is-weak' : pct === 100 ? 'is-good' : ''}`;
+    pill.title = '클릭하면 이 단원의 핵심 개념 요약을 봅니다';
+    pill.textContent = `${getChapterLabel(ch.id).split(' ')[0]} ${stat.correct}/${stat.total} (${pct}%)`;
+    pill.addEventListener('click', () => {
+      openChapterNotesModal(ch.id);
+    });
+    strip.appendChild(pill);
+  }
+
+  return strip;
+}
+
+function createExamQuestionCard({
+  question,
+  labelText,
+  selected,
+  qResult,
+  inputNamePrefix,
+  onSelectChange,
+  onRefresh,
+  allowSingleSubmit = false,
+  onSingleSubmit = null,
+}) {
+  const card = document.createElement('article');
+  card.className = 'question-card';
+
+  const metaRow = document.createElement('div');
+  metaRow.className = 'question-meta-row';
+
+  const badges = document.createElement('div');
+  badges.className = 'badge-group';
+
+  const numBadge = document.createElement('span');
+  numBadge.className = 'badge badge-primary';
+  numBadge.textContent = labelText;
+  badges.appendChild(numBadge);
+
+  const typeBadge = document.createElement('span');
+  typeBadge.className = `badge ${question.type === 'multi_correct' ? 'badge-warning' : ''}`;
+  typeBadge.textContent = getQuestionTypeLabel(question, { showCount: showMultiCountHint });
+  badges.appendChild(typeBadge);
+
+  const chBadge = document.createElement('span');
+  chBadge.className = 'badge';
+  chBadge.textContent = getChapterLabel(question.chapterId);
+  badges.appendChild(chBadge);
+
+  if (qResult) {
+    const verdictBadge = document.createElement('span');
+    verdictBadge.className = `badge ${qResult.isCorrect ? 'badge-success' : 'badge-danger'}`;
+    verdictBadge.textContent = qResult.isCorrect ? '정답' : '오답';
+    badges.appendChild(verdictBadge);
+  }
+
+  const actions = document.createElement('div');
+  actions.className = 'question-actions-inline';
+  const hintBtn = createExamHintButton(question, onRefresh);
+  if (hintBtn) actions.appendChild(hintBtn);
+  const diagramBtn = createDiagramQuickButton(question.diagramId);
+  if (diagramBtn) actions.appendChild(diagramBtn);
+  actions.appendChild(createBookmarkButton(question.id, onRefresh));
+
+  metaRow.appendChild(badges);
+  metaRow.appendChild(actions);
+  card.appendChild(metaRow);
+
+  const prompt = document.createElement('p');
+  prompt.className = 'question-prompt';
+  prompt.textContent = question.prompt;
+  card.appendChild(prompt);
+
+  const choiceList = document.createElement('div');
+  choiceList.className = 'choice-list';
+
+  question.choices.forEach((choice, cIdx) => {
+    const isSelected = selected.includes(choice.id);
+    const label = document.createElement('label');
+    label.className = 'choice-option';
+
+    if (qResult) {
+      label.classList.add('is-locked');
+      if (choice.isCorrect) label.classList.add('is-correct');
+      else if (isSelected) label.classList.add('is-wrong');
+    } else if (isSelected) {
+      label.classList.add('is-selected');
+    }
+
+    const input = document.createElement('input');
+    input.type = question.type === 'multi_correct' ? 'checkbox' : 'radio';
+    input.name = `${inputNamePrefix}-${question.id}`;
+    input.value = choice.id;
+    input.checked = isSelected;
+    input.disabled = Boolean(qResult);
+
+    input.addEventListener('change', () => {
+      if (qResult) return;
+      onSelectChange(choice.id, input.checked);
+    });
+
+    const num = document.createElement('span');
+    num.className = 'choice-number';
+    num.textContent = `${cIdx + 1}.`;
+
+    const text = document.createElement('span');
+    text.textContent = choice.text;
+
+    label.appendChild(input);
+    label.appendChild(num);
+    label.appendChild(text);
+    choiceList.appendChild(label);
+  });
+
+  card.appendChild(choiceList);
+
+  if (allowSingleSubmit && !qResult && typeof onSingleSubmit === 'function') {
+    const submitRow = document.createElement('div');
+    submitRow.className = 'stage-footer';
+    const guide = document.createElement('span');
+    guide.className = 'muted';
+    guide.textContent =
+      question.type === 'multi_correct'
+        ? '옳은 선지를 모두 선택한 뒤 채점하세요.'
+        : '옳지 않은 선지 1개를 선택한 뒤 채점하세요.';
+
+    const checkBtn = document.createElement('button');
+    checkBtn.type = 'button';
+    checkBtn.className = 'btn btn-primary';
+    checkBtn.textContent = '정답 확인 및 해설 보기';
+    checkBtn.disabled = selected.length === 0;
+    checkBtn.addEventListener('click', onSingleSubmit);
+
+    submitRow.appendChild(guide);
+    submitRow.appendChild(checkBtn);
+    card.appendChild(submitRow);
+  }
+
+  if (qResult) {
+    const feedback = document.createElement('div');
+    feedback.className = `feedback-box ${qResult.isCorrect ? 'is-correct' : 'is-wrong'}`;
+
+    const title = document.createElement('p');
+    title.className = 'feedback-title';
+    title.textContent = qResult.isCorrect
+      ? '정답입니다!'
+      : '오답입니다. (3단계 오답 목록에 자동 추가됨) 아래 선지별 풀이를 확인하세요.';
+    feedback.appendChild(title);
+
+    if (question.summary) {
+      const sum = document.createElement('p');
+      sum.className = 'feedback-text';
+      sum.textContent = question.summary;
+      feedback.appendChild(sum);
+    }
+
+    feedback.appendChild(renderChoiceReviews(qResult.choiceReviews));
+    card.appendChild(feedback);
+  }
+
+  return card;
+}
+
+function renderExamInstantMode() {
+  if (examInstantDeck.length === 0) {
+    const empty = document.createElement('div');
+    empty.className = 'empty-state';
+    empty.textContent = '선택한 단원에 출제 가능한 실전 문항이 없습니다. 단원 필터를 선택하세요.';
+    ui.examBody.appendChild(empty);
+    return;
+  }
+
+  const gradedPairs = examInstantDeck
+    .filter((q) => Boolean(examInstantResults[q.id]))
+    .map((q) => ({ question: q, result: examInstantResults[q.id] }));
+  const gradedCount = gradedPairs.length;
+  const correctCount = gradedPairs.filter((p) => p.result.isCorrect).length;
+
+  const progressBar = document.createElement('div');
+  progressBar.className = 'exam-progress-bar';
+
+  const leftInfo = document.createElement('div');
+  leftInfo.innerHTML = '';
+  const summaryText = document.createElement('span');
+  summaryText.textContent =
+    gradedCount > 0
+      ? `진행: ${examInstantIndex + 1} / ${examInstantDeck.length}문항 · 채점 ${gradedCount}문항 중 ${correctCount}정답 (${Math.round((correctCount / gradedCount) * 100)}%)`
+      : `진행: ${examInstantIndex + 1} / ${examInstantDeck.length}문항 (한 문제씩 바로 채점)`;
+  leftInfo.appendChild(summaryText);
+
+  const accuracyStrip = renderChapterAccuracyStrip(gradedPairs);
+  if (accuracyStrip) leftInfo.appendChild(accuracyStrip);
+  progressBar.appendChild(leftInfo);
+  ui.examBody.appendChild(progressBar);
+
+  const question = examInstantDeck[examInstantIndex];
+  const selected = examInstantAnswers[question.id] || [];
+  const qResult = examInstantResults[question.id] || null;
+
+  const card = createExamQuestionCard({
+    question,
+    labelText: `문항 ${examInstantIndex + 1} / ${examInstantDeck.length}`,
+    selected,
+    qResult,
+    inputNamePrefix: 'exam-instant',
+    onSelectChange: (choiceId, checked) => {
+      if (question.type === 'multi_correct') {
+        const next = new Set(examInstantAnswers[question.id] || []);
+        if (checked) next.add(choiceId);
+        else next.delete(choiceId);
+        examInstantAnswers[question.id] = Array.from(next);
+      } else {
+        examInstantAnswers[question.id] = [choiceId];
+      }
+      renderExamStage();
+    },
+    onRefresh: () => renderExamStage(),
+    allowSingleSubmit: true,
+    onSingleSubmit: () => {
+      const result = gradeQuestion(question, examInstantAnswers[question.id] || []);
+      examInstantResults[question.id] = result;
+      if (!result.isCorrect) {
+        addWrongIds(question.id);
+      }
+      renderExamStage();
+    },
+  });
+
+  ui.examBody.appendChild(card);
+
+  const footer = document.createElement('div');
+  footer.className = 'stage-footer';
+
+  const prevBtn = document.createElement('button');
+  prevBtn.type = 'button';
+  prevBtn.className = 'btn btn-ghost';
+  prevBtn.textContent = '← 이전 문항';
+  prevBtn.disabled = examInstantIndex === 0;
+  prevBtn.addEventListener('click', () => {
+    examInstantIndex = Math.max(0, examInstantIndex - 1);
+    renderExamStage();
+  });
+
+  const rightBtns = document.createElement('div');
+  rightBtns.className = 'filter-actions';
+
+  if (qResult) {
+    const retryOneBtn = document.createElement('button');
+    retryOneBtn.type = 'button';
+    retryOneBtn.className = 'btn btn-ghost';
+    retryOneBtn.textContent = '이 문항 다시 풀기';
+    retryOneBtn.addEventListener('click', () => {
+      delete examInstantResults[question.id];
+      delete examInstantAnswers[question.id];
+      examInstantDeck[examInstantIndex] = shuffleQuestionChoices(question);
+      renderExamStage();
+    });
+    rightBtns.appendChild(retryOneBtn);
+  }
+
+  const nextBtn = document.createElement('button');
+  nextBtn.type = 'button';
+  nextBtn.className = 'btn btn-primary';
+  nextBtn.textContent =
+    examInstantIndex + 1 < examInstantDeck.length ? '다음 문항 →' : '마지막 문항';
+  nextBtn.disabled = examInstantIndex + 1 >= examInstantDeck.length;
+  nextBtn.addEventListener('click', () => {
+    examInstantIndex = Math.min(examInstantDeck.length - 1, examInstantIndex + 1);
+    renderExamStage();
+  });
+
+  rightBtns.appendChild(nextBtn);
+  footer.appendChild(prevBtn);
+  footer.appendChild(rightBtns);
+  ui.examBody.appendChild(footer);
+}
+
+function renderExamBatchMode() {
   if (examPaper.length === 0) {
     const empty = document.createElement('div');
     empty.className = 'empty-state';
@@ -1031,10 +1388,15 @@ function renderExamStage() {
     sub.className = 'muted';
     sub.textContent =
       examResult.wrongCount > 0
-        ? `오답 ${examResult.wrongCount}문항이 자동으로 3단계 오답 목록에 추가되었습니다.`
+        ? `오답 ${examResult.wrongCount}문항이 자동으로 3단계 오답 목록에 추가되었습니다. 단원 배지를 누르면 해당 단원 핵심 개념이 열립니다.`
         : '전 문항 정답입니다! 훌륭합니다.';
     left.appendChild(score);
     left.appendChild(sub);
+
+    const resultMap = new Map(examResult.results.map((r) => [r.questionId, r]));
+    const gradedPairs = examPaper.map((q) => ({ question: q, result: resultMap.get(q.id) }));
+    const strip = renderChapterAccuracyStrip(gradedPairs);
+    if (strip) left.appendChild(strip);
 
     const retryBtn = document.createElement('button');
     retryBtn.type = 'button';
@@ -1050,136 +1412,31 @@ function renderExamStage() {
     ui.examBody.appendChild(banner);
   }
 
-  const resultById = new Map(
-    (examResult?.results || []).map((r) => [r.questionId, r])
-  );
+  const resultById = new Map((examResult?.results || []).map((r) => [r.questionId, r]));
 
   examPaper.forEach((question, qIndex) => {
     const qResult = resultById.get(question.id) || null;
     const selected = examAnswers[question.id] || [];
 
-    const card = document.createElement('article');
-    card.className = 'question-card';
-
-    const metaRow = document.createElement('div');
-    metaRow.className = 'question-meta-row';
-
-    const badges = document.createElement('div');
-    badges.className = 'badge-group';
-
-    const numBadge = document.createElement('span');
-    numBadge.className = 'badge badge-primary';
-    numBadge.textContent = `Q${qIndex + 1}`;
-    badges.appendChild(numBadge);
-
-    const typeBadge = document.createElement('span');
-    typeBadge.className = `badge ${
-      question.type === 'multi_correct' ? 'badge-warning' : ''
-    }`;
-    typeBadge.textContent = getQuestionTypeLabel(question, { showCount: showMultiCountHint });
-    badges.appendChild(typeBadge);
-
-    const chBadge = document.createElement('span');
-    chBadge.className = 'badge';
-    chBadge.textContent = getChapterLabel(question.chapterId);
-    badges.appendChild(chBadge);
-
-    if (qResult) {
-      const verdictBadge = document.createElement('span');
-      verdictBadge.className = `badge ${qResult.isCorrect ? 'badge-success' : 'badge-danger'}`;
-      verdictBadge.textContent = qResult.isCorrect ? '정답' : '오답';
-      badges.appendChild(verdictBadge);
-    }
-
-    const actions = document.createElement('div');
-    actions.className = 'question-actions-inline';
-    const hintBtn = createExamHintButton(question, () => renderExamStage());
-    if (hintBtn) actions.appendChild(hintBtn);
-    const diagramBtn = createDiagramQuickButton(question.chapterId);
-    if (diagramBtn) actions.appendChild(diagramBtn);
-    actions.appendChild(createBookmarkButton(question.id, () => renderExamStage()));
-
-    metaRow.appendChild(badges);
-    metaRow.appendChild(actions);
-    card.appendChild(metaRow);
-
-    const prompt = document.createElement('p');
-    prompt.className = 'question-prompt';
-    prompt.textContent = question.prompt;
-    card.appendChild(prompt);
-
-    const choiceList = document.createElement('div');
-    choiceList.className = 'choice-list';
-
-    question.choices.forEach((choice, cIdx) => {
-      const isSelected = selected.includes(choice.id);
-      const label = document.createElement('label');
-      label.className = 'choice-option';
-
-      if (qResult) {
-        label.classList.add('is-locked');
-        if (choice.isCorrect) label.classList.add('is-correct');
-        else if (isSelected) label.classList.add('is-wrong');
-      } else if (isSelected) {
-        label.classList.add('is-selected');
-      }
-
-      const input = document.createElement('input');
-      input.type = question.type === 'multi_correct' ? 'checkbox' : 'radio';
-      input.name = `exam-${question.id}`;
-      input.value = choice.id;
-      input.checked = isSelected;
-      input.disabled = Boolean(qResult);
-
-      input.addEventListener('change', () => {
-        if (qResult) return;
+    const card = createExamQuestionCard({
+      question,
+      labelText: `Q${qIndex + 1}`,
+      selected,
+      qResult,
+      inputNamePrefix: 'exam-batch',
+      onSelectChange: (choiceId, checked) => {
         if (question.type === 'multi_correct') {
           const next = new Set(examAnswers[question.id] || []);
-          if (input.checked) next.add(choice.id);
-          else next.delete(choice.id);
+          if (checked) next.add(choiceId);
+          else next.delete(choiceId);
           examAnswers[question.id] = Array.from(next);
         } else {
-          examAnswers[question.id] = [choice.id];
+          examAnswers[question.id] = [choiceId];
         }
         renderExamStage();
-      });
-
-      const num = document.createElement('span');
-      num.className = 'choice-number';
-      num.textContent = `${cIdx + 1}.`;
-
-      const text = document.createElement('span');
-      text.textContent = choice.text;
-
-      label.appendChild(input);
-      label.appendChild(num);
-      label.appendChild(text);
-      choiceList.appendChild(label);
+      },
+      onRefresh: () => renderExamStage(),
     });
-
-    card.appendChild(choiceList);
-
-    if (qResult) {
-      const feedback = document.createElement('div');
-      feedback.className = `feedback-box ${qResult.isCorrect ? 'is-correct' : 'is-wrong'}`;
-
-      const title = document.createElement('p');
-      title.className = 'feedback-title';
-      title.textContent = qResult.isCorrect
-        ? '정답입니다.'
-        : '오답입니다. 아래 선지별 해설과 오답 변형 공식을 확인하세요.';
-      feedback.appendChild(title);
-
-      if (question.summary) {
-        const sum = document.createElement('p');
-        sum.className = 'feedback-text';
-        sum.textContent = question.summary;
-        feedback.appendChild(sum);
-      }
-
-      feedback.appendChild(renderChoiceReviews(qResult.choiceReviews));
-      card.appendChild(feedback);
-    }
 
     ui.examBody.appendChild(card);
   });
@@ -1211,6 +1468,15 @@ function renderExamStage() {
     footer.appendChild(status);
     footer.appendChild(submitBtn);
     ui.examBody.appendChild(footer);
+  }
+}
+
+function renderExamStage() {
+  ui.examBody.innerHTML = '';
+  if (examMode === 'instant') {
+    renderExamInstantMode();
+  } else {
+    renderExamBatchMode();
   }
 }
 
@@ -1302,7 +1568,7 @@ function renderReviewStage() {
     actions.className = 'question-actions-inline';
     const noteBtn = createNoteQuickButton(question.chapterId, question.noteId || null);
     if (noteBtn) actions.appendChild(noteBtn);
-    const diagramBtn = createDiagramQuickButton(question.chapterId);
+    const diagramBtn = createDiagramQuickButton(question.diagramId);
     if (diagramBtn) actions.appendChild(diagramBtn);
     actions.appendChild(createBookmarkButton(question.id, () => renderReviewStage()));
 
@@ -1422,6 +1688,13 @@ function renderReviewStage() {
         feedback.appendChild(exp);
       }
 
+      if (question.keyPoint) {
+        const kp = document.createElement('div');
+        kp.className = 'keypoint-box';
+        kp.textContent = `핵심 암기: ${question.keyPoint}`;
+        feedback.appendChild(kp);
+      }
+
       if (question.trapPoint) {
         const trap = document.createElement('div');
         trap.className = 'trap-box';
@@ -1517,7 +1790,7 @@ function setActiveMode(mode) {
   if (mode === 'notes') renderNotesStage();
   else if (mode === 'concept') renderConceptStage();
   else if (mode === 'exam') {
-    if (examPaper.length === 0) generateNewExamPaper();
+    if (examPaper.length === 0 && examInstantDeck.length === 0) generateNewExamPaper();
     renderExamStage();
   } else if (mode === 'review') renderReviewStage();
   else if (mode === 'diagrams') renderDiagramsStage();
@@ -1641,6 +1914,34 @@ async function init() {
       });
     }
 
+    if (ui.conceptUnmasteredBtn) {
+      ui.conceptUnmasteredBtn.addEventListener('click', () => {
+        conceptUnmasteredOnly = !conceptUnmasteredOnly;
+        ui.conceptUnmasteredBtn.classList.toggle('is-active', conceptUnmasteredOnly);
+        ui.conceptUnmasteredBtn.setAttribute('aria-pressed', String(conceptUnmasteredOnly));
+        rebuildConceptDeck();
+        renderConceptStage();
+      });
+    }
+
+    if (ui.conceptShuffleBtn) {
+      ui.conceptShuffleBtn.addEventListener('click', () => {
+        conceptShuffled = true;
+        rebuildConceptDeck();
+        renderConceptStage();
+      });
+    }
+
+    for (const btn of ui.examModeBtns) {
+      btn.addEventListener('click', () => {
+        examMode = btn.dataset.examMode === 'batch' ? 'batch' : 'instant';
+        for (const item of ui.examModeBtns) {
+          item.classList.toggle('is-active', item === btn);
+        }
+        renderExamStage();
+      });
+    }
+
     if (ui.toggleMultiCountBtn) {
       ui.toggleMultiCountBtn.addEventListener('click', () => {
         showMultiCountHint = !showMultiCountHint;
@@ -1695,6 +1996,61 @@ async function init() {
         }
       });
     }
+
+    document.addEventListener('keydown', (event) => {
+      if (activeMode !== 'concept') return;
+      if (ui.diagramModal?.open || ui.noteModal?.open) return;
+      const tag = event.target?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (conceptDeck.length === 0) return;
+
+      const question = conceptDeck[conceptIndex];
+      if (!question) return;
+
+      if (!conceptCurrentResult) {
+        if (question.type === 'ox') {
+          if (event.key === 'o' || event.key === 'O') {
+            event.preventDefault();
+            const result = gradeQuestion(question, 'O');
+            conceptCurrentResult = result;
+            if (result.isCorrect) markConceptCompleted(question.id);
+            else addWrongIds(question.id);
+            renderConceptStage();
+          } else if (event.key === 'x' || event.key === 'X') {
+            event.preventDefault();
+            const result = gradeQuestion(question, 'X');
+            conceptCurrentResult = result;
+            if (result.isCorrect) markConceptCompleted(question.id);
+            else addWrongIds(question.id);
+            renderConceptStage();
+          }
+        } else if (Array.isArray(question.choices) && ['1', '2', '3', '4'].includes(event.key)) {
+          const picked = question.choices[Number(event.key) - 1];
+          if (picked) {
+            event.preventDefault();
+            const result = gradeQuestion(question, picked.id);
+            conceptCurrentResult = result;
+            if (result.isCorrect) markConceptCompleted(question.id);
+            else addWrongIds(question.id);
+            renderConceptStage();
+          }
+        }
+      } else if (event.key === 'Enter' || event.key === 'ArrowRight') {
+        if (conceptIndex + 1 < conceptDeck.length) {
+          event.preventDefault();
+          conceptIndex += 1;
+          conceptCurrentResult = null;
+          renderConceptStage();
+        }
+      }
+
+      if (event.key === 'ArrowLeft' && conceptIndex > 0) {
+        event.preventDefault();
+        conceptIndex -= 1;
+        conceptCurrentResult = null;
+        renderConceptStage();
+      }
+    });
 
     await selectSubject(initialSubjectId);
   } catch (error) {
