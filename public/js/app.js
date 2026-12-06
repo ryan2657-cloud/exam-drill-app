@@ -1,5 +1,5 @@
-import { loadSubjectData, loadSubjects } from './dataLoader.js';
-import { createDiagramCardElement } from './diagrams.js';
+import { loadSubjectData, loadSubjects } from './dataLoader.js?v=20261206-7';
+import { createDiagramCardElement } from './diagrams.js?v=20261206-7';
 import {
   buildExamPaper,
   filterQuestionsByChapters,
@@ -7,13 +7,13 @@ import {
   gradeQuestion,
   shuffleArray,
   shuffleQuestionChoices,
-} from './quizEngine.js';
+} from './quizEngine.js?v=20261206-7';
 import {
   getSubjectProgress,
   loadAppState,
   saveAppState,
   updateSubjectProgress,
-} from './storage.js';
+} from './storage.js?v=20261206-7';
 
 const THEME_STORAGE_KEY = 'exam-drill-app:theme';
 

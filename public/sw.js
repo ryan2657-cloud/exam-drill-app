@@ -1,15 +1,15 @@
-const CACHE_NAME = 'exam-drill-cache-v6';
+const CACHE_NAME = 'exam-drill-cache-v7';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css',
+  './styles.css?v=20261206-7',
   './manifest.webmanifest',
   './icon.svg',
-  './js/app.js',
-  './js/dataLoader.js',
-  './js/diagrams.js',
-  './js/quizEngine.js',
-  './js/storage.js',
+  './js/app.js?v=20261206-7',
+  './js/dataLoader.js?v=20261206-7',
+  './js/diagrams.js?v=20261206-7',
+  './js/quizEngine.js?v=20261206-7',
+  './js/storage.js?v=20261206-7',
   './data/subjects.json',
   './data/satellite-nav.json',
 ];
@@ -37,7 +37,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, { cache: 'no-cache' })
       .then((response) => {
         if (response && response.ok && event.request.url.startsWith(self.location.origin)) {
           const copy = response.clone();
