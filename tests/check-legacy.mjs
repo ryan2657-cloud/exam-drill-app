@@ -80,35 +80,33 @@ function testDataLoadersAndQuizEngine() {
     fs.readFileSync(path.join(ROOT_DIR, 'public', 'data', 'satellite-nav.json'), 'utf8')
   );
   const subjectData = normalizeSubjectData(subjectRaw);
-  assert.equal(subjectData.chapters.length, 6);
+  assert.equal(subjectData.chapters.length, 7);
   assert.equal(subjectData.diagrams.length, 4);
+  assert.equal(subjectData.conceptQuestions.length, 52);
+  assert.equal(subjectData.examQuestions.length, 54);
 
   // 단원 필터링 검증
   const ch09And10 = filterQuestionsByChapters(subjectData.examQuestions, ['ch09', 'ch10']);
-  assert.equal(ch09And10.length, 2);
+  assert.equal(ch09And10.length, 17);
 
   // 셔플 불변성 검증
   const originalIds = subjectData.chapters.map((c) => c.id);
   const shuffledIds = shuffleArray(originalIds, createDeterministicRng(7));
-  assert.deepEqual(originalIds, ['ch09', 'ch10', 'ch11', 'ch12', 'ch13', 'ch15']);
+  assert.deepEqual(originalIds, ['ch09', 'ch10', 'ch11', 'ch12', 'ch13', 'ch15', 'midterm']);
   assert.deepEqual([...shuffledIds].sort(), [...originalIds].sort());
 
   // 60/40 비율 출제 검증 (20문항 미만 풀 → 가능한 최대치 근사 추출)
+  const smallPool = subjectData.examQuestions.slice(0, 6);
   const smallPaper = buildExamPaper(
-    subjectData.examQuestions,
+    smallPool,
     subjectsIndex.subjects[0].examConfig,
     createDeterministicRng(11)
   );
-  assert.equal(smallPaper.length, subjectData.examQuestions.length);
+  assert.equal(smallPaper.length, smallPool.length);
 
   // 20문항 이상 풀에서 정확히 12 multi_correct + 8 single_negative 추출 검증
-  const largePool = [];
-  for (let i = 0; i < 15; i += 1) {
-    largePool.push({ ...subjectData.examQuestions[0], id: `mc-${i}`, type: 'multi_correct' });
-    largePool.push({ ...subjectData.examQuestions[2], id: `sn-${i}`, type: 'single_negative' });
-  }
   const fullPaper = buildExamPaper(
-    largePool,
+    subjectData.examQuestions,
     subjectsIndex.subjects[0].examConfig,
     createDeterministicRng(99)
   );
@@ -118,25 +116,31 @@ function testDataLoadersAndQuizEngine() {
 
   // 채점 규칙 검증: multi_correct 부분 점수 없음
   const multiQ = subjectData.examQuestions.find((q) => q.type === 'multi_correct');
-  assert.equal(gradeQuestion(multiQ, ['a', 'b']).isCorrect, true);
-  assert.equal(gradeQuestion(multiQ, ['a']).isCorrect, false);
-  assert.equal(gradeQuestion(multiQ, ['a', 'b', 'c']).isCorrect, false);
+  const multiCorrectIds = multiQ.choices.filter((c) => c.isCorrect).map((c) => c.id);
+  const multiWrongId = multiQ.choices.find((c) => !c.isCorrect).id;
+  assert.equal(multiCorrectIds.length, 2);
+  assert.equal(gradeQuestion(multiQ, multiCorrectIds).isCorrect, true);
+  assert.equal(gradeQuestion(multiQ, [multiCorrectIds[0]]).isCorrect, false);
+  assert.equal(gradeQuestion(multiQ, [...multiCorrectIds, multiWrongId]).isCorrect, false);
 
   // 채점 규칙 검증: single_negative 단일 정답
   const singleQ = subjectData.examQuestions.find((q) => q.type === 'single_negative');
-  assert.equal(gradeQuestion(singleQ, ['a']).isCorrect, true);
-  assert.equal(gradeQuestion(singleQ, ['b']).isCorrect, false);
-  assert.equal(gradeQuestion(singleQ, ['a', 'b']).isCorrect, false);
+  const singleCorrectId = singleQ.choices.find((c) => c.isCorrect).id;
+  const singleWrongId = singleQ.choices.find((c) => !c.isCorrect).id;
+  assert.equal(gradeQuestion(singleQ, [singleCorrectId]).isCorrect, true);
+  assert.equal(gradeQuestion(singleQ, [singleWrongId]).isCorrect, false);
+  assert.equal(gradeQuestion(singleQ, [singleCorrectId, singleWrongId]).isCorrect, false);
 
   // 채점 규칙 검증: ox
   const oxQ = subjectData.conceptQuestions.find((q) => q.type === 'ox');
-  assert.equal(gradeQuestion(oxQ, 'O').isCorrect, true);
-  assert.equal(gradeQuestion(oxQ, 'X').isCorrect, false);
+  const oxWrong = oxQ.answer === 'O' ? 'X' : 'O';
+  assert.equal(gradeQuestion(oxQ, oxQ.answer).isCorrect, true);
+  assert.equal(gradeQuestion(oxQ, oxWrong).isCorrect, false);
 
   // 전체 시험지 채점 검증
   const graded = gradeExamPaper([multiQ, singleQ], {
-    [multiQ.id]: ['a', 'b'],
-    [singleQ.id]: ['b'],
+    [multiQ.id]: multiCorrectIds,
+    [singleQ.id]: [singleWrongId],
   });
   assert.equal(graded.total, 2);
   assert.equal(graded.correctCount, 1);
