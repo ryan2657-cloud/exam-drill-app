@@ -2,6 +2,7 @@
   "name": "golden-app-template",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "description": "Lightweight starter template for new apps with zero runtime dependencies.",
   "scripts": {
     "check": "node scripts/check.mjs",

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>다과목 시험 대비 개념·실전 드릴</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <h1>시험 대비 개념 · 실전 드릴</h1>
+          <p id="subject-description" class="subject-desc">과목 데이터를 불러오는 중...</p>
+        </div>
+        <div class="subject-picker">
+          <label for="subject-select">과목 선택</label>
+          <select id="subject-select" aria-label="과목 선택" disabled>
+            <option value="">불러오는 중...</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <div id="status-banner" class="status-banner" role="alert" hidden></div>
+
+      <section class="card" aria-labelledby="chapter-filter-heading">
+        <div class="card-header">
+          <div>
+            <h2 id="chapter-filter-heading">단원별 학습 범위 필터</h2>
+            <p class="muted">원하는 단원만 체크하여 개념 드릴과 실전 모의고사 범위를 지정하세요.</p>
+          </div>
+          <div class="filter-actions">
+            <button type="button" id="select-all-btn" class="btn btn-secondary">전체 선택</button>
+            <button type="button" id="clear-all-btn" class="btn btn-ghost">전체 해제</button>
+          </div>
+        </div>
+
+        <div id="chapter-filter-list" class="chapter-grid" role="group" aria-label="단원 선택 목록">
+          <p class="muted">단원 정보를 불러오는 중...</p>
+        </div>
+      </section>
+
+      <section class="card summary-card" aria-labelledby="summary-heading">
+        <h2 id="summary-heading">선택 범위 요약</h2>
+        <dl class="stats-grid">
+          <div class="stat-item">
+            <dt>선택 단원</dt>
+            <dd id="stat-chapters">0 / 0</dd>
+          </div>
+          <div class="stat-item">
+            <dt>개념 드릴 문항</dt>
+            <dd id="stat-concepts">0문항</dd>
+          </div>
+          <div class="stat-item">
+            <dt>실전 모의고사 풀</dt>
+            <dd id="stat-exams">0문항</dd>
+          </div>
+          <div class="stat-item">
+            <dt>저장된 오답 · 북마크</dt>
+            <dd id="stat-saved">오답 0 · 북마크 0</dd>
+          </div>
+        </dl>
+        <p id="exam-config-note" class="muted exam-note"></p>
+      </section>
+
+      <nav class="mode-tabs" role="tablist" aria-label="학습 단계 선택">
+        <button
+          type="button"
+          class="mode-tab is-active"
+          role="tab"
+          aria-selected="true"
+          data-mode="concept"
+        >
+          1단계 · 개념 암기 드릴
+        </button>
+        <button
+          type="button"
+          class="mode-tab"
+          role="tab"
+          aria-selected="false"
+          data-mode="exam"
+        >
+          2단계 · 실전 변형 모의고사
+        </button>
+        <button
+          type="button"
+          class="mode-tab"
+          role="tab"
+          aria-selected="false"
+          data-mode="review"
+        >
+          3단계 · 오답 · 북마크 복습
+          <span id="review-badge" class="tab-badge">0</span>
+        </button>
+        <button
+          type="button"
+          class="mode-tab"
+          role="tab"
+          aria-selected="false"
+          data-mode="diagrams"
+        >
+          필수 도표 뷰어
+        </button>
+      </nav>
+
+      <!-- 1단계: 개념 암기 드릴 -->
+      <section id="stage-concept" class="card stage-panel" aria-labelledby="concept-heading">
+        <div class="card-header">
+          <div>
+            <h2 id="concept-heading">1단계 · 개념 암기 드릴</h2>
+            <p class="muted">O/X 또는 4지선다를 선택하면 즉시 정답·해설·함정 포인트가 표시됩니다.</p>
+          </div>
+          <div class="sub-filter-group" role="group" aria-label="개념 문항 유형 필터">
+            <button type="button" class="chip-btn is-active" data-concept-filter="all">전체 혼합</button>
+            <button type="button" class="chip-btn" data-concept-filter="ox">O/X 퀴즈</button>
+            <button type="button" class="chip-btn" data-concept-filter="single_choice">개념 4지선다</button>
+          </div>
+        </div>
+        <div id="concept-body"></div>
+      </section>
+
+      <!-- 2단계: 실전 변형 모의고사 -->
+      <section id="stage-exam" class="card stage-panel" aria-labelledby="exam-heading" hidden>
+        <div class="card-header">
+          <div>
+            <h2 id="exam-heading">2단계 · 실전 변형 모의고사</h2>
+            <p class="muted">매 회차 선지가 무작위로 셔플됩니다. 복수정답형은 모든 정답을 정확히 선택해야 정답 처리됩니다.</p>
+          </div>
+          <div class="filter-actions">
+            <button type="button" id="new-exam-btn" class="btn btn-secondary">새 모의고사 생성</button>
+          </div>
+        </div>
+        <div id="exam-body"></div>
+      </section>
+
+      <!-- 3단계: 오답 · 북마크 집중 복습 -->
+      <section id="stage-review" class="card stage-panel" aria-labelledby="review-heading" hidden>
+        <div class="card-header">
+          <div>
+            <h2 id="review-heading">3단계 · 오답 · 북마크 집중 복습</h2>
+            <p class="muted">틀린 문항을 다시 풀어 정답을 맞히면 오답 목록에서 해제할 수 있습니다.</p>
+          </div>
+          <div class="sub-filter-group" role="group" aria-label="복습 대상 필터">
+            <button type="button" class="chip-btn is-active" data-review-filter="wrong">
+              오답 목록 (<span id="review-wrong-count">0</span>)
+            </button>
+            <button type="button" class="chip-btn" data-review-filter="bookmark">
+              북마크 (<span id="review-bookmark-count">0</span>)
+            </button>
+          </div>
+        </div>
+        <div id="review-body"></div>
+      </section>
+
+      <!-- 필수 도표 뷰어 -->
+      <section id="stage-diagrams" class="card stage-panel" aria-labelledby="diagrams-heading" hidden>
+        <div class="card-header">
+          <div>
+            <h2 id="diagrams-heading">필수 도표 · 그림 뷰어</h2>
+            <p class="muted">시험 직전 반드시 눈으로 익혀야 할 핵심 도표와 핵심 포인트를 모아봅니다.</p>
+          </div>
+        </div>
+        <div id="diagrams-grid" class="diagram-grid"></div>
+      </section>
+    </main>
+
+    <!-- 문항 내 도표 빠른 열람 모달 -->
+    <dialog id="diagram-modal" class="diagram-modal" aria-labelledby="diagram-modal-title">
+      <div class="modal-header">
+        <h3 id="diagram-modal-title">필수 도표</h3>
+        <button type="button" id="diagram-modal-close" class="btn btn-ghost" aria-label="닫기">닫기</button>
+      </div>
+      <div id="diagram-modal-body" class="modal-body"></div>
+    </dialog>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

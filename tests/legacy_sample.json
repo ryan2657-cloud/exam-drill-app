@@ -1,10 +1,8 @@
 {
-  "title": "Legacy Sample Data",
-  "items": [
-    {
-      "id": "legacy-1",
-      "text": "Sample item saved before schemaVersion existed"
-    }
-  ],
+  "subjectId": "satellite-nav-2026",
+  "selectedChapters": ["ch09", "ch10", "ch10", ""],
+  "wrongQuestions": ["e-09-01", "e-11-01", "e-09-01"],
+  "bookmarks": ["c-10-01", { "id": "e-13-01", "text": "Legacy object bookmark" }],
+  "completedIds": ["c-09-01", null, 123],
   "updatedAt": "2025-01-01T00:00:00.000Z"
 }
