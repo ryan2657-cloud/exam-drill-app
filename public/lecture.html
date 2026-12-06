@@ -1,0 +1,2576 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <title>위성항법 기말고사 AI 인강 — Chalkboard Lecture</title>
+  <style>
+    :root {
+      --studio-bg: #0b1220;
+      --studio-surface: #162033;
+      --studio-surface-2: #22304a;
+      --studio-border: rgba(148, 163, 184, 0.2);
+      --studio-text: #f8fafc;
+      --studio-muted: #94a3b8;
+
+      --slide-bg: #ffffff;
+      --slide-subtle: #f8fafc;
+      --slide-border: #e2e8f0;
+      --slide-text: #0f172a;
+      --slide-muted: #475569;
+
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+
+      --correct: #059669;
+      --correct-bg: #ecfdf5;
+      --wrong: #dc2626;
+      --wrong-bg: #fef2f2;
+      --wrong-border: #fca5a5;
+
+      --trap: #b45309;
+      --trap-bg: #fffbeb;
+      --trap-border: #f59e0b;
+
+      --radius: 14px;
+      --shadow-lg: 0 18px 42px rgba(2, 6, 23, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--studio-bg);
+      color: var(--studio-text);
+      font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 10px 14px 18px;
+      gap: 10px;
+    }
+
+    /* Compact Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background: var(--studio-surface);
+      border: 1px solid var(--studio-border);
+      border-radius: var(--radius);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .pill-stat {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      background: var(--studio-surface-2);
+      border: 1px solid var(--studio-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--studio-border);
+      background: var(--studio-surface-2);
+      color: var(--studio-text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      background: #2f4263;
+    }
+
+    .btn-ghost[aria-expanded="true"] {
+      background: #1d4ed8;
+      border-color: #60a5fa;
+    }
+
+    /* Filter & Outline Drawers */
+    .drawer-panel {
+      background: var(--studio-surface);
+      border: 1px solid var(--studio-border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+    }
+
+    .drawer-panel.hidden {
+      display: none;
+    }
+
+    .filter-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+
+    .filter-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .filter-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-mini {
+      padding: 4px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--studio-border);
+      background: var(--studio-surface-2);
+      color: #e2e8f0;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-mini:hover {
+      background: #334155;
+    }
+
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 7px;
+    }
+
+    .chapter-chip {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(11, 18, 32, 0.6);
+      border: 1px solid var(--studio-border);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .chapter-chip.checked {
+      background: rgba(37, 99, 235, 0.2);
+      border-color: #60a5fa;
+    }
+
+    .chapter-chip input {
+      margin-top: 3px;
+      accent-color: #3b82f6;
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .chapter-chip-body {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .chapter-chip-name {
+      font-size: 0.82rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .chapter-chip-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 0.73rem;
+      color: var(--studio-muted);
+    }
+
+    .audio-ready-tag {
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.5);
+    }
+
+    .audio-fallback-tag {
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: rgba(148, 163, 184, 0.14);
+      color: #94a3b8;
+    }
+
+    .outline-panel {
+      max-height: 240px;
+      overflow-y: auto;
+    }
+
+    .outline-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 6px;
+    }
+
+    .outline-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      width: 100%;
+      text-align: left;
+      padding: 6px 9px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: rgba(11, 18, 32, 0.55);
+      color: #cbd5e1;
+      font-size: 0.79rem;
+      cursor: pointer;
+    }
+
+    .outline-item:hover {
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+
+    .outline-item.current {
+      background: rgba(37, 99, 235, 0.28);
+      border-color: #60a5fa;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .outline-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .outline-tag.concept {
+      background: #1e3a8a;
+      color: #bfdbfe;
+    }
+
+    .outline-tag.question {
+      background: #4c1d95;
+      color: #ddd6fe;
+    }
+
+    .outline-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--studio-surface-2);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #3b82f6, #38bdf8);
+      transition: width 0.25s ease;
+    }
+
+    /* Main Chalkboard Slide Stage */
+    .stage-wrapper {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: var(--slide-bg);
+      color: var(--slide-text);
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      min-height: 440px;
+    }
+
+    .stage-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 18px;
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--slide-border);
+    }
+
+    .stage-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .slide-kind-badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .slide-kind-badge.concept {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .slide-kind-badge.question {
+      background: #ede9fe;
+      color: #6d28d9;
+    }
+
+    .slide-chapter-label {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .stage-meta-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .audio-source-badge {
+      font-size: 0.73rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .audio-source-badge.fallback {
+      background: #e2e8f0;
+      color: #475569;
+    }
+
+    .stage-phase-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .stage-phase-badge.live {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .stage-phase-badge.waiting {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .stage-body {
+      padding: 18px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    /* Concept Chalkboard Spotlight */
+    .slide-title {
+      margin: 0;
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.35;
+    }
+
+    .chalk-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .chalk-grid.spotlight-active .chalk-card:not(.is-focused) {
+      opacity: 0.52;
+    }
+
+    .chalk-card {
+      border-radius: 12px;
+      border: 2px solid var(--slide-border);
+      background: var(--slide-subtle);
+      padding: 13px 15px;
+      cursor: pointer;
+      transition: opacity 0.22s, border-color 0.2s, background 0.2s, box-shadow 0.2s, transform 0.16s;
+    }
+
+    .chalk-card:hover {
+      opacity: 1 !important;
+      border-color: #93c5fd;
+    }
+
+    .chalk-card.is-focused {
+      opacity: 1;
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+    }
+
+    .chalk-card.trap-card {
+      border-color: #fde68a;
+      background: var(--trap-bg);
+    }
+
+    .chalk-card.trap-card.is-focused {
+      border-color: #d97706;
+      background: #fef3c7;
+      box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.2);
+    }
+
+    .block-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.77rem;
+      font-weight: 800;
+      color: #1d4ed8;
+      margin-bottom: 6px;
+    }
+
+    .trap-card .block-label {
+      color: var(--trap);
+    }
+
+    .pointer-pill {
+      display: none;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    .trap-card .pointer-pill {
+      background: #d97706;
+    }
+
+    .chalk-card.is-focused .pointer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .summary-text {
+      margin: 0;
+      font-size: 0.98rem;
+      color: #1e293b;
+      line-height: 1.65;
+    }
+
+    .facts-list, .trap-list {
+      margin: 4px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .fact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      font-size: 0.92rem;
+      color: #1e293b;
+    }
+
+    .fact-bullet {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 0.74rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .trap-item {
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #fde68a;
+      font-size: 0.91rem;
+      font-weight: 600;
+      color: #78350f;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+    }
+
+    .comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    .comp-table th,
+    .comp-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .comp-table th {
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .comp-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Diagram Card */
+    .diagram-svg-box {
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .diagram-svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      font-size: 0.84rem;
+      color: #334155;
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 7px 10px;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* Question Slide */
+    .question-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .qtype-tag {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .qtype-tag.multi {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .qtype-tag.neg {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .btn-reveal-all {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-reveal-all:hover {
+      background: #f1f5f9;
+    }
+
+    .question-prompt {
+      margin: 0;
+      font-size: 1.14rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.5;
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .question-prompt.is-focused {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Intermission Countdown / Pause Bar */
+    .intermission-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 11px;
+      background: #fffbeb;
+      border: 2px solid #f59e0b;
+      color: #78350f;
+    }
+
+    .intermission-banner.hidden {
+      display: none;
+    }
+
+    .intermission-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .countdown-ring {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: #f59e0b;
+      color: #ffffff;
+      font-size: 0.96rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .btn-continue-explain {
+      padding: 8px 16px;
+      border-radius: 9px;
+      border: none;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-continue-explain:hover {
+      filter: brightness(1.08);
+    }
+
+    /* Choices */
+    .choices-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .choice-card {
+      border-radius: 12px;
+      border: 2px solid #e2e8f0;
+      background: #ffffff;
+      padding: 12px 14px;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.14s;
+    }
+
+    .choice-card.revealed-correct {
+      border-color: var(--correct);
+      background: var(--correct-bg);
+    }
+
+    .choice-card.revealed-wrong {
+      border-color: var(--wrong-border);
+      background: var(--wrong-bg);
+    }
+
+    .choice-card.is-focused {
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.22);
+      transform: scale(1.005);
+      opacity: 1 !important;
+    }
+
+    .choice-card.dimmed {
+      opacity: 0.62;
+    }
+
+    .choice-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .choice-num {
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: #1e293b;
+      flex-shrink: 0;
+      line-height: 1.5;
+    }
+
+    .choice-text {
+      flex: 1;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #0f172a;
+      line-height: 1.62;
+    }
+
+    /* Explicit Chalkboard Annotations */
+    .chalk-strike {
+      color: #b91c1c;
+      background: #fee2e2;
+      padding: 1px 5px;
+      border-radius: 4px;
+      text-decoration: line-through;
+      text-decoration-color: #dc2626;
+      text-decoration-thickness: 2.5px;
+    }
+
+    .chalk-fix {
+      display: inline-block;
+      margin: 0 3px 0 5px;
+      padding: 1px 8px;
+      border-radius: 6px;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 0.85em;
+      font-weight: 800;
+      text-decoration: none;
+      vertical-align: baseline;
+      box-shadow: 0 2px 6px rgba(220, 38, 38, 0.28);
+      animation: chalkPop 0.28s ease-out;
+    }
+
+    .chalk-hl {
+      background: linear-gradient(transparent 30%, #fef08a 30%);
+      color: #0f172a;
+      padding: 0 3px;
+      border-radius: 3px;
+      font-weight: 800;
+    }
+
+    @keyframes chalkPop {
+      0% { opacity: 0; transform: translateY(-3px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .board-note-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #1e40af;
+      background: #e0e7ff;
+      border: 1px solid #c7d2fe;
+      padding: 2px 9px;
+      border-radius: 999px;
+      max-width: 100%;
+    }
+
+    .board-note-pill.hidden {
+      display: none;
+    }
+
+    .choice-explanation {
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px dashed rgba(100, 116, 139, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .choice-explanation.hidden {
+      display: none;
+    }
+
+    .choice-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .verdict-badge {
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .verdict-badge.is-correct {
+      background: var(--correct);
+      color: #ffffff;
+    }
+
+    .verdict-badge.is-wrong {
+      background: var(--wrong);
+      color: #ffffff;
+    }
+
+    .trap-badge {
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+    }
+
+    .choice-rationale {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+
+    .question-summary-box {
+      border-radius: 11px;
+      border: 2px solid #93c5fd;
+      background: #eff6ff;
+      padding: 11px 14px;
+      color: #1e3a8a;
+      font-size: 0.92rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .question-summary-box.is-focused {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.18);
+    }
+
+    .question-summary-box.hidden {
+      display: none;
+    }
+
+    /* Subtitle Caption Strip */
+    .caption-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: #111b2e;
+      border: 1px solid var(--studio-border);
+      border-radius: 12px;
+      min-height: 46px;
+    }
+
+    .voice-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .voice-indicator span {
+      display: block;
+      width: 3px;
+      height: 6px;
+      border-radius: 999px;
+      background: #64748b;
+    }
+
+    .voice-indicator.active span {
+      background: #38bdf8;
+      animation: eqPulse 0.8s ease-in-out infinite;
+    }
+
+    .voice-indicator.active span:nth-child(2) { animation-delay: 0.16s; }
+    .voice-indicator.active span:nth-child(3) { animation-delay: 0.32s; }
+
+    @keyframes eqPulse {
+      0%, 100% { height: 5px; }
+      50% { height: 17px; }
+    }
+
+    .caption-text {
+      flex: 1;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #f1f5f9;
+      line-height: 1.45;
+    }
+
+    .voice-meta-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #93c5fd;
+      background: rgba(37, 99, 235, 0.2);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Controls Dock */
+    .controls-dock {
+      position: sticky;
+      bottom: 8px;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: rgba(22, 32, 51, 0.96);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 28px rgba(2, 6, 23, 0.55);
+    }
+
+    .controls-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .btn-ctrl {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--studio-border);
+      background: var(--studio-surface-2);
+      color: var(--studio-text);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-ctrl:hover:not(:disabled) {
+      background: #2f4263;
+    }
+
+    .btn-ctrl:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-play {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      border-color: #60a5fa;
+      min-width: 112px;
+      padding: 9px 16px;
+      font-size: 0.9rem;
+    }
+
+    .btn-play.is-playing {
+      background: linear-gradient(135deg, #d97706, #b45309);
+      border-color: #fbbf24;
+    }
+
+    .btn-tts.is-on {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: #34d399;
+      color: #a7f3d0;
+    }
+
+    .btn-tts.is-off {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: #f87171;
+      color: #fecaca;
+    }
+
+    .speed-group {
+      display: inline-flex;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--studio-border);
+      background: var(--studio-bg);
+    }
+
+    .btn-speed {
+      padding: 7px 9px;
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-speed.active {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .pause-toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(11, 18, 32, 0.65);
+      border: 1px solid var(--studio-border);
+      font-size: 0.81rem;
+      font-weight: 600;
+      color: #f1f5f9;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .pause-toggle-label input {
+      width: 15px;
+      height: 15px;
+      accent-color: #f59e0b;
+    }
+
+    .empty-state {
+      margin: auto;
+      text-align: center;
+      padding: 36px 20px;
+      max-width: 500px;
+      color: #334155;
+    }
+
+    .empty-state h2 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+      color: #0f172a;
+    }
+
+    .empty-state p {
+      margin: 0 0 14px;
+      font-size: 0.9rem;
+      color: #475569;
+    }
+
+    @media (max-width: 720px) {
+      .app-shell {
+        padding: 8px 8px 14px;
+      }
+
+      .stage-body {
+        padding: 14px 13px 18px;
+      }
+
+      .slide-title {
+        font-size: 1.14rem;
+      }
+
+      .question-prompt {
+        font-size: 1.02rem;
+      }
+
+      .controls-dock {
+        justify-content: center;
+      }
+
+      .controls-group {
+        justify-content: center;
+        width: 100%;
+      }
+
+      .voice-meta-tag {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge">AI INSTRUCTOR</span>
+        <h1 class="brand-title" id="lectureTitle">위성항법 기말고사 핵심 인강</h1>
+      </div>
+      <div class="topbar-right">
+        <span class="pill-stat" id="slideCounter">로딩 중...</span>
+        <button type="button" class="btn-ghost" id="btnToggleFilter" aria-expanded="false">단원 필터</button>
+        <button type="button" class="btn-ghost" id="btnToggleOutline" aria-expanded="false">목차</button>
+      </div>
+    </header>
+
+    <!-- Chapter Filter Panel -->
+    <section class="drawer-panel hidden" id="filterPanel" aria-label="단원 필터">
+      <div class="filter-header">
+        <span class="filter-title">재생할 단원 선택 (9장 AI 여성 강사 시범 적용 완료)</span>
+        <div class="filter-actions">
+          <button type="button" class="btn-mini" id="btnSelectReady">AI 음성 단원만</button>
+          <button type="button" class="btn-mini" id="btnSelectAll">전체 선택</button>
+          <button type="button" class="btn-mini" id="btnDeselectAll">전체 해제</button>
+        </div>
+      </div>
+      <div class="chapter-grid" id="chapterGrid"></div>
+    </section>
+
+    <!-- Outline Panel -->
+    <section class="drawer-panel outline-panel hidden" id="outlinePanel" aria-label="강의 목차">
+      <div class="outline-list" id="outlineList"></div>
+    </section>
+
+    <!-- Progress Bar -->
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- Chalkboard Stage -->
+    <main class="stage-wrapper">
+      <div class="stage-meta">
+        <div class="stage-meta-left">
+          <span class="slide-kind-badge concept" id="slideKindBadge">준비</span>
+          <span class="slide-chapter-label" id="slideChapterLabel">강의 데이터 불러오는 중...</span>
+          <span class="board-note-pill hidden" id="boardNotePill"></span>
+        </div>
+        <div class="stage-meta-right">
+          <span class="audio-source-badge" id="audioSourceBadge">AI 강사 MP3</span>
+          <span class="stage-phase-badge" id="stagePhaseBadge">대기</span>
+        </div>
+      </div>
+      <div class="stage-body" id="stageBody">
+        <div class="empty-state">
+          <h2>강의 데이터를 불러오고 있습니다...</h2>
+          <p>잠시만 기다려 주세요.</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Subtitle / Caption Strip -->
+    <div class="caption-bar" aria-live="polite">
+      <div class="voice-indicator" id="voiceIndicator" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="caption-text" id="captionText">▶ 재생 버튼을 누르면 SunHi 여성 강사의 9장 핵심 인강이 자동으로 시작됩니다.</div>
+      <span class="voice-meta-tag" id="voiceMetaTag">SunHi 여성 강사</span>
+    </div>
+
+    <!-- Player Controls -->
+    <nav class="controls-dock" aria-label="강의 플레이어 컨트롤">
+      <div class="controls-group">
+        <button type="button" class="btn-ctrl" id="btnPrev" title="이전 슬라이드 (←)">◀ 이전</button>
+        <button type="button" class="btn-ctrl btn-play" id="btnPlayPause" title="재생 / 일시정지 (Space)">▶ 재생</button>
+        <button type="button" class="btn-ctrl" id="btnReplayBeat" title="현재 구간 다시 듣기 (R)">↺ 구간 다시</button>
+        <button type="button" class="btn-ctrl" id="btnNext" title="다음 슬라이드 (→)">다음 ▶</button>
+      </div>
+
+      <div class="controls-group">
+        <button type="button" class="btn-ctrl btn-tts is-on" id="btnTtsToggle" title="음성 ON/OFF (M)">🔊 음성 ON</button>
+
+        <div class="speed-group" role="group" aria-label="재생 배속">
+          <button type="button" class="btn-speed active" data-rate="1">1.0x</button>
+          <button type="button" class="btn-speed" data-rate="1.25">1.25x</button>
+          <button type="button" class="btn-speed" data-rate="1.5">1.5x</button>
+          <button type="button" class="btn-speed" data-rate="1.75">1.75x</button>
+          <button type="button" class="btn-speed" data-rate="2">2.0x</button>
+        </div>
+
+        <label class="pause-toggle-label" title="기본은 해제(3초 뒤 자동 해설)입니다. 체크하면 문제마다 멈춥니다.">
+          <input type="checkbox" id="chkPausePerQuestion" />
+          <span>문제마다 자동 일시정지</span>
+        </label>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const CIRCLE_NUMS = ['①', '②', '③', '④', '⑤'];
+
+      const state = {
+        chapters: [],
+        chapterMap: new Map(),
+        diagramMap: new Map(),
+        studyNotes: [],
+        examQuestions: [],
+
+        scriptsData: null,
+        readyChapters: new Set(),
+        scriptMap: new Map(),
+
+        selectedChapterIds: new Set(),
+        playlist: [],
+        currentSlideIndex: 0,
+
+        // Hands-free auto lecture defaults
+        isPlaying: false,
+        audioEnabled: true,
+        rate: 1.0,
+        pausePerQuestion: false,
+
+        // Slide sub-state
+        questionPhase: 'intro', // 'intro' | 'countdown' | 'waiting' | 'dissect' | 'done'
+        currentBeatIndex: 0,
+        countdownRemaining: 5,
+        revealedChoices: new Set(),
+        appliedAnnotations: new Map(),
+
+        // Audio / timers / cancellation
+        runToken: 0,
+        activeTimers: new Set(),
+        audioEl: new Audio(),
+        preloadEl: new Audio(),
+      };
+
+      state.audioEl.preload = 'auto';
+      state.preloadEl.preload = 'auto';
+
+      const el = {
+        lectureTitle: document.getElementById('lectureTitle'),
+        slideCounter: document.getElementById('slideCounter'),
+        btnToggleFilter: document.getElementById('btnToggleFilter'),
+        btnToggleOutline: document.getElementById('btnToggleOutline'),
+        filterPanel: document.getElementById('filterPanel'),
+        outlinePanel: document.getElementById('outlinePanel'),
+        chapterGrid: document.getElementById('chapterGrid'),
+        outlineList: document.getElementById('outlineList'),
+        btnSelectReady: document.getElementById('btnSelectReady'),
+        btnSelectAll: document.getElementById('btnSelectAll'),
+        btnDeselectAll: document.getElementById('btnDeselectAll'),
+        progressFill: document.getElementById('progressFill'),
+        slideKindBadge: document.getElementById('slideKindBadge'),
+        slideChapterLabel: document.getElementById('slideChapterLabel'),
+        boardNotePill: document.getElementById('boardNotePill'),
+        audioSourceBadge: document.getElementById('audioSourceBadge'),
+        stagePhaseBadge: document.getElementById('stagePhaseBadge'),
+        stageBody: document.getElementById('stageBody'),
+        voiceIndicator: document.getElementById('voiceIndicator'),
+        captionText: document.getElementById('captionText'),
+        voiceMetaTag: document.getElementById('voiceMetaTag'),
+        btnPrev: document.getElementById('btnPrev'),
+        btnPlayPause: document.getElementById('btnPlayPause'),
+        btnReplayBeat: document.getElementById('btnReplayBeat'),
+        btnNext: document.getElementById('btnNext'),
+        btnTtsToggle: document.getElementById('btnTtsToggle'),
+        speedButtons: Array.from(document.querySelectorAll('.btn-speed')),
+        chkPausePerQuestion: document.getElementById('chkPausePerQuestion'),
+      };
+
+      /* ---------------- Utilities ---------------- */
+
+      function escapeHtml(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function clearAllTimers() {
+        for (const id of state.activeTimers) {
+          clearTimeout(id);
+          clearInterval(id);
+        }
+        state.activeTimers.clear();
+      }
+
+      function setTrackedTimeout(fn, delay) {
+        const id = setTimeout(() => {
+          state.activeTimers.delete(id);
+          fn();
+        }, delay);
+        state.activeTimers.add(id);
+        return id;
+      }
+
+      function setTrackedInterval(fn, delay) {
+        const id = setInterval(fn, delay);
+        state.activeTimers.add(id);
+        return id;
+      }
+
+      function stopAllAudio() {
+        state.audioEl.onended = null;
+        state.audioEl.onerror = null;
+        state.audioEl.onplay = null;
+        try {
+          state.audioEl.pause();
+          state.audioEl.currentTime = 0;
+        } catch (_err) {
+          // ignore
+        }
+        if ('speechSynthesis' in window && window.speechSynthesis) {
+          try {
+            window.speechSynthesis.cancel();
+          } catch (_err) {
+            // ignore
+          }
+        }
+        el.voiceIndicator.classList.remove('active');
+      }
+
+      function invalidateRun() {
+        state.runToken += 1;
+        clearAllTimers();
+        stopAllAudio();
+        return state.runToken;
+      }
+
+      function estimateReadMs(text) {
+        const len = String(text || '').trim().length;
+        return Math.round(Math.max(1500, Math.min(6000, len * 56)) / state.rate);
+      }
+
+      function preloadAudio(src) {
+        if (!src) return;
+        try {
+          state.preloadEl.src = src;
+          state.preloadEl.load();
+        } catch (_err) {
+          // ignore
+        }
+      }
+
+      // Unified playback: pre-generated SunHiNeural MP3 first, clean fallback to Web Speech or silent timer
+      function playBeatAudio(beat, nextAudioSrc, token, onDone) {
+        if (nextAudioSrc) preloadAudio(nextAudioSrc);
+
+        const finish = () => {
+          el.voiceIndicator.classList.remove('active');
+          if (token !== state.runToken || !state.isPlaying) return;
+          setTrackedTimeout(() => {
+            if (token !== state.runToken || !state.isPlaying) return;
+            onDone();
+          }, 160);
+        };
+
+        // Silent / visual-only mode
+        if (!state.audioEnabled) {
+          el.voiceIndicator.classList.remove('active');
+          setTrackedTimeout(finish, estimateReadMs(beat.speech || beat.caption));
+          return;
+        }
+
+        // Primary path: Natural AI Instructor MP3
+        if (beat.audio) {
+          const audio = state.audioEl;
+          audio.onended = null;
+          audio.onerror = null;
+          audio.onplay = null;
+
+          audio.src = beat.audio;
+          audio.playbackRate = state.rate;
+          if ('preservesPitch' in audio) audio.preservesPitch = true;
+
+          audio.onplay = () => {
+            if (token === state.runToken && state.isPlaying) {
+              el.voiceIndicator.classList.add('active');
+            }
+          };
+
+          audio.onended = () => {
+            finish();
+          };
+
+          audio.onerror = () => {
+            // Graceful fallback if MP3 missing
+            speakFallbackTts(beat.speech || beat.caption, token, finish);
+          };
+
+          const playPromise = audio.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {
+              speakFallbackTts(beat.speech || beat.caption, token, finish);
+            });
+          }
+          return;
+        }
+
+        // Fallback path for chapters not yet recorded as MP3
+        speakFallbackTts(beat.speech || beat.caption, token, finish);
+      }
+
+      function speakFallbackTts(text, token, onDone) {
+        const clean = String(text || '').replace(/\s+/g, ' ').trim();
+        if (!clean || !('speechSynthesis' in window) || !window.speechSynthesis) {
+          setTrackedTimeout(onDone, estimateReadMs(clean));
+          return;
+        }
+        let settled = false;
+        const doneOnce = () => {
+          if (settled) return;
+          settled = true;
+          onDone();
+        };
+        try {
+          const u = new SpeechSynthesisUtterance(clean);
+          u.lang = 'ko-KR';
+          u.rate = Math.min(2.0, state.rate * 1.25);
+          u.onstart = () => {
+            if (token === state.runToken && state.isPlaying) {
+              el.voiceIndicator.classList.add('active');
+            }
+          };
+          u.onend = doneOnce;
+          u.onerror = (evt) => {
+            if (evt && (evt.error === 'canceled' || evt.error === 'interrupted')) return;
+            setTrackedTimeout(doneOnce, estimateReadMs(clean));
+          };
+          window.speechSynthesis.speak(u);
+        } catch (_err) {
+          setTrackedTimeout(doneOnce, estimateReadMs(clean));
+        }
+      }
+
+      /* ---------------- Fallback Script Builders (for non-MP3 chapters) ---------------- */
+
+      function getSlideScript(slide) {
+        const custom = state.scriptMap.get(slide.id);
+        if (custom) return { isAiMp3: true, script: custom };
+
+        if (slide.kind === 'concept') {
+          const note = slide.data;
+          const beats = [
+            {
+              focus: 'summary',
+              caption: `핵심 요약: ${note.summary}`,
+              speech: `${String(note.title || '').replace(/^\d+\.\s*/, '')}. ${note.summary}`,
+              audio: null,
+            },
+          ];
+          if (Array.isArray(note.examTraps) && note.examTraps.length) {
+            beats.push({
+              focus: 'traps',
+              caption: `시험 함정: ${note.examTraps.join(' / ')}`,
+              speech: `시험 함정만 짚어볼게요. ${note.examTraps.join(' 또, ')}`,
+              audio: null,
+            });
+          }
+          if (note.diagramId) {
+            const diag = state.diagramMap.get(note.diagramId);
+            if (diag) {
+              const kp = Array.isArray(diag.keyPoints) && diag.keyPoints[0] ? diag.keyPoints[0] : diag.summary;
+              beats.push({
+                focus: 'diagram',
+                caption: `도표 핵심: ${kp || diag.title}`,
+                speech: `${diag.title} 그림 핵심입니다. ${kp || ''}`,
+                audio: null,
+              });
+            }
+          }
+          return { isAiMp3: false, script: { kind: 'concept', beats } };
+        }
+
+        // Fallback question script
+        const q = slide.data;
+        const choices = Array.isArray(q.choices) ? q.choices : [];
+        const intro = {
+          caption: `문제: ${q.prompt}`,
+          speech: `${q.prompt}`,
+          audio: null,
+        };
+        const dissect = choices.map((c, idx) => ({
+          revealChoices: [idx],
+          focusChoices: [idx],
+          showSummary: idx === choices.length - 1,
+          caption: `${CIRCLE_NUMS[idx]} ${c.isCorrect ? '[정답]' : '[오답]'}${c.trapTag ? ` (${c.trapTag})` : ''} ${c.rationale}`,
+          speech: `${idx + 1}번, ${c.isCorrect ? '정답입니다.' : '오답입니다.'} ${c.rationale}`,
+          audio: null,
+        }));
+        return { isAiMp3: false, script: { kind: 'question', intro, dissect } };
+      }
+
+      /* ---------------- Data Loading & Playlist ---------------- */
+
+      async function loadAllData() {
+        const [dataRes, scriptsRes] = await Promise.all([
+          fetch('./data/satellite-nav.json', { cache: 'no-store' }),
+          fetch('./data/lecture-scripts.json', { cache: 'no-store' }).catch(() => null),
+        ]);
+
+        if (!dataRes.ok) {
+          throw new Error(`HTTP ${dataRes.status} (./data/satellite-nav.json)`);
+        }
+        const data = await dataRes.json();
+
+        let scripts = null;
+        if (scriptsRes && scriptsRes.ok) {
+          scripts = await scriptsRes.json();
+        }
+
+        state.chapters = Array.isArray(data.chapters) ? data.chapters : [];
+        state.chapterMap = new Map(state.chapters.map((c) => [c.id, c]));
+        const diagrams = Array.isArray(data.diagrams) ? data.diagrams : [];
+        state.diagramMap = new Map(diagrams.map((d) => [d.id, d]));
+        state.studyNotes = Array.isArray(data.studyNotes) ? data.studyNotes : [];
+        state.examQuestions = Array.isArray(data.examQuestions) ? data.examQuestions : [];
+
+        state.scriptsData = scripts;
+        state.readyChapters = new Set((scripts && scripts.readyChapters) || []);
+        state.scriptMap = new Map(Object.entries((scripts && scripts.slides) || {}));
+
+        if (scripts && scripts.voiceLabel) {
+          el.voiceMetaTag.textContent = scripts.voiceLabel;
+        }
+        el.lectureTitle.textContent = `${data.title || '위성항법'} · AI 인강`;
+        document.title = `${data.title || '위성항법'} — AI 인강`;
+
+        // Pre-select ready AI MP3 chapter(s) first so user immediately hears SunHiNeural pilot
+        if (state.readyChapters.size > 0) {
+          state.selectedChapterIds = new Set(state.readyChapters);
+        } else {
+          state.selectedChapterIds = new Set(state.chapters.map((c) => c.id));
+        }
+
+        renderChapterFilters();
+        rebuildPlaylist(true);
+      }
+
+      function rebuildPlaylist(resetIndex) {
+        invalidateRun();
+        state.isPlaying = false;
+
+        const list = [];
+        for (const chapter of state.chapters) {
+          if (!state.selectedChapterIds.has(chapter.id)) continue;
+          const notes = state.studyNotes.filter((n) => n.chapterId === chapter.id);
+          const exams = state.examQuestions.filter((q) => q.chapterId === chapter.id);
+
+          for (const note of notes) {
+            list.push({ kind: 'concept', id: note.id, chapterId: chapter.id, chapterTitle: chapter.title, data: note });
+          }
+          for (const q of exams) {
+            list.push({ kind: 'question', id: q.id, chapterId: chapter.id, chapterTitle: chapter.title, data: q });
+          }
+        }
+
+        state.playlist = list;
+        if (resetIndex || state.currentSlideIndex >= list.length) {
+          state.currentSlideIndex = 0;
+        }
+        resetSlideProgress();
+        renderOutline();
+        renderCurrentSlide();
+        updateControlsUI();
+      }
+
+      function resetSlideProgress() {
+        state.questionPhase = 'intro';
+        state.currentBeatIndex = 0;
+        state.countdownRemaining = 5;
+        state.revealedChoices = new Set();
+        state.appliedAnnotations = new Map();
+        setBoardNote('');
+      }
+
+      function setBoardNote(noteText) {
+        const text = String(noteText || '').trim();
+        if (!text) {
+          el.boardNotePill.textContent = '';
+          el.boardNotePill.classList.add('hidden');
+        } else {
+          el.boardNotePill.textContent = text;
+          el.boardNotePill.classList.remove('hidden');
+        }
+      }
+
+      function setSubtitleFromBeat(beat) {
+        el.captionText.textContent = (beat && (beat.speech || beat.caption)) || '';
+        setBoardNote(beat && beat.boardNote ? beat.boardNote : '');
+      }
+
+      function computeThinkSeconds(q, script) {
+        if (script && Number.isFinite(Number(script.thinkSeconds)) && Number(script.thinkSeconds) >= 1) {
+          return Math.round(Number(script.thinkSeconds));
+        }
+        const totalChars =
+          String((q && q.prompt) || '').length +
+          ((q && Array.isArray(q.choices))
+            ? q.choices.reduce((sum, c) => sum + String(c.text || '').length, 0)
+            : 0);
+        return Math.max(5, Math.min(9, Math.round(totalChars / 42)));
+      }
+
+      // Apply explicit annotations (strike_fix / highlight) using exact substring match only (zero auto-regex false positives)
+      function renderAnnotatedChoiceHtml(rawText, annotations) {
+        let html = escapeHtml(rawText);
+        if (!Array.isArray(annotations) || !annotations.length) return html;
+
+        for (const ann of annotations) {
+          if (!ann || !ann.target) continue;
+          const escapedTarget = escapeHtml(ann.target);
+          const pos = html.indexOf(escapedTarget);
+          if (pos === -1) continue;
+
+          let replacement = escapedTarget;
+          if (ann.type === 'strike_fix') {
+            const fixHtml = ann.fix ? `<ins class="chalk-fix">→ ${escapeHtml(ann.fix)}</ins>` : '';
+            replacement = `<del class="chalk-strike">${escapedTarget}</del>${fixHtml}`;
+          } else if (ann.type === 'highlight') {
+            replacement = `<mark class="chalk-hl">${escapedTarget}</mark>`;
+          }
+          html = html.slice(0, pos) + replacement + html.slice(pos + escapedTarget.length);
+        }
+        return html;
+      }
+
+      function mergeBeatAnnotations(annotations) {
+        if (!Array.isArray(annotations) || !annotations.length) return;
+        for (const ann of annotations) {
+          if (!ann || typeof ann.choiceIndex !== 'number') continue;
+          const list = state.appliedAnnotations.get(ann.choiceIndex) || [];
+          const exists = list.some((a) => a.type === ann.type && a.target === ann.target && a.fix === ann.fix);
+          if (!exists) {
+            list.push(ann);
+            state.appliedAnnotations.set(ann.choiceIndex, list);
+          }
+        }
+      }
+
+      /* ---------------- Rendering ---------------- */
+
+      function renderChapterFilters() {
+        el.chapterGrid.innerHTML = '';
+        for (const chapter of state.chapters) {
+          const noteCount = state.studyNotes.filter((n) => n.chapterId === chapter.id).length;
+          const examCount = state.examQuestions.filter((q) => q.chapterId === chapter.id).length;
+          const isChecked = state.selectedChapterIds.has(chapter.id);
+          const isReady = state.readyChapters.has(chapter.id);
+
+          const label = document.createElement('label');
+          label.className = `chapter-chip${isChecked ? ' checked' : ''}`;
+          label.innerHTML = `
+            <input type="checkbox" value="${escapeHtml(chapter.id)}" ${isChecked ? 'checked' : ''} />
+            <div class="chapter-chip-body">
+              <span class="chapter-chip-name">${escapeHtml(chapter.title)}</span>
+              <span class="chapter-chip-meta">
+                <span>개념 ${noteCount} · 문항 ${examCount}</span>
+                ${
+                  isReady
+                    ? '<span class="audio-ready-tag">AI 강사 음성 완료</span>'
+                    : '<span class="audio-fallback-tag">기본 음성</span>'
+                }
+              </span>
+            </div>
+          `;
+
+          const cb = label.querySelector('input');
+          cb.addEventListener('change', () => {
+            if (cb.checked) {
+              state.selectedChapterIds.add(chapter.id);
+              label.classList.add('checked');
+            } else {
+              state.selectedChapterIds.delete(chapter.id);
+              label.classList.remove('checked');
+            }
+            rebuildPlaylist(true);
+          });
+
+          el.chapterGrid.appendChild(label);
+        }
+      }
+
+      function renderOutline() {
+        el.outlineList.innerHTML = '';
+        state.playlist.forEach((slide, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `outline-item${idx === state.currentSlideIndex ? ' current' : ''}`;
+          const label = slide.kind === 'concept' ? slide.data.title : slide.data.prompt;
+          btn.innerHTML = `
+            <span class="outline-tag ${slide.kind}">${slide.kind === 'concept' ? '개념' : '문제'}</span>
+            <span class="outline-text">${idx + 1}. ${escapeHtml(label)}</span>
+          `;
+          btn.addEventListener('click', () => jumpToSlide(idx, state.isPlaying));
+          el.outlineList.appendChild(btn);
+        });
+      }
+
+      function syncOutlineHighlight() {
+        el.outlineList.querySelectorAll('.outline-item').forEach((node, idx) => {
+          node.classList.toggle('current', idx === state.currentSlideIndex);
+        });
+      }
+
+      function renderDiagramCard(diagramId, wrapAsChalk) {
+        if (!diagramId) return '';
+        const diagram = state.diagramMap.get(diagramId);
+        if (!diagram || !diagram.svgCode) return '';
+        const keyPoints = Array.isArray(diagram.keyPoints) ? diagram.keyPoints : [];
+        return `
+          <div class="${wrapAsChalk ? 'chalk-card' : 'chalk-card'}" data-focus="diagram">
+            <div class="block-label">
+              <span>필수 도표 · ${escapeHtml(diagram.title)}</span>
+              <span class="pointer-pill">강사 설명 중</span>
+            </div>
+            <div class="diagram-svg-box">${diagram.svgCode}</div>
+            ${
+              diagram.summary || keyPoints.length
+                ? `<div class="diagram-caption">
+                    ${diagram.summary ? `<div>${escapeHtml(diagram.summary)}</div>` : ''}
+                    ${keyPoints.map((kp) => `<div>• ${escapeHtml(kp)}</div>`).join('')}
+                  </div>`
+                : ''
+            }
+          </div>
+        `;
+      }
+
+      function renderCurrentSlide() {
+        const total = state.playlist.length;
+        if (!total) {
+          el.slideCounter.textContent = '0 / 0';
+          el.progressFill.style.width = '0%';
+          el.slideKindBadge.textContent = '단원 선택';
+          el.slideChapterLabel.textContent = '선택된 단원이 없습니다.';
+          el.stageBody.innerHTML = `
+            <div class="empty-state">
+              <h2>재생할 단원을 선택해 주세요.</h2>
+              <p>상단 <strong>단원 필터</strong>에서 9장(AI 강사 음성 완료) 또는 원하는 단원을 체크하세요.</p>
+            </div>
+          `;
+          return;
+        }
+
+        const slide = state.playlist[state.currentSlideIndex];
+        const { isAiMp3 } = getSlideScript(slide);
+
+        el.slideCounter.textContent = `${state.currentSlideIndex + 1} / ${total}`;
+        el.progressFill.style.width = `${Math.round(((state.currentSlideIndex + 1) / total) * 100)}%`;
+        el.slideChapterLabel.textContent = slide.chapterTitle;
+
+        el.audioSourceBadge.className = `audio-source-badge${isAiMp3 ? '' : ' fallback'}`;
+        el.audioSourceBadge.textContent = isAiMp3 ? 'SunHi AI 강사' : '기본 TTS';
+
+        if (slide.kind === 'concept') {
+          el.slideKindBadge.className = 'slide-kind-badge concept';
+          el.slideKindBadge.textContent = '개념 칠판 강의';
+          renderConceptSlide(slide);
+        } else {
+          el.slideKindBadge.className = 'slide-kind-badge question';
+          el.slideKindBadge.textContent =
+            state.questionPhase === 'dissect' || state.questionPhase === 'done'
+              ? '핵심 함정 해부'
+              : '실전 기출 변형';
+          renderQuestionSlide(slide);
+        }
+
+        updatePhaseBadge();
+        syncOutlineHighlight();
+      }
+
+      function renderConceptSlide(slide) {
+        const note = slide.data;
+        const keyFacts = Array.isArray(note.keyFacts) ? note.keyFacts : [];
+        const traps = Array.isArray(note.examTraps) ? note.examTraps : [];
+        const table = note.comparisonTable;
+
+        const tableHtml =
+          table && Array.isArray(table.headers) && Array.isArray(table.rows) && table.rows.length
+            ? `
+              <div class="chalk-card" data-focus="table">
+                <div class="block-label">
+                  <span>핵심 비교표</span>
+                  <span class="pointer-pill">강사 설명 중</span>
+                </div>
+                <div class="table-wrap">
+                  <table class="comp-table">
+                    <thead><tr>${table.headers.map((h) => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead>
+                    <tbody>
+                      ${table.rows.map((r) => `<tr>${r.map((c) => `<td>${escapeHtml(c)}</td>`).join('')}</tr>`).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            `
+            : '';
+
+        const trapsHtml = traps.length
+          ? `
+            <div class="chalk-card trap-card" data-focus="traps">
+              <div class="block-label">
+                <span>시험 출제 함정 주의</span>
+                <span class="pointer-pill">강사 집중 강조</span>
+              </div>
+              <ul class="trap-list">
+                ${traps.map((t) => `<li class="trap-item">⚠ ${escapeHtml(t)}</li>`).join('')}
+              </ul>
+            </div>
+          `
+          : '';
+
+        el.stageBody.innerHTML = `
+          <h2 class="slide-title">${escapeHtml(note.title)}</h2>
+          <div class="chalk-grid" id="chalkGrid">
+            <div class="chalk-card" data-focus="summary">
+              <div class="block-label">
+                <span>핵심 원리 요약</span>
+                <span class="pointer-pill">강사 설명 중</span>
+              </div>
+              <p class="summary-text">${escapeHtml(note.summary)}</p>
+            </div>
+
+            ${
+              keyFacts.length
+                ? `
+                  <div class="chalk-card" data-focus="facts">
+                    <div class="block-label">
+                      <span>필수 암기 포인트</span>
+                      <span class="pointer-pill">강사 설명 중</span>
+                    </div>
+                    <ul class="facts-list">
+                      ${keyFacts
+                        .map(
+                          (f, i) => `
+                            <li class="fact-item">
+                              <span class="fact-bullet">${i + 1}</span>
+                              <span>${escapeHtml(f)}</span>
+                            </li>
+                          `
+                        )
+                        .join('')}
+                    </ul>
+                  </div>
+                `
+                : ''
+            }
+
+            ${tableHtml}
+            ${trapsHtml}
+            ${renderDiagramCard(note.diagramId, true)}
+          </div>
+        `;
+
+        // Allow clicking a chalkboard block to jump straight to that beat
+        const { script } = getSlideScript(slide);
+        el.stageBody.querySelectorAll('.chalk-card[data-focus]').forEach((card) => {
+          card.addEventListener('click', () => {
+            const focusKey = card.getAttribute('data-focus');
+            const beatIdx = script.beats.findIndex((b) => b.focus === focusKey);
+            if (beatIdx >= 0) {
+              const token = invalidateRun();
+              state.isPlaying = true;
+              state.currentBeatIndex = beatIdx;
+              updateControlsUI();
+              runConceptBeat(token);
+            }
+          });
+        });
+      }
+
+      function renderQuestionSlide(slide) {
+        const q = slide.data;
+        const isNeg = q.type === 'single_negative';
+        const correctCount = q.choices.filter((c) => c.isCorrect).length;
+        const typeBadge = isNeg
+          ? '<span class="qtype-tag neg">단일부정형 (틀린 것 1개)</span>'
+          : `<span class="qtype-tag multi">복수정답형 (옳은 것 ${correctCount}개)</span>`;
+
+        const choicesHtml = q.choices
+          .map((c, idx) => {
+            const verdictText = isNeg
+              ? c.isCorrect
+                ? '정답 · 틀린 선지'
+                : '오답 · 옳은 설명'
+              : c.isCorrect
+                ? '정답'
+                : '오답';
+            return `
+              <div class="choice-card" data-choice-idx="${idx}">
+                <div class="choice-top">
+                  <span class="choice-num">${CIRCLE_NUMS[idx] || `${idx + 1}.`}</span>
+                  <span class="choice-text">${escapeHtml(c.text)}</span>
+                </div>
+                <div class="choice-explanation hidden" data-exp-idx="${idx}">
+                  <div class="choice-badges">
+                    <span class="verdict-badge ${c.isCorrect ? 'is-correct' : 'is-wrong'}">${verdictText}</span>
+                    ${c.trapTag ? `<span class="trap-badge">함정 공식 · ${escapeHtml(c.trapTag)}</span>` : ''}
+                  </div>
+                  <p class="choice-rationale">${escapeHtml(c.rationale || '')}</p>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        el.stageBody.innerHTML = `
+          <div class="question-header-row">
+            ${typeBadge}
+            <button type="button" class="btn-reveal-all" id="btnRevealAll">전체 해설 펼치기</button>
+          </div>
+
+          <h2 class="question-prompt" id="questionPrompt">${escapeHtml(q.prompt)}</h2>
+
+          ${renderDiagramCard(q.diagramId, false)}
+
+          <div class="intermission-banner hidden" id="intermissionBanner">
+            <div class="intermission-info">
+              <span class="countdown-ring" id="countdownRing">3</span>
+              <span id="intermissionText">잠시 눈으로 풀어보세요... 3초 후 자동 해설을 시작합니다.</span>
+            </div>
+            <button type="button" class="btn-continue-explain" id="btnContinueExplain">지금 바로 해설 ▶</button>
+          </div>
+
+          <div class="choices-list" id="choicesList">${choicesHtml}</div>
+
+          ${
+            q.summary
+              ? `<div class="question-summary-box hidden" id="questionSummaryBox">
+                  <strong>핵심 한 줄 정리:</strong> ${escapeHtml(q.summary)}
+                </div>`
+              : ''
+          }
+        `;
+
+        const btnContinue = document.getElementById('btnContinueExplain');
+        if (btnContinue) {
+          btnContinue.addEventListener('click', (evt) => {
+            evt.stopPropagation();
+            startQuestionDissect();
+          });
+        }
+
+        const btnRevealAll = document.getElementById('btnRevealAll');
+        if (btnRevealAll) {
+          btnRevealAll.addEventListener('click', (evt) => {
+            evt.stopPropagation();
+            revealAllChoicesNow();
+          });
+        }
+      }
+
+      function applyConceptFocus(focusKey) {
+        const grid = document.getElementById('chalkGrid');
+        if (!grid) return;
+        grid.classList.add('spotlight-active');
+        grid.querySelectorAll('.chalk-card').forEach((card) => {
+          const isTarget = card.getAttribute('data-focus') === focusKey;
+          card.classList.toggle('is-focused', isTarget);
+          if (isTarget) {
+            card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        });
+      }
+
+      function applyQuestionDissectStep(q, beat) {
+        const revealIndices = Array.isArray(beat.revealChoices) ? beat.revealChoices : [];
+        const focusList = Array.isArray(beat.focusChoices) ? beat.focusChoices : revealIndices;
+        const focusSet = new Set(focusList);
+        revealIndices.forEach((idx) => state.revealedChoices.add(idx));
+        mergeBeatAnnotations(beat.annotations);
+
+        let firstFocused = null;
+        el.stageBody.querySelectorAll('.choice-card').forEach((card, idx) => {
+          const choice = q.choices[idx];
+          const isRevealed = state.revealedChoices.has(idx);
+          const isFocused = focusSet.has(idx);
+
+          card.classList.toggle('is-focused', isFocused);
+          // When focusSet is empty (e.g. wrap-up beat focusing summary), keep choices legible instead of dimming all
+          card.classList.toggle('dimmed', focusSet.size > 0 && !isFocused);
+
+          if (choice) {
+            const anns = state.appliedAnnotations.get(idx);
+            if (anns && anns.length) {
+              const textEl = card.querySelector('.choice-text');
+              if (textEl) textEl.innerHTML = renderAnnotatedChoiceHtml(choice.text, anns);
+            }
+          }
+
+          if (isRevealed && choice) {
+            const exp = card.querySelector('.choice-explanation');
+            if (exp) exp.classList.remove('hidden');
+            card.classList.add(choice.isCorrect ? 'revealed-correct' : 'revealed-wrong');
+          }
+
+          if (isFocused && !firstFocused) firstFocused = card;
+        });
+
+        const summaryBox = document.getElementById('questionSummaryBox');
+        if (summaryBox) {
+          if (beat.showSummary) {
+            summaryBox.classList.remove('hidden');
+            summaryBox.classList.toggle('is-focused', focusSet.size === 0);
+            if (focusSet.size === 0) {
+              summaryBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+          } else {
+            summaryBox.classList.remove('is-focused');
+          }
+        }
+
+        if (firstFocused) {
+          firstFocused.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+
+      function revealAllChoicesNow() {
+        const slide = state.playlist[state.currentSlideIndex];
+        if (!slide || slide.kind !== 'question') return;
+        const q = slide.data;
+        const { script } = getSlideScript(slide);
+
+        invalidateRun();
+        state.isPlaying = false;
+        state.questionPhase = 'done';
+
+        const banner = document.getElementById('intermissionBanner');
+        if (banner) banner.classList.add('hidden');
+
+        // Apply all explicit chalkboard annotations from dissect beats
+        if (script && Array.isArray(script.dissect)) {
+          script.dissect.forEach((b) => mergeBeatAnnotations(b.annotations));
+        }
+
+        el.stageBody.querySelectorAll('.choice-card').forEach((card, idx) => {
+          const choice = q.choices[idx];
+          card.classList.remove('is-focused', 'dimmed');
+          const exp = card.querySelector('.choice-explanation');
+          if (exp) exp.classList.remove('hidden');
+          if (choice) {
+            card.classList.add(choice.isCorrect ? 'revealed-correct' : 'revealed-wrong');
+            const anns = state.appliedAnnotations.get(idx);
+            if (anns && anns.length) {
+              const textEl = card.querySelector('.choice-text');
+              if (textEl) textEl.innerHTML = renderAnnotatedChoiceHtml(choice.text, anns);
+            }
+          }
+        });
+
+        const summaryBox = document.getElementById('questionSummaryBox');
+        if (summaryBox) {
+          summaryBox.classList.remove('hidden');
+          summaryBox.classList.remove('is-focused');
+        }
+
+        el.slideKindBadge.textContent = '핵심 함정 해부';
+        el.captionText.textContent = '전체 해설과 함정 교정 판서를 펼쳤습니다. 다음 버튼을 눌러 계속 진행하세요.';
+        updateControlsUI();
+      }
+
+      function updatePhaseBadge() {
+        const slide = state.playlist[state.currentSlideIndex];
+        if (!slide) return;
+        el.stagePhaseBadge.className = 'stage-phase-badge';
+
+        if (slide.kind === 'concept') {
+          if (state.isPlaying) {
+            el.stagePhaseBadge.classList.add('live');
+            el.stagePhaseBadge.textContent = '강사 설명 중';
+          } else {
+            el.stagePhaseBadge.textContent = '대기';
+          }
+          return;
+        }
+
+        if (state.questionPhase === 'intro') {
+          if (state.isPlaying) {
+            el.stagePhaseBadge.classList.add('live');
+            el.stagePhaseBadge.textContent = '문제 제시 중';
+          } else {
+            el.stagePhaseBadge.textContent = '문제 대기';
+          }
+        } else if (state.questionPhase === 'countdown') {
+          el.stagePhaseBadge.classList.add('waiting');
+          el.stagePhaseBadge.textContent = `${state.countdownRemaining}초 뒤 해설`;
+        } else if (state.questionPhase === 'waiting') {
+          el.stagePhaseBadge.classList.add('waiting');
+          el.stagePhaseBadge.textContent = '일시정지';
+        } else if (state.questionPhase === 'dissect') {
+          el.stagePhaseBadge.classList.add('live');
+          el.stagePhaseBadge.textContent = state.isPlaying ? '해설 진행 중' : '해설 일시정지';
+        } else {
+          el.stagePhaseBadge.textContent = '완료';
+        }
+      }
+
+      function updateControlsUI() {
+        const total = state.playlist.length;
+        el.btnPrev.disabled = total === 0 || state.currentSlideIndex <= 0;
+        el.btnNext.disabled = total === 0 || state.currentSlideIndex >= total - 1;
+        el.btnPlayPause.disabled = total === 0;
+        el.btnReplayBeat.disabled = total === 0;
+
+        if (state.isPlaying) {
+          el.btnPlayPause.classList.add('is-playing');
+          el.btnPlayPause.textContent = '⏸ 일시정지';
+        } else {
+          el.btnPlayPause.classList.remove('is-playing');
+          el.btnPlayPause.textContent = state.questionPhase === 'waiting' ? '▶ 해설 계속' : '▶ 재생';
+        }
+
+        el.btnTtsToggle.classList.toggle('is-on', state.audioEnabled);
+        el.btnTtsToggle.classList.toggle('is-off', !state.audioEnabled);
+        el.btnTtsToggle.textContent = state.audioEnabled ? '🔊 음성 ON' : '🔇 음성 OFF';
+
+        el.speedButtons.forEach((btn) => {
+          btn.classList.toggle('active', Number(btn.dataset.rate) === state.rate);
+        });
+
+        el.chkPausePerQuestion.checked = state.pausePerQuestion;
+        updatePhaseBadge();
+      }
+
+      /* ---------------- Playback Engine ---------------- */
+
+      function playCurrentSlide() {
+        if (!state.playlist.length) return;
+        const slide = state.playlist[state.currentSlideIndex];
+
+        if (slide.kind === 'question' && state.questionPhase === 'waiting') {
+          startQuestionDissect();
+          return;
+        }
+
+        const token = invalidateRun();
+        state.isPlaying = true;
+        updateControlsUI();
+
+        if (slide.kind === 'concept') {
+          const { script } = getSlideScript(slide);
+          if (state.currentBeatIndex >= script.beats.length) {
+            state.currentBeatIndex = 0;
+          }
+          runConceptBeat(token);
+          return;
+        }
+
+        if (state.questionPhase === 'intro') {
+          runQuestionIntro(token);
+        } else if (state.questionPhase === 'countdown') {
+          startCountdownToDissect(token);
+        } else if (state.questionPhase === 'dissect') {
+          const { script } = getSlideScript(slide);
+          if (state.currentBeatIndex >= script.dissect.length) {
+            state.currentBeatIndex = 0;
+          }
+          runQuestionDissectBeat(token);
+        } else {
+          resetSlideProgress();
+          renderCurrentSlide();
+          state.isPlaying = true;
+          updateControlsUI();
+          runQuestionIntro(token);
+        }
+      }
+
+      function replayCurrentBeat() {
+        if (!state.playlist.length) return;
+        const slide = state.playlist[state.currentSlideIndex];
+        const { script } = getSlideScript(slide);
+
+        const token = invalidateRun();
+        state.isPlaying = true;
+        updateControlsUI();
+
+        if (slide.kind === 'concept') {
+          const maxIdx = Math.max(0, script.beats.length - 1);
+          state.currentBeatIndex = Math.max(0, Math.min(state.currentBeatIndex, maxIdx));
+          runConceptBeat(token);
+          return;
+        }
+
+        if (state.questionPhase === 'intro' || state.questionPhase === 'countdown' || state.questionPhase === 'waiting') {
+          const banner = document.getElementById('intermissionBanner');
+          if (banner) banner.classList.add('hidden');
+          state.questionPhase = 'intro';
+          updateControlsUI();
+          runQuestionIntro(token);
+          return;
+        }
+
+        // dissect or done -> replay the exact current (or last) dissect beat
+        const maxDissect = Math.max(0, script.dissect.length - 1);
+        state.questionPhase = 'dissect';
+        state.currentBeatIndex = Math.max(0, Math.min(state.currentBeatIndex, maxDissect));
+        updateControlsUI();
+        runQuestionDissectBeat(token);
+      }
+
+      function pausePlayback() {
+        invalidateRun();
+        state.isPlaying = false;
+        el.captionText.textContent = '일시정지되었습니다. ▶ 재생(이어듣기) 또는 ↺ 구간 다시를 눌러 보세요.';
+        updateControlsUI();
+      }
+
+      function runConceptBeat(token) {
+        if (token !== state.runToken || !state.isPlaying) return;
+        const slide = state.playlist[state.currentSlideIndex];
+        const { script } = getSlideScript(slide);
+        const beat = script.beats[state.currentBeatIndex];
+        if (!beat) {
+          advanceToNextSlide(token);
+          return;
+        }
+
+        applyConceptFocus(beat.focus);
+        setSubtitleFromBeat(beat);
+        const nextBeat = script.beats[state.currentBeatIndex + 1];
+        playBeatAudio(beat, nextBeat && nextBeat.audio, token, () => {
+          if (token !== state.runToken || !state.isPlaying) return;
+          state.currentBeatIndex += 1;
+          runConceptBeat(token);
+        });
+      }
+
+      function runQuestionIntro(token) {
+        if (token !== state.runToken || !state.isPlaying) return;
+        const slide = state.playlist[state.currentSlideIndex];
+        const { script } = getSlideScript(slide);
+        const promptEl = document.getElementById('questionPrompt');
+        if (promptEl) promptEl.classList.add('is-focused');
+
+        setSubtitleFromBeat(script.intro);
+        const firstDissect = script.dissect && script.dissect[0];
+        playBeatAudio(script.intro, firstDissect && firstDissect.audio, token, () => {
+          if (token !== state.runToken || !state.isPlaying) return;
+          if (promptEl) promptEl.classList.remove('is-focused');
+          onQuestionIntroFinished(token);
+        });
+      }
+
+      function onQuestionIntroFinished(token) {
+        if (token !== state.runToken || !state.isPlaying) return;
+        const slide = state.playlist[state.currentSlideIndex];
+        const { script } = getSlideScript(slide);
+
+        const banner = document.getElementById('intermissionBanner');
+        const ring = document.getElementById('countdownRing');
+        const text = document.getElementById('intermissionText');
+        const btn = document.getElementById('btnContinueExplain');
+
+        if (state.pausePerQuestion) {
+          invalidateRun();
+          state.isPlaying = false;
+          state.questionPhase = 'waiting';
+          if (banner) banner.classList.remove('hidden');
+          if (ring) ring.textContent = '⏸';
+          if (text) text.textContent = '정답을 먼저 생각해 보세요. 준비되면 [해설 계속]을 눌러 주세요.';
+          if (btn) btn.textContent = '해설 계속 ▶';
+          el.captionText.textContent = '일시정지 — [해설 계속]을 누르면 강사 해설이 시작됩니다.';
+          updateControlsUI();
+          return;
+        }
+
+        state.questionPhase = 'countdown';
+        state.countdownRemaining = computeThinkSeconds(slide.data, script);
+        startCountdownToDissect(token);
+      }
+
+      function startCountdownToDissect(token) {
+        const banner = document.getElementById('intermissionBanner');
+        const ring = document.getElementById('countdownRing');
+        const text = document.getElementById('intermissionText');
+        const btn = document.getElementById('btnContinueExplain');
+
+        if (banner) banner.classList.remove('hidden');
+        if (btn) btn.textContent = '지금 바로 해설 ▶';
+
+        const renderTick = () => {
+          if (ring) ring.textContent = String(state.countdownRemaining);
+          if (text) text.textContent = `잠시 눈으로 선지를 보세요... ${state.countdownRemaining}초 후 자동 해설 시작`;
+          el.captionText.textContent = `${state.countdownRemaining}초 후 강사가 정답과 함정을 짚어드립니다.`;
+          updatePhaseBadge();
+        };
+
+        renderTick();
+
+        const intervalId = setTrackedInterval(() => {
+          if (token !== state.runToken || !state.isPlaying) {
+            clearInterval(intervalId);
+            state.activeTimers.delete(intervalId);
+            return;
+          }
+          state.countdownRemaining -= 1;
+          if (state.countdownRemaining <= 0) {
+            clearInterval(intervalId);
+            state.activeTimers.delete(intervalId);
+            startQuestionDissect();
+            return;
+          }
+          renderTick();
+        }, 1000);
+      }
+
+      function startQuestionDissect() {
+        const slide = state.playlist[state.currentSlideIndex];
+        if (!slide || slide.kind !== 'question') return;
+
+        const token = invalidateRun();
+        state.isPlaying = true;
+        state.questionPhase = 'dissect';
+        state.currentBeatIndex = 0;
+
+        const banner = document.getElementById('intermissionBanner');
+        if (banner) banner.classList.add('hidden');
+        el.slideKindBadge.textContent = '핵심 함정 해부';
+
+        updateControlsUI();
+        runQuestionDissectBeat(token);
+      }
+
+      function runQuestionDissectBeat(token) {
+        if (token !== state.runToken || !state.isPlaying) return;
+        const slide = state.playlist[state.currentSlideIndex];
+        const { script } = getSlideScript(slide);
+        const beat = script.dissect[state.currentBeatIndex];
+        if (!beat) {
+          state.questionPhase = 'done';
+          advanceToNextSlide(token);
+          return;
+        }
+
+        applyQuestionDissectStep(slide.data, beat);
+        setSubtitleFromBeat(beat);
+        const nextBeat = script.dissect[state.currentBeatIndex + 1];
+        playBeatAudio(beat, nextBeat && nextBeat.audio, token, () => {
+          if (token !== state.runToken || !state.isPlaying) return;
+          state.currentBeatIndex += 1;
+          runQuestionDissectBeat(token);
+        });
+      }
+
+      function advanceToNextSlide(token) {
+        if (token !== state.runToken || !state.isPlaying) return;
+        if (state.currentSlideIndex + 1 < state.playlist.length) {
+          setTrackedTimeout(() => {
+            if (token !== state.runToken || !state.isPlaying) return;
+            state.currentSlideIndex += 1;
+            resetSlideProgress();
+            renderCurrentSlide();
+            playCurrentSlide();
+          }, 550);
+        } else {
+          invalidateRun();
+          state.isPlaying = false;
+          el.captionText.textContent = '선택한 단원의 인강이 모두 끝났습니다! 수고하셨습니다.';
+          updateControlsUI();
+        }
+      }
+
+      function jumpToSlide(index, autoPlay) {
+        if (index < 0 || index >= state.playlist.length) return;
+        invalidateRun();
+        state.currentSlideIndex = index;
+        resetSlideProgress();
+        renderCurrentSlide();
+        if (autoPlay) {
+          playCurrentSlide();
+        } else {
+          state.isPlaying = false;
+          el.captionText.textContent = '▶ 재생 버튼을 누르면 현재 슬라이드부터 강의를 시작합니다.';
+          updateControlsUI();
+        }
+      }
+
+      /* ---------------- Event Bindings ---------------- */
+
+      el.btnToggleFilter.addEventListener('click', () => {
+        const hidden = el.filterPanel.classList.toggle('hidden');
+        el.btnToggleFilter.setAttribute('aria-expanded', String(!hidden));
+      });
+
+      el.btnToggleOutline.addEventListener('click', () => {
+        const hidden = el.outlinePanel.classList.toggle('hidden');
+        el.btnToggleOutline.setAttribute('aria-expanded', String(!hidden));
+      });
+
+      el.btnSelectReady.addEventListener('click', () => {
+        state.selectedChapterIds = new Set(state.readyChapters);
+        renderChapterFilters();
+        rebuildPlaylist(true);
+      });
+
+      el.btnSelectAll.addEventListener('click', () => {
+        state.selectedChapterIds = new Set(state.chapters.map((c) => c.id));
+        renderChapterFilters();
+        rebuildPlaylist(true);
+      });
+
+      el.btnDeselectAll.addEventListener('click', () => {
+        state.selectedChapterIds.clear();
+        renderChapterFilters();
+        rebuildPlaylist(true);
+      });
+
+      el.btnPlayPause.addEventListener('click', () => {
+        if (state.isPlaying) {
+          pausePlayback();
+        } else {
+          playCurrentSlide();
+        }
+      });
+
+      el.btnReplayBeat.addEventListener('click', () => {
+        replayCurrentBeat();
+      });
+
+      el.btnPrev.addEventListener('click', () => {
+        if (state.currentSlideIndex > 0) jumpToSlide(state.currentSlideIndex - 1, state.isPlaying);
+      });
+
+      el.btnNext.addEventListener('click', () => {
+        if (state.currentSlideIndex + 1 < state.playlist.length) jumpToSlide(state.currentSlideIndex + 1, state.isPlaying);
+      });
+
+      el.btnTtsToggle.addEventListener('click', () => {
+        state.audioEnabled = !state.audioEnabled;
+        updateControlsUI();
+        if (state.isPlaying) {
+          playCurrentSlide();
+        } else {
+          stopAllAudio();
+        }
+      });
+
+      el.speedButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const nextRate = Number(btn.dataset.rate);
+          if (!Number.isFinite(nextRate)) return;
+          state.rate = nextRate;
+          updateControlsUI();
+          // Smooth live rate change without restarting current MP3!
+          if (!state.audioEl.paused && state.audioEl.src) {
+            state.audioEl.playbackRate = state.rate;
+          }
+        });
+      });
+
+      el.chkPausePerQuestion.addEventListener('change', () => {
+        state.pausePerQuestion = el.chkPausePerQuestion.checked;
+        if (state.pausePerQuestion && state.questionPhase === 'countdown') {
+          invalidateRun();
+          state.isPlaying = false;
+          state.questionPhase = 'waiting';
+          const ring = document.getElementById('countdownRing');
+          const text = document.getElementById('intermissionText');
+          const btn = document.getElementById('btnContinueExplain');
+          if (ring) ring.textContent = '⏸';
+          if (text) text.textContent = '정답을 먼저 생각해 보세요. 준비되면 [해설 계속]을 눌러 주세요.';
+          if (btn) btn.textContent = '해설 계속 ▶';
+          updateControlsUI();
+        }
+      });
+
+      document.addEventListener('keydown', (evt) => {
+        const tag = evt.target && evt.target.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || tag === 'BUTTON') return;
+        if (evt.code === 'Space') {
+          evt.preventDefault();
+          el.btnPlayPause.click();
+        } else if (evt.code === 'ArrowLeft') {
+          evt.preventDefault();
+          if (!el.btnPrev.disabled) el.btnPrev.click();
+        } else if (evt.code === 'ArrowRight') {
+          evt.preventDefault();
+          if (!el.btnNext.disabled) el.btnNext.click();
+        } else if (evt.key === 'm' || evt.key === 'M') {
+          evt.preventDefault();
+          el.btnTtsToggle.click();
+        } else if (evt.key === 'r' || evt.key === 'R') {
+          evt.preventDefault();
+          if (!el.btnReplayBeat.disabled) el.btnReplayBeat.click();
+        }
+      });
+
+      window.addEventListener('beforeunload', () => invalidateRun());
+
+      /* ---------------- Bootstrap ---------------- */
+
+      loadAllData().catch((err) => {
+        el.slideKindBadge.textContent = '로드 실패';
+        el.slideChapterLabel.textContent = '로컬 서버(강의실행.bat)로 열어주세요.';
+        el.stageBody.innerHTML = `
+          <div class="empty-state">
+            <h2>강의 데이터를 불러오지 못했습니다.</h2>
+            <p>프로젝트 폴더의 <strong>강의실행.bat</strong>을 더블클릭해 실행해 주세요.<br/>(${escapeHtml(err && err.message ? err.message : '오류')})</p>
+          </div>
+        `;
+        updateControlsUI();
+      });
+    })();
+  </script>
+</body>
+</html>

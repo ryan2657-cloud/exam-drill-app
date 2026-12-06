@@ -22,6 +22,7 @@ const MIME_TYPES = {
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.ico': 'image/x-icon',
+  '.mp3': 'audio/mpeg',
 };
 
 function createStaticServer() {
@@ -56,9 +57,18 @@ function openBrowser(url) {
   }
 }
 
+function getOpenPath() {
+  const pathArg = process.argv.find((arg) => arg.startsWith('--path='));
+  if (!pathArg) return '';
+  const raw = pathArg.slice('--path='.length).trim();
+  if (!raw || raw === '/') return '';
+  return raw.startsWith('/') ? raw : `/${raw}`;
+}
+
 function startServer(port, attempt = 0) {
   const server = createStaticServer();
   const shouldOpen = !process.argv.includes('--no-open');
+  const openPath = getOpenPath();
 
   server.once('error', (err) => {
     if (err.code === 'EADDRINUSE' && attempt < MAX_PORT_TRIES) {
@@ -73,7 +83,7 @@ function startServer(port, attempt = 0) {
   server.listen(port, HOST, () => {
     const addr = server.address();
     const activePort = typeof addr === 'object' && addr ? addr.port : port;
-    const url = `http://${HOST}:${activePort}`;
+    const url = `http://${HOST}:${activePort}${openPath}`;
     console.log('====================================================');
     console.log('  시험 대비 개념·실전 드릴 앱이 실행 중입니다.');
     console.log(`  주소: ${url}`);
