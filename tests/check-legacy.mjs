@@ -20,6 +20,7 @@ import {
   normalizeStorageState,
 } from '../public/js/storage.js';
 import {
+  splitFactSubhead,
   tokenizeStudyText,
 } from '../public/js/studyFormatter.js';
 
@@ -268,6 +269,10 @@ function testDataLoadersAndQuizEngine() {
       assert.equal(tokenizeStudyText(trap, 'trap').map((t) => t.value).join(''), trap);
     }
   }
+
+  const factSub = splitFactSubhead('공기저항 무시 고도: 약 160 km 이상');
+  assert.equal(factSub.subhead, '공기저항 무시 고도: ');
+  assert.equal(factSub.body, '약 160 km 이상');
 
   const trapTokens = tokenizeStudyText(
     "탈출속력은 제1우주속도의 '2배'가 아니라 '√2배(약 11.2 km/s)'이다.",

@@ -1,5 +1,5 @@
-import { loadSubjectData, loadSubjects } from './dataLoader.js?v=20261206-9';
-import { createDiagramCardElement } from './diagrams.js?v=20261206-9';
+import { loadSubjectData, loadSubjects } from './dataLoader.js?v=20261206-10';
+import { createDiagramCardElement } from './diagrams.js?v=20261206-10';
 import {
   buildExamPaper,
   filterQuestionsByChapters,
@@ -7,17 +7,18 @@ import {
   gradeQuestion,
   shuffleArray,
   shuffleQuestionChoices,
-} from './quizEngine.js?v=20261206-9';
+} from './quizEngine.js?v=20261206-10';
 import {
   getSubjectProgress,
   loadAppState,
   saveAppState,
   updateSubjectProgress,
-} from './storage.js?v=20261206-9';
+} from './storage.js?v=20261206-10';
 import {
+  buildFormattedFactFragment,
   buildFormattedFragment,
   createFormattedTrapElement,
-} from './studyFormatter.js?v=20261206-9';
+} from './studyFormatter.js?v=20261206-10';
 
 const THEME_STORAGE_KEY = 'exam-drill-app:theme';
 
@@ -367,15 +368,9 @@ function createStudyNoteCardElement(note, { showCheck = false, onAfterCheck = nu
       const li = document.createElement('li');
       li.className = 'fact-row';
 
-      const icon = document.createElement('span');
-      icon.className = 'fact-check-icon';
-      icon.setAttribute('aria-hidden', 'true');
-      icon.textContent = '✓';
-      li.appendChild(icon);
-
       const bodyEl = document.createElement('div');
       bodyEl.className = 'fact-body';
-      bodyEl.appendChild(buildFormattedFragment(fact, 'fact'));
+      bodyEl.appendChild(buildFormattedFactFragment(fact));
       li.appendChild(bodyEl);
 
       list.appendChild(li);

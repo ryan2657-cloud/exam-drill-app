@@ -1,16 +1,16 @@
-const CACHE_NAME = 'exam-drill-cache-v9';
+const CACHE_NAME = 'exam-drill-cache-v10';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=20261206-9',
+  './styles.css?v=20261206-10',
   './manifest.webmanifest',
   './icon.svg',
-  './js/app.js?v=20261206-9',
-  './js/dataLoader.js?v=20261206-9',
-  './js/diagrams.js?v=20261206-9',
-  './js/quizEngine.js?v=20261206-9',
-  './js/storage.js?v=20261206-9',
-  './js/studyFormatter.js?v=20261206-9',
+  './js/app.js?v=20261206-10',
+  './js/dataLoader.js?v=20261206-10',
+  './js/diagrams.js?v=20261206-10',
+  './js/quizEngine.js?v=20261206-10',
+  './js/storage.js?v=20261206-10',
+  './js/studyFormatter.js?v=20261206-10',
   './data/subjects.json',
   './data/satellite-nav.json',
 ];

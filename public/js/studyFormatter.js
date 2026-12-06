@@ -308,6 +308,27 @@ export function tokenizeStudyText(text, mode = 'fact') {
 }
 
 /**
+ * keyFact 문자열 앞부분의 "부주제: " 구간을 분리한다.
+ */
+export function splitFactSubhead(factText) {
+  if (typeof factText !== 'string') return { subhead: null, body: '' };
+  const idx = factText.indexOf(':');
+  if (idx <= 0 || idx > 42) {
+    return { subhead: null, body: factText };
+  }
+  const left = factText.slice(0, idx);
+  const openParens = (left.match(/\(/g) || []).length;
+  const closeParens = (left.match(/\)/g) || []).length;
+  if (openParens !== closeParens) {
+    return { subhead: null, body: factText };
+  }
+  return {
+    subhead: `${left.trim()}: `,
+    body: factText.slice(idx + 1).trimStart(),
+  };
+}
+
+/**
  * DOM 환경에서 토큰 배열을 안전하게 DocumentFragment로 변환한다.
  */
 export function buildFormattedFragment(text, mode = 'fact', doc = globalThis.document) {
@@ -319,13 +340,13 @@ export function buildFormattedFragment(text, mode = 'fact', doc = globalThis.doc
       fragment.appendChild(doc.createTextNode(token.value));
     } else if (token.type === 'blue') {
       const span = doc.createElement('span');
-      span.className = 'hl-blue-line';
+      span.className = 'hl-underline';
       span.textContent = token.value;
       fragment.appendChild(span);
     } else if (token.type === 'mint') {
       const span = doc.createElement('span');
       span.className = 'hl-mint';
-      span.textContent = `✓ ${token.value}`;
+      span.textContent = token.value;
       fragment.appendChild(span);
     } else if (token.type === 'yellow') {
       const span = doc.createElement('span');
@@ -340,6 +361,22 @@ export function buildFormattedFragment(text, mode = 'fact', doc = globalThis.doc
     }
   }
 
+  return fragment;
+}
+
+/**
+ * 필수 암기 포인트 1건을 "진한 부주제: 내용" 형태로 렌더링한다.
+ */
+export function buildFormattedFactFragment(factText, doc = globalThis.document) {
+  const fragment = doc.createDocumentFragment();
+  const { subhead, body } = splitFactSubhead(factText);
+  if (subhead) {
+    const strong = doc.createElement('strong');
+    strong.className = 'fact-subhead';
+    strong.textContent = subhead;
+    fragment.appendChild(strong);
+  }
+  fragment.appendChild(buildFormattedFragment(body, 'fact', doc));
   return fragment;
 }
 
