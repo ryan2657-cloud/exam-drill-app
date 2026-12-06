@@ -2,15 +2,15 @@
 # HANDOFF
 
 ## 현재 목표
-- 다과목 시험 대비 개념·실전 드릴 정적 웹앱 완성 및 로컬 원클릭 실행 환경 구축
+- 다과목 시험 대비 개념·실전 드릴 정적 웹앱 완성 및 멀티 기기 배포
 
 ## 완료 항목
-- 위성항법 106문항(개념 52 · 실전 54, 7개 단원, 4대 필수 도표) 전체 스키마 무결성 점검 완료(이슈 0건)
-- 포트 충돌 자동 회피 로컬 정적 서버(`scripts/serve.mjs`) 및 윈도우 원클릭 실행 파일(`앱실행.bat`) 추가
-- `npm run check` 및 로컬 서버 응답 스모크 테스트 통과
+- 위성항법 106문항 스키마 무결성 점검 완료 및 `앱실행.bat`·`scripts/serve.mjs` 구축
+- 모바일/타 기기 접속·설치용 PWA(`manifest.webmanifest`, `sw.js`, `icon.svg`) 및 GitHub Pages 자동 배포(`.github/workflows/pages.yml`) 추가
+- `npm run check` 통과
 
 ## 진행 중·막힌 점
-- 없음
+- GitHub 저장소 Settings → Pages → Source를 `GitHub Actions`로 1회 선택하면 영구 URL 활성화
 
 ## 다음 1순위 작업
 - 사용자 실사용 피드백 반영 또는 타 과목 JSON 데이터 추가 확장
