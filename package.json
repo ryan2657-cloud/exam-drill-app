@@ -5,6 +5,7 @@
   "type": "module",
   "description": "Zero-dependency multi-subject exam study and mock quiz static web app.",
   "scripts": {
+    "dev": "node scripts/serve.mjs",
     "check": "node scripts/check.mjs",
     "bundle:full": "npx -y repomix",
     "bundle:diff": "node scripts/bundle-diff.mjs"

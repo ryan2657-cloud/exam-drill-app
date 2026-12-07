@@ -1,4 +1,4 @@
-const CACHE_NAME = 'exam-drill-cache-v10';
+const CACHE_NAME = 'exam-drill-cache-v11';
 const ASSETS = [
   './',
   './index.html',
@@ -37,10 +37,19 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  const requestUrl = new URL(event.request.url);
+  if (requestUrl.pathname === '/__hot_reload') return;
+
   event.respondWith(
     fetch(event.request, { cache: 'no-cache' })
       .then((response) => {
-        if (response && response.ok && event.request.url.startsWith(self.location.origin)) {
+        const contentType = response.headers.get('content-type') || '';
+        if (
+          response &&
+          response.ok &&
+          event.request.url.startsWith(self.location.origin) &&
+          !contentType.includes('text/event-stream')
+        ) {
           const copy = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
         }
