@@ -8,6 +8,8 @@
     "dev": "node scripts/serve.mjs",
     "check": "node scripts/check.mjs",
     "bundle:full": "npx -y repomix",
-    "bundle:diff": "node scripts/bundle-diff.mjs"
+    "bundle:diff": "node scripts/bundle-diff.mjs",
+    "bundle:full:copy": "node scripts/bundle-copy.mjs full",
+    "bundle:diff:copy": "node scripts/bundle-copy.mjs diff"
   }
 }
