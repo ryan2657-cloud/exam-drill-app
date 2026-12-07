@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
-  <title>위성항법 기말고사 AI 인강 — Chalkboard Lecture</title>
+  <title>위성항법 핵심 개념 + 암기 드릴 AI 인강</title>
   <style>
     :root {
       --studio-bg: #0b1220;
@@ -37,9 +37,7 @@
       --shadow-lg: 0 18px 42px rgba(2, 6, 23, 0.5);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     html, body {
       margin: 0;
@@ -51,9 +49,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    button, input {
-      font: inherit;
-    }
+    button, input { font: inherit; }
 
     .app-shell {
       min-height: 100vh;
@@ -65,7 +61,7 @@
       gap: 10px;
     }
 
-    /* Compact Header */
+    /* Header */
     .topbar {
       display: flex;
       flex-wrap: wrap;
@@ -136,16 +132,10 @@
       cursor: pointer;
     }
 
-    .btn-ghost:hover {
-      background: #2f4263;
-    }
+    .btn-ghost:hover { background: #2f4263; }
+    .btn-ghost[aria-expanded="true"] { background: #1d4ed8; border-color: #60a5fa; }
 
-    .btn-ghost[aria-expanded="true"] {
-      background: #1d4ed8;
-      border-color: #60a5fa;
-    }
-
-    /* Filter & Outline Drawers */
+    /* Drawers */
     .drawer-panel {
       background: var(--studio-surface);
       border: 1px solid var(--studio-border);
@@ -153,9 +143,7 @@
       padding: 12px 14px;
     }
 
-    .drawer-panel.hidden {
-      display: none;
-    }
+    .drawer-panel.hidden { display: none; }
 
     .filter-header {
       display: flex;
@@ -166,15 +154,8 @@
       margin-bottom: 9px;
     }
 
-    .filter-title {
-      font-size: 0.86rem;
-      font-weight: 700;
-    }
-
-    .filter-actions {
-      display: flex;
-      gap: 6px;
-    }
+    .filter-title { font-size: 0.86rem; font-weight: 700; }
+    .filter-actions { display: flex; gap: 6px; }
 
     .btn-mini {
       padding: 4px 9px;
@@ -187,9 +168,7 @@
       cursor: pointer;
     }
 
-    .btn-mini:hover {
-      background: #334155;
-    }
+    .btn-mini:hover { background: #334155; }
 
     .chapter-grid {
       display: grid;
@@ -209,40 +188,11 @@
       user-select: none;
     }
 
-    .chapter-chip.checked {
-      background: rgba(37, 99, 235, 0.2);
-      border-color: #60a5fa;
-    }
-
-    .chapter-chip input {
-      margin-top: 3px;
-      accent-color: #3b82f6;
-      width: 15px;
-      height: 15px;
-      flex-shrink: 0;
-    }
-
-    .chapter-chip-body {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
-    }
-
-    .chapter-chip-name {
-      font-size: 0.82rem;
-      font-weight: 700;
-      line-height: 1.3;
-    }
-
-    .chapter-chip-meta {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      font-size: 0.73rem;
-      color: var(--studio-muted);
-    }
+    .chapter-chip.checked { background: rgba(37, 99, 235, 0.2); border-color: #60a5fa; }
+    .chapter-chip input { margin-top: 3px; accent-color: #3b82f6; width: 15px; height: 15px; flex-shrink: 0; }
+    .chapter-chip-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .chapter-chip-name { font-size: 0.82rem; font-weight: 700; line-height: 1.3; }
+    .chapter-chip-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 0.73rem; color: var(--studio-muted); }
 
     .audio-ready-tag {
       padding: 1px 6px;
@@ -263,16 +213,8 @@
       color: #94a3b8;
     }
 
-    .outline-panel {
-      max-height: 240px;
-      overflow-y: auto;
-    }
-
-    .outline-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 6px;
-    }
+    .outline-panel { max-height: 240px; overflow-y: auto; }
+    .outline-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 6px; }
 
     .outline-item {
       display: flex;
@@ -289,17 +231,8 @@
       cursor: pointer;
     }
 
-    .outline-item:hover {
-      border-color: #60a5fa;
-      color: #ffffff;
-    }
-
-    .outline-item.current {
-      background: rgba(37, 99, 235, 0.28);
-      border-color: #60a5fa;
-      color: #ffffff;
-      font-weight: 700;
-    }
+    .outline-item:hover { border-color: #60a5fa; color: #ffffff; }
+    .outline-item.current { background: rgba(37, 99, 235, 0.28); border-color: #60a5fa; color: #ffffff; font-weight: 700; }
 
     .outline-tag {
       font-size: 0.68rem;
@@ -309,39 +242,16 @@
       flex-shrink: 0;
     }
 
-    .outline-tag.concept {
-      background: #1e3a8a;
-      color: #bfdbfe;
-    }
-
-    .outline-tag.question {
-      background: #4c1d95;
-      color: #ddd6fe;
-    }
-
-    .outline-text {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .outline-tag.concept { background: #1e3a8a; color: #bfdbfe; }
+    .outline-tag.ox { background: #065f46; color: #a7f3d0; }
+    .outline-tag.choice { background: #5b21b6; color: #ddd6fe; }
+    .outline-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     /* Progress Bar */
-    .progress-track {
-      width: 100%;
-      height: 5px;
-      border-radius: 999px;
-      background: var(--studio-surface-2);
-      overflow: hidden;
-    }
+    .progress-track { width: 100%; height: 5px; border-radius: 999px; background: var(--studio-surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #3b82f6, #10b981); transition: width 0.25s ease; }
 
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #3b82f6, #38bdf8);
-      transition: width 0.25s ease;
-    }
-
-    /* Main Chalkboard Slide Stage */
+    /* Chalkboard Stage */
     .stage-wrapper {
       flex: 1;
       display: flex;
@@ -351,7 +261,7 @@
       border-radius: 16px;
       box-shadow: var(--shadow-lg);
       overflow: hidden;
-      min-height: 440px;
+      min-height: 430px;
     }
 
     .stage-meta {
@@ -365,12 +275,8 @@
       border-bottom: 1px solid var(--slide-border);
     }
 
-    .stage-meta-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .stage-meta-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .stage-meta-right { display: flex; align-items: center; gap: 7px; }
 
     .slide-kind-badge {
       padding: 3px 10px;
@@ -379,27 +285,22 @@
       font-weight: 800;
     }
 
-    .slide-kind-badge.concept {
-      background: #dbeafe;
-      color: #1d4ed8;
-    }
+    .slide-kind-badge.concept { background: #dbeafe; color: #1d4ed8; }
+    .slide-kind-badge.ox { background: #d1fae5; color: #047857; }
+    .slide-kind-badge.choice { background: #ede9fe; color: #6d28d9; }
 
-    .slide-kind-badge.question {
-      background: #ede9fe;
-      color: #6d28d9;
-    }
+    .slide-chapter-label { font-size: 0.83rem; font-weight: 700; color: #334155; }
 
-    .slide-chapter-label {
-      font-size: 0.83rem;
+    .board-note-pill {
+      font-size: 0.74rem;
       font-weight: 700;
-      color: #334155;
+      color: #1e40af;
+      background: #e0e7ff;
+      border: 1px solid #c7d2fe;
+      padding: 2px 9px;
+      border-radius: 999px;
     }
-
-    .stage-meta-right {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
+    .board-note-pill.hidden { display: none; }
 
     .audio-source-badge {
       font-size: 0.73rem;
@@ -409,11 +310,7 @@
       background: #dcfce7;
       color: #15803d;
     }
-
-    .audio-source-badge.fallback {
-      background: #e2e8f0;
-      color: #475569;
-    }
+    .audio-source-badge.fallback { background: #e2e8f0; color: #475569; }
 
     .stage-phase-badge {
       font-size: 0.75rem;
@@ -423,16 +320,8 @@
       background: #e2e8f0;
       color: #334155;
     }
-
-    .stage-phase-badge.live {
-      background: #dbeafe;
-      color: #1d4ed8;
-    }
-
-    .stage-phase-badge.waiting {
-      background: #fef3c7;
-      color: #b45309;
-    }
+    .stage-phase-badge.live { background: #dbeafe; color: #1d4ed8; }
+    .stage-phase-badge.waiting { background: #fef3c7; color: #b45309; }
 
     .stage-body {
       padding: 18px 22px 22px;
@@ -441,373 +330,44 @@
       gap: 13px;
     }
 
-    /* Concept Chalkboard Spotlight */
-    .slide-title {
-      margin: 0;
-      font-size: 1.32rem;
+    /* Visual Chalkboard Marks (Underline / Check / Highlight / Strike+Fix) */
+    .chalk-ul {
       font-weight: 800;
       color: #0f172a;
-      line-height: 1.35;
+      background: rgba(37, 99, 235, 0.07);
+      border-bottom: 3px solid #2563eb;
+      padding: 0 3px 1px;
+      border-radius: 3px 3px 0 0;
+      animation: chalkFade 0.25s ease-out;
     }
 
-    .chalk-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    .chalk-grid.spotlight-active .chalk-card:not(.is-focused) {
-      opacity: 0.52;
-    }
-
-    .chalk-card {
-      border-radius: 12px;
-      border: 2px solid var(--slide-border);
-      background: var(--slide-subtle);
-      padding: 13px 15px;
-      cursor: pointer;
-      transition: opacity 0.22s, border-color 0.2s, background 0.2s, box-shadow 0.2s, transform 0.16s;
-    }
-
-    .chalk-card:hover {
-      opacity: 1 !important;
-      border-color: #93c5fd;
-    }
-
-    .chalk-card.is-focused {
-      opacity: 1;
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
-    }
-
-    .chalk-card.trap-card {
-      border-color: #fde68a;
-      background: var(--trap-bg);
-    }
-
-    .chalk-card.trap-card.is-focused {
-      border-color: #d97706;
-      background: #fef3c7;
-      box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.2);
-    }
-
-    .block-label {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.77rem;
-      font-weight: 800;
-      color: #1d4ed8;
-      margin-bottom: 6px;
-    }
-
-    .trap-card .block-label {
-      color: var(--trap);
-    }
-
-    .pointer-pill {
-      display: none;
-      padding: 1px 8px;
-      border-radius: 999px;
-      background: #2563eb;
-      color: #ffffff;
-      font-size: 0.7rem;
-      font-weight: 800;
-    }
-
-    .trap-card .pointer-pill {
-      background: #d97706;
-    }
-
-    .chalk-card.is-focused .pointer-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .summary-text {
-      margin: 0;
-      font-size: 0.98rem;
-      color: #1e293b;
-      line-height: 1.65;
-    }
-
-    .facts-list, .trap-list {
-      margin: 4px 0 0;
-      padding: 0;
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .fact-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      padding: 7px 9px;
-      border-radius: 8px;
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      font-size: 0.92rem;
-      color: #1e293b;
-    }
-
-    .fact-bullet {
-      width: 20px;
-      height: 20px;
-      border-radius: 999px;
-      background: #dbeafe;
-      color: #1d4ed8;
-      font-size: 0.74rem;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    .trap-item {
-      padding: 7px 10px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid #fde68a;
-      font-size: 0.91rem;
-      font-weight: 600;
-      color: #78350f;
-    }
-
-    /* Comparison Table */
-    .table-wrap {
-      overflow-x: auto;
-      border-radius: 9px;
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-    }
-
-    .comp-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.86rem;
-    }
-
-    .comp-table th,
-    .comp-table td {
-      padding: 8px 10px;
-      border-bottom: 1px solid #e2e8f0;
-      text-align: left;
-      vertical-align: top;
-    }
-
-    .comp-table th {
-      background: #e2e8f0;
+    .chalk-hl {
+      background: linear-gradient(transparent 26%, #fef08a 26%);
       color: #0f172a;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .comp-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    /* Diagram Card */
-    .diagram-svg-box {
-      width: 100%;
-      max-width: 640px;
-      margin: 0 auto;
-    }
-
-    .diagram-svg-box svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .diagram-caption {
-      margin-top: 8px;
-      font-size: 0.84rem;
-      color: #334155;
-      background: #ffffff;
-      border-radius: 8px;
-      padding: 7px 10px;
-      border: 1px solid #e2e8f0;
-    }
-
-    /* Question Slide */
-    .question-header-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .qtype-tag {
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.75rem;
+      padding: 0 4px;
+      border-radius: 3px;
       font-weight: 800;
+      animation: chalkFade 0.25s ease-out;
     }
 
-    .qtype-tag.multi {
-      background: #dbeafe;
-      color: #1e40af;
-    }
-
-    .qtype-tag.neg {
-      background: #fee2e2;
-      color: #b91c1c;
-    }
-
-    .btn-reveal-all {
-      padding: 6px 11px;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-      color: #334155;
-      font-size: 0.79rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-reveal-all:hover {
-      background: #f1f5f9;
-    }
-
-    .question-prompt {
-      margin: 0;
-      font-size: 1.14rem;
+    .chalk-check {
+      display: inline;
       font-weight: 800;
-      color: #0f172a;
-      line-height: 1.5;
-      padding: 13px 15px;
-      border-radius: 12px;
-      background: #f8fafc;
-      border: 2px solid #e2e8f0;
-      transition: border-color 0.2s, background 0.2s;
+      color: #065f46;
+      background: #d1fae5;
+      border: 1px solid #6ee7b7;
+      padding: 1px 6px 1px 4px;
+      border-radius: 6px;
+      animation: chalkPop 0.26s ease-out;
     }
 
-    .question-prompt.is-focused {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    /* Intermission Countdown / Pause Bar */
-    .intermission-banner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 14px;
-      border-radius: 11px;
-      background: #fffbeb;
-      border: 2px solid #f59e0b;
-      color: #78350f;
-    }
-
-    .intermission-banner.hidden {
-      display: none;
-    }
-
-    .intermission-info {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.9rem;
-      font-weight: 700;
-    }
-
-    .countdown-ring {
-      width: 32px;
-      height: 32px;
-      border-radius: 999px;
-      background: #f59e0b;
-      color: #ffffff;
-      font-size: 0.96rem;
+    .chalk-check .check-icon {
+      display: inline-block;
+      color: #059669;
       font-weight: 900;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      margin-right: 3px;
     }
 
-    .btn-continue-explain {
-      padding: 8px 16px;
-      border-radius: 9px;
-      border: none;
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      color: #ffffff;
-      font-size: 0.88rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .btn-continue-explain:hover {
-      filter: brightness(1.08);
-    }
-
-    /* Choices */
-    .choices-list {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .choice-card {
-      border-radius: 12px;
-      border: 2px solid #e2e8f0;
-      background: #ffffff;
-      padding: 12px 14px;
-      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.14s;
-    }
-
-    .choice-card.revealed-correct {
-      border-color: var(--correct);
-      background: var(--correct-bg);
-    }
-
-    .choice-card.revealed-wrong {
-      border-color: var(--wrong-border);
-      background: var(--wrong-bg);
-    }
-
-    .choice-card.is-focused {
-      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.22);
-      transform: scale(1.005);
-      opacity: 1 !important;
-    }
-
-    .choice-card.dimmed {
-      opacity: 0.62;
-    }
-
-    .choice-top {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-    }
-
-    .choice-num {
-      font-size: 1.02rem;
-      font-weight: 900;
-      color: #1e293b;
-      flex-shrink: 0;
-      line-height: 1.5;
-    }
-
-    .choice-text {
-      flex: 1;
-      font-size: 0.96rem;
-      font-weight: 600;
-      color: #0f172a;
-      line-height: 1.62;
-    }
-
-    /* Explicit Chalkboard Annotations */
     .chalk-strike {
       color: #b91c1c;
       background: #fee2e2;
@@ -825,7 +385,7 @@
       border-radius: 6px;
       background: #dc2626;
       color: #ffffff;
-      font-size: 0.85em;
+      font-size: 0.86em;
       font-weight: 800;
       text-decoration: none;
       vertical-align: baseline;
@@ -833,71 +393,337 @@
       animation: chalkPop 0.28s ease-out;
     }
 
-    .chalk-hl {
-      background: linear-gradient(transparent 30%, #fef08a 30%);
-      color: #0f172a;
-      padding: 0 3px;
-      border-radius: 3px;
-      font-weight: 800;
-    }
-
     @keyframes chalkPop {
-      0% { opacity: 0; transform: translateY(-3px) scale(0.95); }
+      0% { opacity: 0; transform: translateY(-3px) scale(0.94); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .board-note-pill {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: #1e40af;
-      background: #e0e7ff;
-      border: 1px solid #c7d2fe;
-      padding: 2px 9px;
-      border-radius: 999px;
-      max-width: 100%;
+    @keyframes chalkFade {
+      0% { opacity: 0.4; }
+      100% { opacity: 1; }
     }
 
-    .board-note-pill.hidden {
-      display: none;
-    }
-
-    .choice-explanation {
-      margin-top: 9px;
-      padding-top: 9px;
-      border-top: 1px dashed rgba(100, 116, 139, 0.35);
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .choice-explanation.hidden {
-      display: none;
-    }
-
-    .choice-badges {
+    /* Stage 0 Concept Chalkboard */
+    .concept-top-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .slide-title {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.35;
+    }
+
+    .btn-reveal-all {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-reveal-all:hover { background: #f1f5f9; }
+
+    .chalk-grid { display: grid; grid-template-columns: 1fr; gap: 11px; }
+    .chalk-grid.spotlight-active .chalk-card:not(.is-focused) { opacity: 0.56; }
+
+    .chalk-card {
+      border-radius: 12px;
+      border: 2px solid var(--slide-border);
+      background: var(--slide-subtle);
+      padding: 12px 15px;
+      cursor: pointer;
+      transition: opacity 0.2s, border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+
+    .chalk-card:hover { opacity: 1 !important; border-color: #93c5fd; }
+    .chalk-card.is-focused {
+      opacity: 1;
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+    }
+
+    .chalk-card.trap-card { border-color: #fde68a; background: var(--trap-bg); }
+    .chalk-card.trap-card.is-focused {
+      border-color: #d97706;
+      background: #fef3c7;
+      box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.18);
+    }
+
+    .block-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.77rem;
+      font-weight: 800;
+      color: #1d4ed8;
+      margin-bottom: 6px;
+    }
+
+    .trap-card .block-label { color: var(--trap); }
+
+    .pointer-pill {
+      display: none;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+    .trap-card .pointer-pill { background: #d97706; }
+    .chalk-card.is-focused .pointer-pill { display: inline-flex; align-items: center; }
+
+    .summary-text { margin: 0; font-size: 0.98rem; color: #1e293b; line-height: 1.7; }
+
+    .facts-list, .trap-list {
+      margin: 4px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
       gap: 6px;
     }
 
-    .verdict-badge {
-      padding: 2px 9px;
+    .fact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      font-size: 0.92rem;
+      color: #1e293b;
+      line-height: 1.62;
+    }
+
+    .fact-item.is-checked { border-color: #6ee7b7; background: #f0fdf4; }
+
+    .fact-bullet {
+      width: 21px;
+      height: 21px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 0.74rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .fact-item.is-checked .fact-bullet { background: #059669; color: #ffffff; }
+
+    .trap-item {
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid #fde68a;
+      font-size: 0.91rem;
+      font-weight: 600;
+      color: #78350f;
+      line-height: 1.62;
+    }
+
+    .table-wrap { overflow-x: auto; border-radius: 9px; border: 1px solid #cbd5e1; background: #ffffff; }
+    .comp-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    .comp-table th, .comp-table td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; line-height: 1.55; }
+    .comp-table th { background: #e2e8f0; color: #0f172a; font-weight: 700; white-space: nowrap; }
+    .comp-table tr:last-child td { border-bottom: none; }
+
+    .diagram-svg-box { width: 100%; max-width: 640px; margin: 0 auto; }
+    .diagram-svg-box svg { width: 100%; height: auto; display: block; }
+    .diagram-caption { margin-top: 8px; font-size: 0.84rem; color: #334155; background: #ffffff; border-radius: 8px; padding: 7px 10px; border: 1px solid #e2e8f0; }
+
+    /* Stage 1 Rapid Concept Drill (O/X & 4-choice, NO countdown timer) */
+    .drill-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .drill-tag {
+      padding: 3px 10px;
       border-radius: 999px;
       font-size: 0.76rem;
       font-weight: 800;
     }
+    .drill-tag.ox { background: #d1fae5; color: #065f46; }
+    .drill-tag.choice { background: #ede9fe; color: #5b21b6; }
 
-    .verdict-badge.is-correct {
-      background: var(--correct);
-      color: #ffffff;
+    .drill-prompt {
+      margin: 0;
+      font-size: 1.16rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.62;
+      padding: 15px 17px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      transition: border-color 0.2s, background 0.2s;
     }
 
-    .verdict-badge.is-wrong {
-      background: var(--wrong);
+    .drill-prompt.is-focused { border-color: var(--accent); background: var(--accent-soft); }
+
+    /* Optional Manual Pause Banner (only shown when user checks auto-pause) */
+    .pause-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 11px;
+      background: #fffbeb;
+      border: 2px solid #f59e0b;
+      color: #78350f;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    .pause-banner.hidden { display: none; }
+
+    .btn-continue-explain {
+      padding: 8px 16px;
+      border-radius: 9px;
+      border: none;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
       color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
     }
 
+    /* O/X Big Cards */
+    .ox-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .ox-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 20px 14px;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      transition: all 0.22s ease;
+    }
+
+    .ox-symbol { font-size: 2.3rem; font-weight: 900; line-height: 1; }
+    .ox-sub { font-size: 0.86rem; font-weight: 700; }
+
+    .ox-card.is-answer-o {
+      border-color: #059669;
+      background: #ecfdf5;
+      color: #065f46;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.22);
+      transform: scale(1.02);
+    }
+
+    .ox-card.is-answer-x {
+      border-color: #dc2626;
+      background: #fef2f2;
+      color: #991b1b;
+      box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.2);
+      transform: scale(1.02);
+    }
+
+    .ox-card.is-dimmed { opacity: 0.36; }
+
+    /* 4-Choice Concept Drill Cards */
+    .choices-list { display: flex; flex-direction: column; gap: 9px; }
+
+    .choice-card {
+      border-radius: 12px;
+      border: 2px solid #e2e8f0;
+      background: #ffffff;
+      padding: 12px 14px;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s, opacity 0.2s;
+    }
+
+    .choice-card.revealed-correct {
+      border-color: var(--correct);
+      background: var(--correct-bg);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18);
+    }
+
+    .choice-card.revealed-trap {
+      border-color: var(--wrong-border);
+      background: var(--wrong-bg);
+    }
+
+    .choice-card.dimmed { opacity: 0.52; }
+
+    .choice-top { display: flex; align-items: flex-start; gap: 9px; }
+    .choice-num { font-size: 1.02rem; font-weight: 900; color: #1e293b; flex-shrink: 0; line-height: 1.55; }
+    .choice-text { flex: 1; font-size: 0.96rem; font-weight: 600; color: #0f172a; line-height: 1.62; }
+
+    .choice-verdict-row {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(100, 116, 139, 0.32);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .choice-verdict-row.hidden { display: none; }
+
+    .verdict-pill {
+      align-self: flex-start;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+    .verdict-pill.ok { background: #059669; color: #ffffff; }
+    .verdict-pill.no { background: #dc2626; color: #ffffff; }
+
+    .choice-rationale { margin: 0; font-size: 0.89rem; color: #1e293b; }
+
+    /* Key Takeaway Box (shown on solve) */
+    .drill-takeaway {
+      border-radius: 12px;
+      border: 2px solid #93c5fd;
+      background: #eff6ff;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      animation: chalkPop 0.24s ease-out;
+    }
+    .drill-takeaway.hidden { display: none; }
+
+    .takeaway-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .key-badge {
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      background: #2563eb;
+      color: #ffffff;
+    }
     .trap-badge {
       padding: 2px 9px;
       border-radius: 999px;
@@ -907,34 +733,10 @@
       color: #92400e;
       border: 1px solid #f59e0b;
     }
+    .takeaway-keypoint { margin: 0; font-size: 0.96rem; font-weight: 800; color: #1e3a8a; }
+    .takeaway-exp { margin: 0; font-size: 0.89rem; color: #334155; }
 
-    .choice-rationale {
-      margin: 0;
-      font-size: 0.9rem;
-      color: #1e293b;
-      line-height: 1.55;
-    }
-
-    .question-summary-box {
-      border-radius: 11px;
-      border: 2px solid #93c5fd;
-      background: #eff6ff;
-      padding: 11px 14px;
-      color: #1e3a8a;
-      font-size: 0.92rem;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .question-summary-box.is-focused {
-      border-color: #2563eb;
-      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.18);
-    }
-
-    .question-summary-box.hidden {
-      display: none;
-    }
-
-    /* Subtitle Caption Strip */
+    /* Subtitle Caption Strip (100% synced with actual speech) */
     .caption-bar {
       display: flex;
       align-items: center;
@@ -946,27 +748,9 @@
       min-height: 46px;
     }
 
-    .voice-indicator {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      height: 18px;
-      flex-shrink: 0;
-    }
-
-    .voice-indicator span {
-      display: block;
-      width: 3px;
-      height: 6px;
-      border-radius: 999px;
-      background: #64748b;
-    }
-
-    .voice-indicator.active span {
-      background: #38bdf8;
-      animation: eqPulse 0.8s ease-in-out infinite;
-    }
-
+    .voice-indicator { display: inline-flex; align-items: center; gap: 3px; height: 18px; flex-shrink: 0; }
+    .voice-indicator span { display: block; width: 3px; height: 6px; border-radius: 999px; background: #64748b; }
+    .voice-indicator.active span { background: #38bdf8; animation: eqPulse 0.8s ease-in-out infinite; }
     .voice-indicator.active span:nth-child(2) { animation-delay: 0.16s; }
     .voice-indicator.active span:nth-child(3) { animation-delay: 0.32s; }
 
@@ -975,13 +759,7 @@
       50% { height: 17px; }
     }
 
-    .caption-text {
-      flex: 1;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: #f1f5f9;
-      line-height: 1.45;
-    }
+    .caption-text { flex: 1; font-size: 0.9rem; font-weight: 600; color: #f1f5f9; line-height: 1.48; }
 
     .voice-meta-tag {
       font-size: 0.72rem;
@@ -1013,12 +791,7 @@
       box-shadow: 0 10px 28px rgba(2, 6, 23, 0.55);
     }
 
-    .controls-group {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
+    .controls-group { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 
     .btn-ctrl {
       display: inline-flex;
@@ -1034,15 +807,8 @@
       font-weight: 700;
       cursor: pointer;
     }
-
-    .btn-ctrl:hover:not(:disabled) {
-      background: #2f4263;
-    }
-
-    .btn-ctrl:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
+    .btn-ctrl:hover:not(:disabled) { background: #2f4263; }
+    .btn-ctrl:disabled { opacity: 0.4; cursor: not-allowed; }
 
     .btn-play {
       background: linear-gradient(135deg, #2563eb, #1d4ed8);
@@ -1051,46 +817,14 @@
       padding: 9px 16px;
       font-size: 0.9rem;
     }
+    .btn-play.is-playing { background: linear-gradient(135deg, #d97706, #b45309); border-color: #fbbf24; }
 
-    .btn-play.is-playing {
-      background: linear-gradient(135deg, #d97706, #b45309);
-      border-color: #fbbf24;
-    }
+    .btn-tts.is-on { background: rgba(16, 185, 129, 0.2); border-color: #34d399; color: #a7f3d0; }
+    .btn-tts.is-off { background: rgba(239, 68, 68, 0.18); border-color: #f87171; color: #fecaca; }
 
-    .btn-tts.is-on {
-      background: rgba(16, 185, 129, 0.2);
-      border-color: #34d399;
-      color: #a7f3d0;
-    }
-
-    .btn-tts.is-off {
-      background: rgba(239, 68, 68, 0.18);
-      border-color: #f87171;
-      color: #fecaca;
-    }
-
-    .speed-group {
-      display: inline-flex;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid var(--studio-border);
-      background: var(--studio-bg);
-    }
-
-    .btn-speed {
-      padding: 7px 9px;
-      border: none;
-      background: transparent;
-      color: #cbd5e1;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-speed.active {
-      background: #2563eb;
-      color: #ffffff;
-    }
+    .speed-group { display: inline-flex; border-radius: 10px; overflow: hidden; border: 1px solid var(--studio-border); background: var(--studio-bg); }
+    .btn-speed { padding: 7px 9px; border: none; background: transparent; color: #cbd5e1; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .btn-speed.active { background: #2563eb; color: #ffffff; }
 
     .pause-toggle-label {
       display: inline-flex;
@@ -1106,62 +840,20 @@
       cursor: pointer;
       user-select: none;
     }
+    .pause-toggle-label input { width: 15px; height: 15px; accent-color: #f59e0b; }
 
-    .pause-toggle-label input {
-      width: 15px;
-      height: 15px;
-      accent-color: #f59e0b;
-    }
-
-    .empty-state {
-      margin: auto;
-      text-align: center;
-      padding: 36px 20px;
-      max-width: 500px;
-      color: #334155;
-    }
-
-    .empty-state h2 {
-      margin: 0 0 8px;
-      font-size: 1.15rem;
-      color: #0f172a;
-    }
-
-    .empty-state p {
-      margin: 0 0 14px;
-      font-size: 0.9rem;
-      color: #475569;
-    }
+    .empty-state { margin: auto; text-align: center; padding: 36px 20px; max-width: 500px; color: #334155; }
+    .empty-state h2 { margin: 0 0 8px; font-size: 1.15rem; color: #0f172a; }
+    .empty-state p { margin: 0 0 14px; font-size: 0.9rem; color: #475569; }
 
     @media (max-width: 720px) {
-      .app-shell {
-        padding: 8px 8px 14px;
-      }
-
-      .stage-body {
-        padding: 14px 13px 18px;
-      }
-
-      .slide-title {
-        font-size: 1.14rem;
-      }
-
-      .question-prompt {
-        font-size: 1.02rem;
-      }
-
-      .controls-dock {
-        justify-content: center;
-      }
-
-      .controls-group {
-        justify-content: center;
-        width: 100%;
-      }
-
-      .voice-meta-tag {
-        display: none;
-      }
+      .app-shell { padding: 8px 8px 14px; }
+      .stage-body { padding: 14px 13px 18px; }
+      .slide-title { font-size: 1.14rem; }
+      .drill-prompt { font-size: 1.03rem; }
+      .controls-dock { justify-content: center; }
+      .controls-group { justify-content: center; width: 100%; }
+      .voice-meta-tag { display: none; }
     }
   </style>
 </head>
@@ -1170,8 +862,8 @@
     <!-- Top Header -->
     <header class="topbar">
       <div class="brand">
-        <span class="brand-badge">AI INSTRUCTOR</span>
-        <h1 class="brand-title" id="lectureTitle">위성항법 기말고사 핵심 인강</h1>
+        <span class="brand-badge">0+1단계 AI 인강</span>
+        <h1 class="brand-title" id="lectureTitle">위성항법 핵심 개념 · 암기 드릴 인강</h1>
       </div>
       <div class="topbar-right">
         <span class="pill-stat" id="slideCounter">로딩 중...</span>
@@ -1183,7 +875,7 @@
     <!-- Chapter Filter Panel -->
     <section class="drawer-panel hidden" id="filterPanel" aria-label="단원 필터">
       <div class="filter-header">
-        <span class="filter-title">재생할 단원 선택 (9장 AI 여성 강사 시범 적용 완료)</span>
+        <span class="filter-title">재생할 단원 선택 (0단계 개념 칠판 → 1단계 직결 암기 드릴 순)</span>
         <div class="filter-actions">
           <button type="button" class="btn-mini" id="btnSelectReady">AI 음성 단원만</button>
           <button type="button" class="btn-mini" id="btnSelectAll">전체 선택</button>
@@ -1212,7 +904,7 @@
           <span class="board-note-pill hidden" id="boardNotePill"></span>
         </div>
         <div class="stage-meta-right">
-          <span class="audio-source-badge" id="audioSourceBadge">AI 강사 MP3</span>
+          <span class="audio-source-badge" id="audioSourceBadge">SunHi AI 강사</span>
           <span class="stage-phase-badge" id="stagePhaseBadge">대기</span>
         </div>
       </div>
@@ -1224,12 +916,12 @@
       </div>
     </main>
 
-    <!-- Subtitle / Caption Strip -->
+    <!-- Live Subtitle Bar (100% synced to spoken script) -->
     <div class="caption-bar" aria-live="polite">
       <div class="voice-indicator" id="voiceIndicator" aria-hidden="true">
         <span></span><span></span><span></span>
       </div>
-      <div class="caption-text" id="captionText">▶ 재생 버튼을 누르면 SunHi 여성 강사의 9장 핵심 인강이 자동으로 시작됩니다.</div>
+      <div class="caption-text" id="captionText">▶ 재생을 누르면 0단계 칠판 개념(밑줄·체크·판서)과 1단계 직결 암기 드릴이 타이머 없이 빠르게 진행됩니다.</div>
       <span class="voice-meta-tag" id="voiceMetaTag">SunHi 여성 강사</span>
     </div>
 
@@ -1253,7 +945,7 @@
           <button type="button" class="btn-speed" data-rate="2">2.0x</button>
         </div>
 
-        <label class="pause-toggle-label" title="기본은 해제(3초 뒤 자동 해설)입니다. 체크하면 문제마다 멈춥니다.">
+        <label class="pause-toggle-label" title="기본 해제(타이머 없이 바로 해설). 체크하면 드릴 정답 공개 직전에 멈춥니다.">
           <input type="checkbox" id="chkPausePerQuestion" />
           <span>문제마다 자동 일시정지</span>
         </label>
@@ -1272,7 +964,7 @@
         chapterMap: new Map(),
         diagramMap: new Map(),
         studyNotes: [],
-        examQuestions: [],
+        conceptQuestions: [],
 
         scriptsData: null,
         readyChapters: new Set(),
@@ -1282,27 +974,24 @@
         playlist: [],
         currentSlideIndex: 0,
 
-        // Hands-free auto lecture defaults
         isPlaying: false,
         audioEnabled: true,
         rate: 1.0,
         pausePerQuestion: false,
 
-        // Slide sub-state
-        questionPhase: 'intro', // 'intro' | 'countdown' | 'waiting' | 'dissect' | 'done'
+        // Concept sub-state
         currentBeatIndex: 0,
-        countdownRemaining: 5,
-        revealedChoices: new Set(),
-        appliedAnnotations: new Map(),
+        appliedConceptMarks: [], // accumulated marks on current concept slide
 
-        // Audio / timers / cancellation
+        // Drill sub-state: 'intro' | 'waiting' | 'solve' | 'done'
+        drillPhase: 'intro',
+
         runToken: 0,
         activeTimers: new Set(),
-        audioEl: new Audio(),
+        audioEl: null,
         preloadEl: new Audio(),
       };
 
-      state.audioEl.preload = 'auto';
       state.preloadEl.preload = 'auto';
 
       const el = {
@@ -1336,7 +1025,7 @@
         chkPausePerQuestion: document.getElementById('chkPausePerQuestion'),
       };
 
-      /* ---------------- Utilities ---------------- */
+      /* ---------------- Utilities & Explicit Visual Mark Renderer ---------------- */
 
       function escapeHtml(val) {
         return String(val == null ? '' : val)
@@ -1345,6 +1034,33 @@
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;')
           .replace(/'/g, '&#39;');
+      }
+
+      // Render explicit exact-substring visual marks (zero auto-regex false positives)
+      function renderMarkedHtml(rawText, marks) {
+        let html = escapeHtml(rawText);
+        if (!Array.isArray(marks) || !marks.length) return html;
+
+        for (const mk of marks) {
+          if (!mk || !mk.target) continue;
+          const escapedTarget = escapeHtml(mk.target);
+          const pos = html.indexOf(escapedTarget);
+          if (pos === -1) continue;
+
+          let replacement = escapedTarget;
+          if (mk.type === 'underline') {
+            replacement = `<span class="chalk-ul">${escapedTarget}</span>`;
+          } else if (mk.type === 'highlight') {
+            replacement = `<mark class="chalk-hl">${escapedTarget}</mark>`;
+          } else if (mk.type === 'check') {
+            replacement = `<span class="chalk-check"><span class="check-icon">✓</span>${escapedTarget}</span>`;
+          } else if (mk.type === 'strike_fix') {
+            const fixHtml = mk.fix ? `<ins class="chalk-fix">→ ${escapeHtml(mk.fix)}</ins>` : '';
+            replacement = `<del class="chalk-strike">${escapedTarget}</del>${fixHtml}`;
+          }
+          html = html.slice(0, pos) + replacement + html.slice(pos + escapedTarget.length);
+        }
+        return html;
       }
 
       function clearAllTimers() {
@@ -1364,28 +1080,23 @@
         return id;
       }
 
-      function setTrackedInterval(fn, delay) {
-        const id = setInterval(fn, delay);
-        state.activeTimers.add(id);
-        return id;
-      }
-
       function stopAllAudio() {
-        state.audioEl.onended = null;
-        state.audioEl.onerror = null;
-        state.audioEl.onplay = null;
-        try {
-          state.audioEl.pause();
-          state.audioEl.currentTime = 0;
-        } catch (_err) {
-          // ignore
-        }
-        if ('speechSynthesis' in window && window.speechSynthesis) {
+        const old = state.audioEl;
+        if (old) {
+          old.onended = null;
+          old.onerror = null;
+          old.onplay = null;
           try {
-            window.speechSynthesis.cancel();
+            old.pause();
+            old.removeAttribute('src');
+            old.load();
           } catch (_err) {
             // ignore
           }
+        }
+        state.audioEl = null;
+        if ('speechSynthesis' in window && window.speechSynthesis) {
+          try { window.speechSynthesis.cancel(); } catch (_err) { /* ignore */ }
         }
         el.voiceIndicator.classList.remove('active');
       }
@@ -1397,9 +1108,25 @@
         return state.runToken;
       }
 
+      function setBoardNote(noteText) {
+        const text = String(noteText || '').trim();
+        if (!text) {
+          el.boardNotePill.textContent = '';
+          el.boardNotePill.classList.add('hidden');
+        } else {
+          el.boardNotePill.textContent = text;
+          el.boardNotePill.classList.remove('hidden');
+        }
+      }
+
+      function setSubtitleFromBeat(beat) {
+        el.captionText.textContent = (beat && beat.speech) || '';
+        setBoardNote(beat && beat.boardNote ? beat.boardNote : '');
+      }
+
       function estimateReadMs(text) {
         const len = String(text || '').trim().length;
-        return Math.round(Math.max(1500, Math.min(6000, len * 56)) / state.rate);
+        return Math.round(Math.max(1300, Math.min(5400, len * 52)) / state.rate);
       }
 
       function preloadAudio(src) {
@@ -1407,68 +1134,87 @@
         try {
           state.preloadEl.src = src;
           state.preloadEl.load();
-        } catch (_err) {
-          // ignore
-        }
+        } catch (_err) { /* ignore */ }
       }
 
-      // Unified playback: pre-generated SunHiNeural MP3 first, clean fallback to Web Speech or silent timer
-      function playBeatAudio(beat, nextAudioSrc, token, onDone) {
+      function playBeatAudio(beat, nextAudioSrc, token, onDone, pauseAfterMs) {
         if (nextAudioSrc) preloadAudio(nextAudioSrc);
+        const gapMs = typeof pauseAfterMs === 'number' ? pauseAfterMs : 150;
 
+        let finished = false;
         const finish = () => {
+          if (finished) return;
+          finished = true;
           el.voiceIndicator.classList.remove('active');
           if (token !== state.runToken || !state.isPlaying) return;
           setTrackedTimeout(() => {
             if (token !== state.runToken || !state.isPlaying) return;
             onDone();
-          }, 160);
+          }, gapMs);
         };
 
-        // Silent / visual-only mode
         if (!state.audioEnabled) {
           el.voiceIndicator.classList.remove('active');
-          setTrackedTimeout(finish, estimateReadMs(beat.speech || beat.caption));
+          setTrackedTimeout(finish, estimateReadMs(beat.speech));
           return;
         }
 
-        // Primary path: Natural AI Instructor MP3
+        // Primary path: Pre-generated SunHiNeural MP3 (NEVER fall back to robotic browser TTS!)
         if (beat.audio) {
-          const audio = state.audioEl;
-          audio.onended = null;
-          audio.onerror = null;
-          audio.onplay = null;
+          const startMp3 = (isRetry) => {
+            if (token !== state.runToken || !state.isPlaying) return;
+            const audio = new Audio();
+            audio.preload = 'auto';
+            audio.src = beat.audio;
+            audio.playbackRate = state.rate;
+            if ('preservesPitch' in audio) audio.preservesPitch = true;
+            state.audioEl = audio;
 
-          audio.src = beat.audio;
-          audio.playbackRate = state.rate;
-          if ('preservesPitch' in audio) audio.preservesPitch = true;
-
-          audio.onplay = () => {
-            if (token === state.runToken && state.isPlaying) {
+            audio.onplay = () => {
+              if (token !== state.runToken || !state.isPlaying) {
+                try { audio.pause(); } catch (_e) { /* ignore */ }
+                return;
+              }
               el.voiceIndicator.classList.add('active');
+            };
+
+            audio.onended = () => {
+              if (token !== state.runToken || !state.isPlaying) return;
+              finish();
+            };
+
+            audio.onerror = () => {
+              if (token !== state.runToken || !state.isPlaying) return;
+              if (!isRetry) {
+                setTrackedTimeout(() => startMp3(true), 180);
+              } else {
+                // Silent visual advance on persistent media load failure (never robotic browser TTS)
+                el.voiceIndicator.classList.remove('active');
+                setTrackedTimeout(finish, estimateReadMs(beat.speech));
+              }
+            };
+
+            const p = audio.play();
+            if (p && typeof p.catch === 'function') {
+              p.catch((err) => {
+                if (token !== state.runToken || !state.isPlaying) return;
+                if (err && err.name === 'AbortError') return;
+                if (!isRetry) {
+                  setTrackedTimeout(() => startMp3(true), 180);
+                } else {
+                  el.voiceIndicator.classList.remove('active');
+                  setTrackedTimeout(finish, estimateReadMs(beat.speech));
+                }
+              });
             }
           };
 
-          audio.onended = () => {
-            finish();
-          };
-
-          audio.onerror = () => {
-            // Graceful fallback if MP3 missing
-            speakFallbackTts(beat.speech || beat.caption, token, finish);
-          };
-
-          const playPromise = audio.play();
-          if (playPromise && typeof playPromise.catch === 'function') {
-            playPromise.catch(() => {
-              speakFallbackTts(beat.speech || beat.caption, token, finish);
-            });
-          }
+          startMp3(false);
           return;
         }
 
-        // Fallback path for chapters not yet recorded as MP3
-        speakFallbackTts(beat.speech || beat.caption, token, finish);
+        // Only used if a future chapter has no MP3 file at all
+        speakFallbackTts(beat.speech, token, finish);
       }
 
       function speakFallbackTts(text, token, onDone) {
@@ -1488,9 +1234,7 @@
           u.lang = 'ko-KR';
           u.rate = Math.min(2.0, state.rate * 1.25);
           u.onstart = () => {
-            if (token === state.runToken && state.isPlaying) {
-              el.voiceIndicator.classList.add('active');
-            }
+            if (token === state.runToken && state.isPlaying) el.voiceIndicator.classList.add('active');
           };
           u.onend = doneOnce;
           u.onerror = (evt) => {
@@ -1503,7 +1247,7 @@
         }
       }
 
-      /* ---------------- Fallback Script Builders (for non-MP3 chapters) ---------------- */
+      /* ---------------- Script Lookup & Fallback ---------------- */
 
       function getSlideScript(slide) {
         const custom = state.scriptMap.get(slide.id);
@@ -1514,7 +1258,8 @@
           const beats = [
             {
               focus: 'summary',
-              caption: `핵심 요약: ${note.summary}`,
+              boardNote: '0단계 핵심 개념',
+              marks: [],
               speech: `${String(note.title || '').replace(/^\d+\.\s*/, '')}. ${note.summary}`,
               audio: null,
             },
@@ -1522,8 +1267,9 @@
           if (Array.isArray(note.examTraps) && note.examTraps.length) {
             beats.push({
               focus: 'traps',
-              caption: `시험 함정: ${note.examTraps.join(' / ')}`,
-              speech: `시험 함정만 짚어볼게요. ${note.examTraps.join(' 또, ')}`,
+              boardNote: '시험 함정 주의',
+              marks: [],
+              speech: `시험 함정 포인트입니다. ${note.examTraps.join(' 또, ')}`,
               audio: null,
             });
           }
@@ -1533,8 +1279,9 @@
               const kp = Array.isArray(diag.keyPoints) && diag.keyPoints[0] ? diag.keyPoints[0] : diag.summary;
               beats.push({
                 focus: 'diagram',
-                caption: `도표 핵심: ${kp || diag.title}`,
-                speech: `${diag.title} 그림 핵심입니다. ${kp || ''}`,
+                boardNote: diag.title,
+                marks: [],
+                speech: `${diag.title} 도표 핵심입니다. ${kp || ''}`,
                 audio: null,
               });
             }
@@ -1542,26 +1289,49 @@
           return { isAiMp3: false, script: { kind: 'concept', beats } };
         }
 
-        // Fallback question script
+        // Fallback Stage 1 drill script
         const q = slide.data;
-        const choices = Array.isArray(q.choices) ? q.choices : [];
-        const intro = {
-          caption: `문제: ${q.prompt}`,
-          speech: `${q.prompt}`,
-          audio: null,
+        if (q.type === 'ox') {
+          return {
+            isAiMp3: false,
+            script: {
+              kind: 'drill',
+              intro: {
+                boardNote: '1단계 OX 드릴',
+                speech: `OX 체크! ${q.prompt}`,
+                audio: null,
+              },
+              solve: {
+                boardNote: `정답 ${q.answer}`,
+                promptAnnotations: [],
+                speech: `정답은 ${q.answer}입니다. ${q.explanation}`,
+                audio: null,
+              },
+            },
+          };
+        }
+
+        const correctIdx = (q.choices || []).findIndex((c) => c.isCorrect);
+        return {
+          isAiMp3: false,
+          script: {
+            kind: 'drill',
+            intro: {
+              boardNote: '1단계 개념 4지선다',
+              speech: `개념 4지선다! ${q.prompt}`,
+              audio: null,
+            },
+            solve: {
+              boardNote: `정답 ${CIRCLE_NUMS[correctIdx] || ''}`,
+              choiceAnnotations: [],
+              speech: `정답은 ${correctIdx + 1}번입니다. ${q.explanation}`,
+              audio: null,
+            },
+          },
         };
-        const dissect = choices.map((c, idx) => ({
-          revealChoices: [idx],
-          focusChoices: [idx],
-          showSummary: idx === choices.length - 1,
-          caption: `${CIRCLE_NUMS[idx]} ${c.isCorrect ? '[정답]' : '[오답]'}${c.trapTag ? ` (${c.trapTag})` : ''} ${c.rationale}`,
-          speech: `${idx + 1}번, ${c.isCorrect ? '정답입니다.' : '오답입니다.'} ${c.rationale}`,
-          audio: null,
-        }));
-        return { isAiMp3: false, script: { kind: 'question', intro, dissect } };
       }
 
-      /* ---------------- Data Loading & Playlist ---------------- */
+      /* ---------------- Data Loading & Interleaved Stage 0 + Stage 1 Playlist ---------------- */
 
       async function loadAllData() {
         const [dataRes, scriptsRes] = await Promise.all([
@@ -1569,44 +1339,34 @@
           fetch('./data/lecture-scripts.json', { cache: 'no-store' }).catch(() => null),
         ]);
 
-        if (!dataRes.ok) {
-          throw new Error(`HTTP ${dataRes.status} (./data/satellite-nav.json)`);
-        }
+        if (!dataRes.ok) throw new Error(`HTTP ${dataRes.status} (./data/satellite-nav.json)`);
         const data = await dataRes.json();
-
-        let scripts = null;
-        if (scriptsRes && scriptsRes.ok) {
-          scripts = await scriptsRes.json();
-        }
+        const scripts = scriptsRes && scriptsRes.ok ? await scriptsRes.json() : null;
 
         state.chapters = Array.isArray(data.chapters) ? data.chapters : [];
         state.chapterMap = new Map(state.chapters.map((c) => [c.id, c]));
-        const diagrams = Array.isArray(data.diagrams) ? data.diagrams : [];
-        state.diagramMap = new Map(diagrams.map((d) => [d.id, d]));
+        state.diagramMap = new Map((Array.isArray(data.diagrams) ? data.diagrams : []).map((d) => [d.id, d]));
         state.studyNotes = Array.isArray(data.studyNotes) ? data.studyNotes : [];
-        state.examQuestions = Array.isArray(data.examQuestions) ? data.examQuestions : [];
+        state.conceptQuestions = Array.isArray(data.conceptQuestions) ? data.conceptQuestions : [];
 
         state.scriptsData = scripts;
         state.readyChapters = new Set((scripts && scripts.readyChapters) || []);
         state.scriptMap = new Map(Object.entries((scripts && scripts.slides) || {}));
 
-        if (scripts && scripts.voiceLabel) {
-          el.voiceMetaTag.textContent = scripts.voiceLabel;
-        }
-        el.lectureTitle.textContent = `${data.title || '위성항법'} · AI 인강`;
-        document.title = `${data.title || '위성항법'} — AI 인강`;
+        if (scripts && scripts.voiceLabel) el.voiceMetaTag.textContent = scripts.voiceLabel;
+        el.lectureTitle.textContent = `${data.title || '위성항법'} · 0+1단계 AI 인강`;
+        document.title = `${data.title || '위성항법'} — 0+1단계 AI 인강`;
 
-        // Pre-select ready AI MP3 chapter(s) first so user immediately hears SunHiNeural pilot
-        if (state.readyChapters.size > 0) {
-          state.selectedChapterIds = new Set(state.readyChapters);
-        } else {
-          state.selectedChapterIds = new Set(state.chapters.map((c) => c.id));
-        }
+        state.selectedChapterIds =
+          state.readyChapters.size > 0
+            ? new Set(state.readyChapters)
+            : new Set(state.chapters.map((c) => c.id));
 
         renderChapterFilters();
         rebuildPlaylist(true);
       }
 
+      // Interleave Stage 0 Concept Note -> its linked Stage 1 Concept Drills (noteId match)!
       function rebuildPlaylist(resetIndex) {
         invalidateRun();
         state.isPlaying = false;
@@ -1615,20 +1375,28 @@
         for (const chapter of state.chapters) {
           if (!state.selectedChapterIds.has(chapter.id)) continue;
           const notes = state.studyNotes.filter((n) => n.chapterId === chapter.id);
-          const exams = state.examQuestions.filter((q) => q.chapterId === chapter.id);
+          const drills = state.conceptQuestions.filter((q) => q.chapterId === chapter.id);
+          const usedDrillIds = new Set();
 
           for (const note of notes) {
             list.push({ kind: 'concept', id: note.id, chapterId: chapter.id, chapterTitle: chapter.title, data: note });
+            const linkedDrills = drills.filter((q) => q.noteId === note.id);
+            for (const q of linkedDrills) {
+              usedDrillIds.add(q.id);
+              list.push({ kind: 'drill', id: q.id, chapterId: chapter.id, chapterTitle: chapter.title, data: q });
+            }
           }
-          for (const q of exams) {
-            list.push({ kind: 'question', id: q.id, chapterId: chapter.id, chapterTitle: chapter.title, data: q });
+
+          // Any chapter drills without matching noteId
+          for (const q of drills) {
+            if (!usedDrillIds.has(q.id)) {
+              list.push({ kind: 'drill', id: q.id, chapterId: chapter.id, chapterTitle: chapter.title, data: q });
+            }
           }
         }
 
         state.playlist = list;
-        if (resetIndex || state.currentSlideIndex >= list.length) {
-          state.currentSlideIndex = 0;
-        }
+        if (resetIndex || state.currentSlideIndex >= list.length) state.currentSlideIndex = 0;
         resetSlideProgress();
         renderOutline();
         renderCurrentSlide();
@@ -1636,76 +1404,10 @@
       }
 
       function resetSlideProgress() {
-        state.questionPhase = 'intro';
         state.currentBeatIndex = 0;
-        state.countdownRemaining = 5;
-        state.revealedChoices = new Set();
-        state.appliedAnnotations = new Map();
+        state.appliedConceptMarks = [];
+        state.drillPhase = 'intro';
         setBoardNote('');
-      }
-
-      function setBoardNote(noteText) {
-        const text = String(noteText || '').trim();
-        if (!text) {
-          el.boardNotePill.textContent = '';
-          el.boardNotePill.classList.add('hidden');
-        } else {
-          el.boardNotePill.textContent = text;
-          el.boardNotePill.classList.remove('hidden');
-        }
-      }
-
-      function setSubtitleFromBeat(beat) {
-        el.captionText.textContent = (beat && (beat.speech || beat.caption)) || '';
-        setBoardNote(beat && beat.boardNote ? beat.boardNote : '');
-      }
-
-      function computeThinkSeconds(q, script) {
-        if (script && Number.isFinite(Number(script.thinkSeconds)) && Number(script.thinkSeconds) >= 1) {
-          return Math.round(Number(script.thinkSeconds));
-        }
-        const totalChars =
-          String((q && q.prompt) || '').length +
-          ((q && Array.isArray(q.choices))
-            ? q.choices.reduce((sum, c) => sum + String(c.text || '').length, 0)
-            : 0);
-        return Math.max(5, Math.min(9, Math.round(totalChars / 42)));
-      }
-
-      // Apply explicit annotations (strike_fix / highlight) using exact substring match only (zero auto-regex false positives)
-      function renderAnnotatedChoiceHtml(rawText, annotations) {
-        let html = escapeHtml(rawText);
-        if (!Array.isArray(annotations) || !annotations.length) return html;
-
-        for (const ann of annotations) {
-          if (!ann || !ann.target) continue;
-          const escapedTarget = escapeHtml(ann.target);
-          const pos = html.indexOf(escapedTarget);
-          if (pos === -1) continue;
-
-          let replacement = escapedTarget;
-          if (ann.type === 'strike_fix') {
-            const fixHtml = ann.fix ? `<ins class="chalk-fix">→ ${escapeHtml(ann.fix)}</ins>` : '';
-            replacement = `<del class="chalk-strike">${escapedTarget}</del>${fixHtml}`;
-          } else if (ann.type === 'highlight') {
-            replacement = `<mark class="chalk-hl">${escapedTarget}</mark>`;
-          }
-          html = html.slice(0, pos) + replacement + html.slice(pos + escapedTarget.length);
-        }
-        return html;
-      }
-
-      function mergeBeatAnnotations(annotations) {
-        if (!Array.isArray(annotations) || !annotations.length) return;
-        for (const ann of annotations) {
-          if (!ann || typeof ann.choiceIndex !== 'number') continue;
-          const list = state.appliedAnnotations.get(ann.choiceIndex) || [];
-          const exists = list.some((a) => a.type === ann.type && a.target === ann.target && a.fix === ann.fix);
-          if (!exists) {
-            list.push(ann);
-            state.appliedAnnotations.set(ann.choiceIndex, list);
-          }
-        }
       }
 
       /* ---------------- Rendering ---------------- */
@@ -1714,7 +1416,7 @@
         el.chapterGrid.innerHTML = '';
         for (const chapter of state.chapters) {
           const noteCount = state.studyNotes.filter((n) => n.chapterId === chapter.id).length;
-          const examCount = state.examQuestions.filter((q) => q.chapterId === chapter.id).length;
+          const drillCount = state.conceptQuestions.filter((q) => q.chapterId === chapter.id).length;
           const isChecked = state.selectedChapterIds.has(chapter.id);
           const isReady = state.readyChapters.has(chapter.id);
 
@@ -1725,7 +1427,7 @@
             <div class="chapter-chip-body">
               <span class="chapter-chip-name">${escapeHtml(chapter.title)}</span>
               <span class="chapter-chip-meta">
-                <span>개념 ${noteCount} · 문항 ${examCount}</span>
+                <span>개념 ${noteCount} · 드릴 ${drillCount}</span>
                 ${
                   isReady
                     ? '<span class="audio-ready-tag">AI 강사 음성 완료</span>'
@@ -1757,9 +1459,22 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = `outline-item${idx === state.currentSlideIndex ? ' current' : ''}`;
-          const label = slide.kind === 'concept' ? slide.data.title : slide.data.prompt;
+          let tagClass = 'concept';
+          let tagText = '0단계';
+          let label = '';
+          if (slide.kind === 'concept') {
+            label = slide.data.title;
+          } else if (slide.data.type === 'ox') {
+            tagClass = 'ox';
+            tagText = 'OX';
+            label = slide.data.prompt;
+          } else {
+            tagClass = 'choice';
+            tagText = '4지';
+            label = slide.data.prompt;
+          }
           btn.innerHTML = `
-            <span class="outline-tag ${slide.kind}">${slide.kind === 'concept' ? '개념' : '문제'}</span>
+            <span class="outline-tag ${tagClass}">${tagText}</span>
             <span class="outline-text">${idx + 1}. ${escapeHtml(label)}</span>
           `;
           btn.addEventListener('click', () => jumpToSlide(idx, state.isPlaying));
@@ -1773,13 +1488,13 @@
         });
       }
 
-      function renderDiagramCard(diagramId, wrapAsChalk) {
+      function renderDiagramCard(diagramId) {
         if (!diagramId) return '';
         const diagram = state.diagramMap.get(diagramId);
         if (!diagram || !diagram.svgCode) return '';
         const keyPoints = Array.isArray(diagram.keyPoints) ? diagram.keyPoints : [];
         return `
-          <div class="${wrapAsChalk ? 'chalk-card' : 'chalk-card'}" data-focus="diagram">
+          <div class="chalk-card" data-focus="diagram">
             <div class="block-label">
               <span>필수 도표 · ${escapeHtml(diagram.title)}</span>
               <span class="pointer-pill">강사 설명 중</span>
@@ -1825,15 +1540,13 @@
 
         if (slide.kind === 'concept') {
           el.slideKindBadge.className = 'slide-kind-badge concept';
-          el.slideKindBadge.textContent = '개념 칠판 강의';
+          el.slideKindBadge.textContent = '0단계 · 개념 칠판';
           renderConceptSlide(slide);
         } else {
-          el.slideKindBadge.className = 'slide-kind-badge question';
-          el.slideKindBadge.textContent =
-            state.questionPhase === 'dissect' || state.questionPhase === 'done'
-              ? '핵심 함정 해부'
-              : '실전 기출 변형';
-          renderQuestionSlide(slide);
+          const isOx = slide.data.type === 'ox';
+          el.slideKindBadge.className = `slide-kind-badge ${isOx ? 'ox' : 'choice'}`;
+          el.slideKindBadge.textContent = isOx ? '1단계 · OX 암기 드릴' : '1단계 · 4지선다 드릴';
+          renderDrillSlide(slide);
         }
 
         updatePhaseBadge();
@@ -1858,7 +1571,14 @@
                   <table class="comp-table">
                     <thead><tr>${table.headers.map((h) => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead>
                     <tbody>
-                      ${table.rows.map((r) => `<tr>${r.map((c) => `<td>${escapeHtml(c)}</td>`).join('')}</tr>`).join('')}
+                      ${table.rows
+                        .map(
+                          (r, rIdx) =>
+                            `<tr>${r
+                              .map((c, cIdx) => `<td data-cell="${rIdx}-${cIdx}">${escapeHtml(c)}</td>`)
+                              .join('')}</tr>`
+                        )
+                        .join('')}
                     </tbody>
                   </table>
                 </div>
@@ -1874,21 +1594,24 @@
                 <span class="pointer-pill">강사 집중 강조</span>
               </div>
               <ul class="trap-list">
-                ${traps.map((t) => `<li class="trap-item">⚠ ${escapeHtml(t)}</li>`).join('')}
+                ${traps.map((t, i) => `<li class="trap-item" data-trap-idx="${i}">⚠ ${escapeHtml(t)}</li>`).join('')}
               </ul>
             </div>
           `
           : '';
 
         el.stageBody.innerHTML = `
-          <h2 class="slide-title">${escapeHtml(note.title)}</h2>
+          <div class="concept-top-row">
+            <h2 class="slide-title">${escapeHtml(note.title)}</h2>
+            <button type="button" class="btn-reveal-all" id="btnRevealConceptMarks">전체 밑줄·체크 보기</button>
+          </div>
           <div class="chalk-grid" id="chalkGrid">
             <div class="chalk-card" data-focus="summary">
               <div class="block-label">
                 <span>핵심 원리 요약</span>
                 <span class="pointer-pill">강사 설명 중</span>
               </div>
-              <p class="summary-text">${escapeHtml(note.summary)}</p>
+              <p class="summary-text" id="conceptSummaryText">${escapeHtml(note.summary)}</p>
             </div>
 
             ${
@@ -1903,9 +1626,9 @@
                       ${keyFacts
                         .map(
                           (f, i) => `
-                            <li class="fact-item">
-                              <span class="fact-bullet">${i + 1}</span>
-                              <span>${escapeHtml(f)}</span>
+                            <li class="fact-item" data-fact-idx="${i}">
+                              <span class="fact-bullet" data-fact-bullet="${i}">${i + 1}</span>
+                              <span data-fact-text="${i}">${escapeHtml(f)}</span>
                             </li>
                           `
                         )
@@ -1918,16 +1641,16 @@
 
             ${tableHtml}
             ${trapsHtml}
-            ${renderDiagramCard(note.diagramId, true)}
+            ${renderDiagramCard(note.diagramId)}
           </div>
         `;
 
-        // Allow clicking a chalkboard block to jump straight to that beat
         const { script } = getSlideScript(slide);
         el.stageBody.querySelectorAll('.chalk-card[data-focus]').forEach((card) => {
           card.addEventListener('click', () => {
             const focusKey = card.getAttribute('data-focus');
-            const beatIdx = script.beats.findIndex((b) => b.focus === focusKey);
+            let beatIdx = script.beats.findIndex((b) => b.focus === focusKey);
+            if (beatIdx < 0 && script.beats.length > 0) beatIdx = 0;
             if (beatIdx >= 0) {
               const token = invalidateRun();
               state.isPlaying = true;
@@ -1937,87 +1660,66 @@
             }
           });
         });
+
+        const btnRevealAllMarks = document.getElementById('btnRevealConceptMarks');
+        if (btnRevealAllMarks) {
+          btnRevealAllMarks.addEventListener('click', (evt) => {
+            evt.stopPropagation();
+            const allMarks = script.beats.flatMap((b) => b.marks || []);
+            applyConceptMarks(slide.data, allMarks);
+            const grid = document.getElementById('chalkGrid');
+            if (grid) grid.classList.remove('spotlight-active');
+          });
+        }
       }
 
-      function renderQuestionSlide(slide) {
-        const q = slide.data;
-        const isNeg = q.type === 'single_negative';
-        const correctCount = q.choices.filter((c) => c.isCorrect).length;
-        const typeBadge = isNeg
-          ? '<span class="qtype-tag neg">단일부정형 (틀린 것 1개)</span>'
-          : `<span class="qtype-tag multi">복수정답형 (옳은 것 ${correctCount}개)</span>`;
-
-        const choicesHtml = q.choices
-          .map((c, idx) => {
-            const verdictText = isNeg
-              ? c.isCorrect
-                ? '정답 · 틀린 선지'
-                : '오답 · 옳은 설명'
-              : c.isCorrect
-                ? '정답'
-                : '오답';
-            return `
-              <div class="choice-card" data-choice-idx="${idx}">
-                <div class="choice-top">
-                  <span class="choice-num">${CIRCLE_NUMS[idx] || `${idx + 1}.`}</span>
-                  <span class="choice-text">${escapeHtml(c.text)}</span>
-                </div>
-                <div class="choice-explanation hidden" data-exp-idx="${idx}">
-                  <div class="choice-badges">
-                    <span class="verdict-badge ${c.isCorrect ? 'is-correct' : 'is-wrong'}">${verdictText}</span>
-                    ${c.trapTag ? `<span class="trap-badge">함정 공식 · ${escapeHtml(c.trapTag)}</span>` : ''}
-                  </div>
-                  <p class="choice-rationale">${escapeHtml(c.rationale || '')}</p>
-                </div>
-              </div>
-            `;
-          })
-          .join('');
-
-        el.stageBody.innerHTML = `
-          <div class="question-header-row">
-            ${typeBadge}
-            <button type="button" class="btn-reveal-all" id="btnRevealAll">전체 해설 펼치기</button>
-          </div>
-
-          <h2 class="question-prompt" id="questionPrompt">${escapeHtml(q.prompt)}</h2>
-
-          ${renderDiagramCard(q.diagramId, false)}
-
-          <div class="intermission-banner hidden" id="intermissionBanner">
-            <div class="intermission-info">
-              <span class="countdown-ring" id="countdownRing">3</span>
-              <span id="intermissionText">잠시 눈으로 풀어보세요... 3초 후 자동 해설을 시작합니다.</span>
-            </div>
-            <button type="button" class="btn-continue-explain" id="btnContinueExplain">지금 바로 해설 ▶</button>
-          </div>
-
-          <div class="choices-list" id="choicesList">${choicesHtml}</div>
-
-          ${
-            q.summary
-              ? `<div class="question-summary-box hidden" id="questionSummaryBox">
-                  <strong>핵심 한 줄 정리:</strong> ${escapeHtml(q.summary)}
-                </div>`
-              : ''
+      function applyConceptMarks(note, newMarks) {
+        if (Array.isArray(newMarks)) {
+          for (const mk of newMarks) {
+            const dup = state.appliedConceptMarks.some(
+              (m) => m.scope === mk.scope && m.index === mk.index && m.row === mk.row && m.col === mk.col && m.target === mk.target
+            );
+            if (!dup) state.appliedConceptMarks.push(mk);
           }
-        `;
+        }
 
-        const btnContinue = document.getElementById('btnContinueExplain');
-        if (btnContinue) {
-          btnContinue.addEventListener('click', (evt) => {
-            evt.stopPropagation();
-            startQuestionDissect();
+        // Apply accumulated marks cleanly to each element from original clean text
+        const summaryMarks = state.appliedConceptMarks.filter((m) => m.scope === 'summary');
+        if (summaryMarks.length) {
+          const summaryEl = document.getElementById('conceptSummaryText');
+          if (summaryEl) summaryEl.innerHTML = renderMarkedHtml(note.summary, summaryMarks);
+        }
+
+        (note.keyFacts || []).forEach((factText, idx) => {
+          const factMarks = state.appliedConceptMarks.filter((m) => m.scope === 'fact' && m.index === idx);
+          if (!factMarks.length) return;
+          const textEl = el.stageBody.querySelector(`[data-fact-text="${idx}"]`);
+          const itemEl = el.stageBody.querySelector(`[data-fact-idx="${idx}"]`);
+          const bulletEl = el.stageBody.querySelector(`[data-fact-bullet="${idx}"]`);
+          if (textEl) textEl.innerHTML = renderMarkedHtml(factText, factMarks);
+          if (itemEl) itemEl.classList.add('is-checked');
+          if (bulletEl) bulletEl.textContent = '✓';
+        });
+
+        if (note.comparisonTable && Array.isArray(note.comparisonTable.rows)) {
+          note.comparisonTable.rows.forEach((row, rIdx) => {
+            row.forEach((cellText, cIdx) => {
+              const cellMarks = state.appliedConceptMarks.filter(
+                (m) => m.scope === 'table' && m.row === rIdx && m.col === cIdx
+              );
+              if (!cellMarks.length) return;
+              const td = el.stageBody.querySelector(`[data-cell="${rIdx}-${cIdx}"]`);
+              if (td) td.innerHTML = renderMarkedHtml(cellText, cellMarks);
+            });
           });
         }
 
-        const btnRevealAll = document.getElementById('btnRevealAll');
-        if (btnRevealAll) {
-          btnRevealAll.addEventListener('click', (evt) => {
-            evt.stopPropagation();
-            revealAllChoicesNow();
-          });
-        }
+        (note.examTraps || []).forEach((trapText, idx) => {
+          const trapMarks = state.appliedConceptMarks.filter((m) => m.scope === 'trap' && m.index === idx);
+          if (!trapMarks.length) return;
+          const li = el.stageBody.querySelector(`[data-trap-idx="${idx}"]`);
+          if (li) li.innerHTML = `⚠ ${renderMarkedHtml(trapText, trapMarks)}`;
+        });
       }
 
       function applyConceptFocus(focusKey) {
@@ -2027,106 +1729,151 @@
         grid.querySelectorAll('.chalk-card').forEach((card) => {
           const isTarget = card.getAttribute('data-focus') === focusKey;
           card.classList.toggle('is-focused', isTarget);
-          if (isTarget) {
-            card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-          }
+          if (isTarget) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         });
       }
 
-      function applyQuestionDissectStep(q, beat) {
-        const revealIndices = Array.isArray(beat.revealChoices) ? beat.revealChoices : [];
-        const focusList = Array.isArray(beat.focusChoices) ? beat.focusChoices : revealIndices;
-        const focusSet = new Set(focusList);
-        revealIndices.forEach((idx) => state.revealedChoices.add(idx));
-        mergeBeatAnnotations(beat.annotations);
-
-        let firstFocused = null;
-        el.stageBody.querySelectorAll('.choice-card').forEach((card, idx) => {
-          const choice = q.choices[idx];
-          const isRevealed = state.revealedChoices.has(idx);
-          const isFocused = focusSet.has(idx);
-
-          card.classList.toggle('is-focused', isFocused);
-          // When focusSet is empty (e.g. wrap-up beat focusing summary), keep choices legible instead of dimming all
-          card.classList.toggle('dimmed', focusSet.size > 0 && !isFocused);
-
-          if (choice) {
-            const anns = state.appliedAnnotations.get(idx);
-            if (anns && anns.length) {
-              const textEl = card.querySelector('.choice-text');
-              if (textEl) textEl.innerHTML = renderAnnotatedChoiceHtml(choice.text, anns);
-            }
-          }
-
-          if (isRevealed && choice) {
-            const exp = card.querySelector('.choice-explanation');
-            if (exp) exp.classList.remove('hidden');
-            card.classList.add(choice.isCorrect ? 'revealed-correct' : 'revealed-wrong');
-          }
-
-          if (isFocused && !firstFocused) firstFocused = card;
-        });
-
-        const summaryBox = document.getElementById('questionSummaryBox');
-        if (summaryBox) {
-          if (beat.showSummary) {
-            summaryBox.classList.remove('hidden');
-            summaryBox.classList.toggle('is-focused', focusSet.size === 0);
-            if (focusSet.size === 0) {
-              summaryBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            }
-          } else {
-            summaryBox.classList.remove('is-focused');
-          }
-        }
-
-        if (firstFocused) {
-          firstFocused.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-      }
-
-      function revealAllChoicesNow() {
-        const slide = state.playlist[state.currentSlideIndex];
-        if (!slide || slide.kind !== 'question') return;
+      function renderDrillSlide(slide) {
         const q = slide.data;
-        const { script } = getSlideScript(slide);
+        const isOx = q.type === 'ox';
 
-        invalidateRun();
-        state.isPlaying = false;
-        state.questionPhase = 'done';
+        const bodyContent = isOx
+          ? `
+            <div class="ox-grid" id="oxGrid">
+              <div class="ox-card" id="oxCardO">
+                <span class="ox-symbol">O</span>
+                <span class="ox-sub">맞는 설명</span>
+              </div>
+              <div class="ox-card" id="oxCardX">
+                <span class="ox-symbol">X</span>
+                <span class="ox-sub">틀린 설명 (함정)</span>
+              </div>
+            </div>
+          `
+          : `
+            <div class="choices-list" id="choicesList">
+              ${(q.choices || [])
+                .map(
+                  (c, idx) => `
+                    <div class="choice-card" data-choice-idx="${idx}">
+                      <div class="choice-top">
+                        <span class="choice-num">${CIRCLE_NUMS[idx] || `${idx + 1}.`}</span>
+                        <span class="choice-text" data-choice-text="${idx}">${escapeHtml(c.text)}</span>
+                      </div>
+                      <div class="choice-verdict-row hidden" data-verdict-idx="${idx}">
+                        <span class="verdict-pill ${c.isCorrect ? 'ok' : 'no'}">${c.isCorrect ? '✓ 정답' : '✕ 오답'}</span>
+                        <p class="choice-rationale">${escapeHtml(c.rationale || '')}</p>
+                      </div>
+                    </div>
+                  `
+                )
+                .join('')}
+            </div>
+          `;
 
-        const banner = document.getElementById('intermissionBanner');
-        if (banner) banner.classList.add('hidden');
+        el.stageBody.innerHTML = `
+          <div class="drill-header-row">
+            <span class="drill-tag ${isOx ? 'ox' : 'choice'}">${isOx ? '1단계 OX 빠른 암기' : '1단계 개념 4지선다'}</span>
+            <button type="button" class="btn-reveal-all" id="btnRevealDrill">정답 바로 보기</button>
+          </div>
 
-        // Apply all explicit chalkboard annotations from dissect beats
-        if (script && Array.isArray(script.dissect)) {
-          script.dissect.forEach((b) => mergeBeatAnnotations(b.annotations));
+          <h2 class="drill-prompt" id="drillPrompt">${escapeHtml(q.prompt)}</h2>
+
+          ${renderDiagramCard(q.diagramId)}
+
+          <div class="pause-banner hidden" id="pauseBanner">
+            <span>정답을 먼저 생각해 보세요. 준비되면 눌러 주세요.</span>
+            <button type="button" class="btn-continue-explain" id="btnContinueExplain">정답·해설 보기 ▶</button>
+          </div>
+
+          ${bodyContent}
+
+          <div class="drill-takeaway hidden" id="drillTakeaway">
+            <div class="takeaway-badges">
+              <span class="key-badge">✓ 핵심 암기 포인트</span>
+              ${q.trapPoint ? `<span class="trap-badge">⚠ ${escapeHtml(q.trapPoint)}</span>` : ''}
+            </div>
+            <p class="takeaway-keypoint">${escapeHtml(q.keyPoint || q.explanation || '')}</p>
+            ${q.explanation && q.explanation !== q.keyPoint ? `<p class="takeaway-exp">${escapeHtml(q.explanation)}</p>` : ''}
+          </div>
+        `;
+
+        const btnContinue = document.getElementById('btnContinueExplain');
+        if (btnContinue) {
+          btnContinue.addEventListener('click', (evt) => {
+            evt.stopPropagation();
+            startDrillSolve();
+          });
         }
 
-        el.stageBody.querySelectorAll('.choice-card').forEach((card, idx) => {
-          const choice = q.choices[idx];
-          card.classList.remove('is-focused', 'dimmed');
-          const exp = card.querySelector('.choice-explanation');
-          if (exp) exp.classList.remove('hidden');
-          if (choice) {
-            card.classList.add(choice.isCorrect ? 'revealed-correct' : 'revealed-wrong');
-            const anns = state.appliedAnnotations.get(idx);
-            if (anns && anns.length) {
-              const textEl = card.querySelector('.choice-text');
-              if (textEl) textEl.innerHTML = renderAnnotatedChoiceHtml(choice.text, anns);
-            }
+        const btnRevealDrill = document.getElementById('btnRevealDrill');
+        if (btnRevealDrill) {
+          btnRevealDrill.addEventListener('click', (evt) => {
+            evt.stopPropagation();
+            const { script } = getSlideScript(slide);
+            invalidateRun();
+            state.isPlaying = false;
+            state.drillPhase = 'done';
+            applyDrillSolveVisuals(q, script.solve);
+            setSubtitleFromBeat(script.solve);
+            updateControlsUI();
+          });
+        }
+      }
+
+      function applyDrillSolveVisuals(q, solveBeat) {
+        const pauseBanner = document.getElementById('pauseBanner');
+        if (pauseBanner) pauseBanner.classList.add('hidden');
+
+        const promptEl = document.getElementById('drillPrompt');
+        if (promptEl) {
+          promptEl.classList.remove('is-focused');
+          if (solveBeat && Array.isArray(solveBeat.promptAnnotations) && solveBeat.promptAnnotations.length) {
+            promptEl.innerHTML = renderMarkedHtml(q.prompt, solveBeat.promptAnnotations);
           }
-        });
-
-        const summaryBox = document.getElementById('questionSummaryBox');
-        if (summaryBox) {
-          summaryBox.classList.remove('hidden');
-          summaryBox.classList.remove('is-focused');
         }
 
-        el.slideKindBadge.textContent = '핵심 함정 해부';
-        el.captionText.textContent = '전체 해설과 함정 교정 판서를 펼쳤습니다. 다음 버튼을 눌러 계속 진행하세요.';
-        updateControlsUI();
+        if (q.type === 'ox') {
+          const cardO = document.getElementById('oxCardO');
+          const cardX = document.getElementById('oxCardX');
+          if (q.answer === 'O') {
+            if (cardO) cardO.classList.add('is-answer-o');
+            if (cardX) cardX.classList.add('is-dimmed');
+          } else {
+            if (cardX) cardX.classList.add('is-answer-x');
+            if (cardO) cardO.classList.add('is-dimmed');
+          }
+        } else {
+          const choiceAnns = (solveBeat && Array.isArray(solveBeat.choiceAnnotations)) ? solveBeat.choiceAnnotations : [];
+          const trapIndices = new Set(choiceAnns.filter((a) => a.type === 'strike_fix').map((a) => a.choiceIndex));
+
+          el.stageBody.querySelectorAll('.choice-card').forEach((card, idx) => {
+            const choice = (q.choices || [])[idx];
+            if (!choice) return;
+            const anns = choiceAnns.filter((a) => a.choiceIndex === idx);
+            if (anns.length) {
+              const textEl = card.querySelector(`[data-choice-text="${idx}"]`);
+              if (textEl) textEl.innerHTML = renderMarkedHtml(choice.text, anns);
+            }
+
+            const verdictRow = card.querySelector(`[data-verdict-idx="${idx}"]`);
+            if (choice.isCorrect) {
+              card.classList.add('revealed-correct');
+              if (verdictRow) verdictRow.classList.remove('hidden');
+            } else if (trapIndices.has(idx)) {
+              card.classList.add('revealed-trap');
+              if (verdictRow) verdictRow.classList.remove('hidden');
+            } else {
+              card.classList.add('dimmed');
+            }
+          });
+        }
+
+        const takeaway = document.getElementById('drillTakeaway');
+        if (takeaway) {
+          takeaway.classList.remove('hidden');
+          takeaway.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
       }
 
       function updatePhaseBadge() {
@@ -2137,31 +1884,28 @@
         if (slide.kind === 'concept') {
           if (state.isPlaying) {
             el.stagePhaseBadge.classList.add('live');
-            el.stagePhaseBadge.textContent = '강사 설명 중';
+            el.stagePhaseBadge.textContent = '칠판 판서 중';
           } else {
-            el.stagePhaseBadge.textContent = '대기';
+            el.stagePhaseBadge.textContent = '개념 대기';
           }
           return;
         }
 
-        if (state.questionPhase === 'intro') {
+        if (state.drillPhase === 'intro') {
           if (state.isPlaying) {
             el.stagePhaseBadge.classList.add('live');
-            el.stagePhaseBadge.textContent = '문제 제시 중';
+            el.stagePhaseBadge.textContent = '드릴 출제';
           } else {
-            el.stagePhaseBadge.textContent = '문제 대기';
+            el.stagePhaseBadge.textContent = '드릴 대기';
           }
-        } else if (state.questionPhase === 'countdown') {
-          el.stagePhaseBadge.classList.add('waiting');
-          el.stagePhaseBadge.textContent = `${state.countdownRemaining}초 뒤 해설`;
-        } else if (state.questionPhase === 'waiting') {
+        } else if (state.drillPhase === 'waiting') {
           el.stagePhaseBadge.classList.add('waiting');
           el.stagePhaseBadge.textContent = '일시정지';
-        } else if (state.questionPhase === 'dissect') {
+        } else if (state.drillPhase === 'solve') {
           el.stagePhaseBadge.classList.add('live');
-          el.stagePhaseBadge.textContent = state.isPlaying ? '해설 진행 중' : '해설 일시정지';
+          el.stagePhaseBadge.textContent = state.isPlaying ? '핵심 풀이 중' : '풀이 일시정지';
         } else {
-          el.stagePhaseBadge.textContent = '완료';
+          el.stagePhaseBadge.textContent = '풀이 완료';
         }
       }
 
@@ -2177,7 +1921,7 @@
           el.btnPlayPause.textContent = '⏸ 일시정지';
         } else {
           el.btnPlayPause.classList.remove('is-playing');
-          el.btnPlayPause.textContent = state.questionPhase === 'waiting' ? '▶ 해설 계속' : '▶ 재생';
+          el.btnPlayPause.textContent = state.drillPhase === 'waiting' ? '▶ 정답 보기' : '▶ 재생';
         }
 
         el.btnTtsToggle.classList.toggle('is-on', state.audioEnabled);
@@ -2192,14 +1936,14 @@
         updatePhaseBadge();
       }
 
-      /* ---------------- Playback Engine ---------------- */
+      /* ---------------- Playback Engine (Rapid, Zero-Timer Drill Cadence) ---------------- */
 
       function playCurrentSlide() {
         if (!state.playlist.length) return;
         const slide = state.playlist[state.currentSlideIndex];
 
-        if (slide.kind === 'question' && state.questionPhase === 'waiting') {
-          startQuestionDissect();
+        if (slide.kind === 'drill' && state.drillPhase === 'waiting') {
+          startDrillSolve();
           return;
         }
 
@@ -2209,29 +1953,21 @@
 
         if (slide.kind === 'concept') {
           const { script } = getSlideScript(slide);
-          if (state.currentBeatIndex >= script.beats.length) {
-            state.currentBeatIndex = 0;
-          }
+          if (state.currentBeatIndex >= script.beats.length) state.currentBeatIndex = 0;
           runConceptBeat(token);
           return;
         }
 
-        if (state.questionPhase === 'intro') {
-          runQuestionIntro(token);
-        } else if (state.questionPhase === 'countdown') {
-          startCountdownToDissect(token);
-        } else if (state.questionPhase === 'dissect') {
-          const { script } = getSlideScript(slide);
-          if (state.currentBeatIndex >= script.dissect.length) {
-            state.currentBeatIndex = 0;
-          }
-          runQuestionDissectBeat(token);
+        if (state.drillPhase === 'intro') {
+          runDrillIntro(token);
+        } else if (state.drillPhase === 'solve') {
+          runDrillSolve(token);
         } else {
           resetSlideProgress();
           renderCurrentSlide();
           state.isPlaying = true;
           updateControlsUI();
-          runQuestionIntro(token);
+          runDrillIntro(token);
         }
       }
 
@@ -2251,21 +1987,18 @@
           return;
         }
 
-        if (state.questionPhase === 'intro' || state.questionPhase === 'countdown' || state.questionPhase === 'waiting') {
-          const banner = document.getElementById('intermissionBanner');
-          if (banner) banner.classList.add('hidden');
-          state.questionPhase = 'intro';
+        if (state.drillPhase === 'intro' || state.drillPhase === 'waiting') {
+          const pauseBanner = document.getElementById('pauseBanner');
+          if (pauseBanner) pauseBanner.classList.add('hidden');
+          state.drillPhase = 'intro';
           updateControlsUI();
-          runQuestionIntro(token);
+          runDrillIntro(token);
           return;
         }
 
-        // dissect or done -> replay the exact current (or last) dissect beat
-        const maxDissect = Math.max(0, script.dissect.length - 1);
-        state.questionPhase = 'dissect';
-        state.currentBeatIndex = Math.max(0, Math.min(state.currentBeatIndex, maxDissect));
+        state.drillPhase = 'solve';
         updateControlsUI();
-        runQuestionDissectBeat(token);
+        runDrillSolve(token);
       }
 
       function pausePlayback() {
@@ -2286,130 +2019,74 @@
         }
 
         applyConceptFocus(beat.focus);
+        applyConceptMarks(slide.data, beat.marks);
         setSubtitleFromBeat(beat);
+
         const nextBeat = script.beats[state.currentBeatIndex + 1];
         playBeatAudio(beat, nextBeat && nextBeat.audio, token, () => {
           if (token !== state.runToken || !state.isPlaying) return;
           state.currentBeatIndex += 1;
           runConceptBeat(token);
-        });
+        }, 180);
       }
 
-      function runQuestionIntro(token) {
+      function runDrillIntro(token) {
         if (token !== state.runToken || !state.isPlaying) return;
         const slide = state.playlist[state.currentSlideIndex];
         const { script } = getSlideScript(slide);
-        const promptEl = document.getElementById('questionPrompt');
+        const promptEl = document.getElementById('drillPrompt');
         if (promptEl) promptEl.classList.add('is-focused');
 
         setSubtitleFromBeat(script.intro);
-        const firstDissect = script.dissect && script.dissect[0];
-        playBeatAudio(script.intro, firstDissect && firstDissect.audio, token, () => {
+        // Natural ~650ms instructor breath before flipping answer — NO sluggish timer!
+        playBeatAudio(script.intro, script.solve && script.solve.audio, token, () => {
           if (token !== state.runToken || !state.isPlaying) return;
-          if (promptEl) promptEl.classList.remove('is-focused');
-          onQuestionIntroFinished(token);
-        });
-      }
-
-      function onQuestionIntroFinished(token) {
-        if (token !== state.runToken || !state.isPlaying) return;
-        const slide = state.playlist[state.currentSlideIndex];
-        const { script } = getSlideScript(slide);
-
-        const banner = document.getElementById('intermissionBanner');
-        const ring = document.getElementById('countdownRing');
-        const text = document.getElementById('intermissionText');
-        const btn = document.getElementById('btnContinueExplain');
-
-        if (state.pausePerQuestion) {
-          invalidateRun();
-          state.isPlaying = false;
-          state.questionPhase = 'waiting';
-          if (banner) banner.classList.remove('hidden');
-          if (ring) ring.textContent = '⏸';
-          if (text) text.textContent = '정답을 먼저 생각해 보세요. 준비되면 [해설 계속]을 눌러 주세요.';
-          if (btn) btn.textContent = '해설 계속 ▶';
-          el.captionText.textContent = '일시정지 — [해설 계속]을 누르면 강사 해설이 시작됩니다.';
-          updateControlsUI();
-          return;
-        }
-
-        state.questionPhase = 'countdown';
-        state.countdownRemaining = computeThinkSeconds(slide.data, script);
-        startCountdownToDissect(token);
-      }
-
-      function startCountdownToDissect(token) {
-        const banner = document.getElementById('intermissionBanner');
-        const ring = document.getElementById('countdownRing');
-        const text = document.getElementById('intermissionText');
-        const btn = document.getElementById('btnContinueExplain');
-
-        if (banner) banner.classList.remove('hidden');
-        if (btn) btn.textContent = '지금 바로 해설 ▶';
-
-        const renderTick = () => {
-          if (ring) ring.textContent = String(state.countdownRemaining);
-          if (text) text.textContent = `잠시 눈으로 선지를 보세요... ${state.countdownRemaining}초 후 자동 해설 시작`;
-          el.captionText.textContent = `${state.countdownRemaining}초 후 강사가 정답과 함정을 짚어드립니다.`;
-          updatePhaseBadge();
-        };
-
-        renderTick();
-
-        const intervalId = setTrackedInterval(() => {
-          if (token !== state.runToken || !state.isPlaying) {
-            clearInterval(intervalId);
-            state.activeTimers.delete(intervalId);
+          if (state.pausePerQuestion) {
+            invalidateRun();
+            state.isPlaying = false;
+            state.drillPhase = 'waiting';
+            const pauseBanner = document.getElementById('pauseBanner');
+            if (pauseBanner) pauseBanner.classList.remove('hidden');
+            el.captionText.textContent = '일시정지 — 준비되면 [정답·해설 보기]를 눌러 주세요.';
+            updateControlsUI();
             return;
           }
-          state.countdownRemaining -= 1;
-          if (state.countdownRemaining <= 0) {
-            clearInterval(intervalId);
-            state.activeTimers.delete(intervalId);
-            startQuestionDissect();
-            return;
-          }
-          renderTick();
-        }, 1000);
+          startDrillSolve();
+        }, 650);
       }
 
-      function startQuestionDissect() {
+      function startDrillSolve() {
         const slide = state.playlist[state.currentSlideIndex];
-        if (!slide || slide.kind !== 'question') return;
+        if (!slide || slide.kind !== 'drill') return;
 
         const token = invalidateRun();
         state.isPlaying = true;
-        state.questionPhase = 'dissect';
-        state.currentBeatIndex = 0;
-
-        const banner = document.getElementById('intermissionBanner');
-        if (banner) banner.classList.add('hidden');
-        el.slideKindBadge.textContent = '핵심 함정 해부';
-
+        state.drillPhase = 'solve';
         updateControlsUI();
-        runQuestionDissectBeat(token);
+        runDrillSolve(token);
       }
 
-      function runQuestionDissectBeat(token) {
+      function runDrillSolve(token) {
         if (token !== state.runToken || !state.isPlaying) return;
         const slide = state.playlist[state.currentSlideIndex];
         const { script } = getSlideScript(slide);
-        const beat = script.dissect[state.currentBeatIndex];
-        if (!beat) {
-          state.questionPhase = 'done';
-          advanceToNextSlide(token);
-          return;
+
+        applyDrillSolveVisuals(slide.data, script.solve);
+        setSubtitleFromBeat(script.solve);
+
+        // Preload next slide's first audio for gapless rapid-fire lecture!
+        const nextSlide = state.playlist[state.currentSlideIndex + 1];
+        let nextAudio = null;
+        if (nextSlide) {
+          const ns = getSlideScript(nextSlide).script;
+          nextAudio = nextSlide.kind === 'concept' ? (ns.beats[0] && ns.beats[0].audio) : (ns.intro && ns.intro.audio);
         }
 
-        applyQuestionDissectStep(slide.data, beat);
-        setSubtitleFromBeat(beat);
-        const nextBeat = script.dissect[state.currentBeatIndex + 1];
-        playBeatAudio(beat, nextBeat && nextBeat.audio, token, () => {
+        playBeatAudio(script.solve, nextAudio, token, () => {
           if (token !== state.runToken || !state.isPlaying) return;
-          state.currentBeatIndex += 1;
-          runQuestionDissectBeat(token);
-        });
+          state.drillPhase = 'done';
+          advanceToNextSlide(token);
+        }, 380);
       }
 
       function advanceToNextSlide(token) {
@@ -2421,11 +2098,11 @@
             resetSlideProgress();
             renderCurrentSlide();
             playCurrentSlide();
-          }, 550);
+          }, 350);
         } else {
           invalidateRun();
           state.isPlaying = false;
-          el.captionText.textContent = '선택한 단원의 인강이 모두 끝났습니다! 수고하셨습니다.';
+          el.captionText.textContent = '선택한 단원의 0+1단계 인강이 모두 끝났습니다! 수고하셨습니다.';
           updateControlsUI();
         }
       }
@@ -2476,16 +2153,11 @@
       });
 
       el.btnPlayPause.addEventListener('click', () => {
-        if (state.isPlaying) {
-          pausePlayback();
-        } else {
-          playCurrentSlide();
-        }
+        if (state.isPlaying) pausePlayback();
+        else playCurrentSlide();
       });
 
-      el.btnReplayBeat.addEventListener('click', () => {
-        replayCurrentBeat();
-      });
+      el.btnReplayBeat.addEventListener('click', () => replayCurrentBeat());
 
       el.btnPrev.addEventListener('click', () => {
         if (state.currentSlideIndex > 0) jumpToSlide(state.currentSlideIndex - 1, state.isPlaying);
@@ -2498,11 +2170,8 @@
       el.btnTtsToggle.addEventListener('click', () => {
         state.audioEnabled = !state.audioEnabled;
         updateControlsUI();
-        if (state.isPlaying) {
-          playCurrentSlide();
-        } else {
-          stopAllAudio();
-        }
+        if (state.isPlaying) playCurrentSlide();
+        else stopAllAudio();
       });
 
       el.speedButtons.forEach((btn) => {
@@ -2511,8 +2180,7 @@
           if (!Number.isFinite(nextRate)) return;
           state.rate = nextRate;
           updateControlsUI();
-          // Smooth live rate change without restarting current MP3!
-          if (!state.audioEl.paused && state.audioEl.src) {
+          if (state.audioEl && !state.audioEl.paused && state.audioEl.src) {
             state.audioEl.playbackRate = state.rate;
           }
         });
@@ -2520,18 +2188,6 @@
 
       el.chkPausePerQuestion.addEventListener('change', () => {
         state.pausePerQuestion = el.chkPausePerQuestion.checked;
-        if (state.pausePerQuestion && state.questionPhase === 'countdown') {
-          invalidateRun();
-          state.isPlaying = false;
-          state.questionPhase = 'waiting';
-          const ring = document.getElementById('countdownRing');
-          const text = document.getElementById('intermissionText');
-          const btn = document.getElementById('btnContinueExplain');
-          if (ring) ring.textContent = '⏸';
-          if (text) text.textContent = '정답을 먼저 생각해 보세요. 준비되면 [해설 계속]을 눌러 주세요.';
-          if (btn) btn.textContent = '해설 계속 ▶';
-          updateControlsUI();
-        }
       });
 
       document.addEventListener('keydown', (evt) => {
@@ -2561,7 +2217,7 @@
 
       loadAllData().catch((err) => {
         el.slideKindBadge.textContent = '로드 실패';
-        el.slideChapterLabel.textContent = '로컬 서버(강의실행.bat)로 열어주세요.';
+        el.slideChapterLabel.textContent = '강의실행.bat으로 실행해 주세요.';
         el.stageBody.innerHTML = `
           <div class="empty-state">
             <h2>강의 데이터를 불러오지 못했습니다.</h2>

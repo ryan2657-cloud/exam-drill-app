@@ -14,10 +14,18 @@ def collect_clips(data: dict) -> list[tuple[str, str, Path]]:
     clips: list[tuple[str, str, Path]] = []
     slides = data.get("slides", {})
     for _slide_id, slide in slides.items():
-        if slide.get("kind") == "concept":
+        kind = slide.get("kind")
+        if kind == "concept":
             for beat in slide.get("beats", []):
                 clips.append((beat["id"], beat["speech"], OUT_DIR / f"{beat['id']}.mp3"))
-        elif slide.get("kind") == "question":
+        elif kind == "drill":
+            intro = slide.get("intro")
+            if intro:
+                clips.append((intro["id"], intro["speech"], OUT_DIR / f"{intro['id']}.mp3"))
+            solve = slide.get("solve")
+            if solve:
+                clips.append((solve["id"], solve["speech"], OUT_DIR / f"{solve['id']}.mp3"))
+        elif kind == "question":
             intro = slide.get("intro")
             if intro:
                 clips.append((intro["id"], intro["speech"], OUT_DIR / f"{intro['id']}.mp3"))
