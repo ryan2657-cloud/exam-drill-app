@@ -32,7 +32,7 @@ exam-drill-app/
 ├── 앱실행.bat                   # 메인 앱 원클릭 실행기
 ├── 강의실행.bat                 # AI 음성 인강 원클릭 실행기
 ├── SPEC.md                      # 전체 기능 · 데이터 스키마 · 검증 명세서
-├── HANDOFF.md                   # 최신 작업 인계 요약 (30줄 이내 유지)
+├── HANDOFF.md                   # 최신 작업 인계 요약 (50줄 이내 유지)
 ├── BACKLOG.md                   # 삭제/수정/추가 대기 항목 관리
 ├── public/                      # GitHub Pages 배포 루트 (정적 자산)
 │   ├── index.html               # 메인 학습 앱
