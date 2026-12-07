@@ -2,15 +2,14 @@
 # HANDOFF
 
 ## 현재 목표
-- SPEC.md 최신화 및 프로젝트 주요 문서(README, BACKLOG, HANDOFF, 규칙·메타) 정합성 점검 완료
+- 작업 브랜치(`feat/lecture-audio-revamp`)에 미커밋 AI 인강 개편본 및 v3.5 규칙 개편본 안전 체크포인트 확보 완료
 
 ## 완료 항목
-- SPEC.md 전면 최신화: 0~3단계·필수 도표·통합 검색·다크 모드·PWA·GitHub Pages·AI 음성 인강, 전체 JSON/localStorage 스키마, 위성항법 1차 데이터 현황(19/65/62/4) 및 검증 규칙 반영
-- 템플릿 잔재 정리: README.md 프로젝트 안내서 작성, BACKLOG.md 실태 반영, package.json 프로젝트명(`exam-drill-app`)·설명 정비
-- `.agents` 규칙·스킬 및 GitHub Actions(`ci.yml`, `pages.yml`)·캐시 버전(`v10`) 이상 없음 확인 및 `npm run check` 통과
+- `.agents/rules/core-workflow.md` v3.5 작업 단위 및 체크포인트 원칙 반영 커밋(`9cdf1d6`)
+- AI 음성 인강 개편본 234건(197개 오디오·스크립트·`lecture.html`·생성 스크립트) 작업 브랜치 커밋(`4e353b9`) 및 `npm run check` 통과
 
 ## 진행 중·막힌 점
-- 로컬 작업트리에 미커밋 상태의 AI 인강 개편본(`public/lecture.html`, `public/data/lecture-scripts.json`, `public/audio/lecture/`, `scripts/generate-lecture-audio.py`)이 남아 있으며 이번 문서 커밋에는 포함하지 않고 보존함
+- 외부 배포 앱 보호 원칙에 따라 `main` 브랜치에는 미반영 상태 (사용자 화면 확인 및 병합 승인 대기)
 
 ## 다음 1순위 작업
-- 로컬 AI 인강 개편본 화면·음성 최종 확인 후 커밋/배포 동기화 또는 신규 과목 추가
+- 인강 화면·음성 최종 확인 후 PR 병합 또는 2번 작업(GitHub `main` 보호 설정 + `pages.yml` CI 선행 연동) 진행

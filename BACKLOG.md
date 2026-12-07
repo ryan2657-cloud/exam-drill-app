@@ -4,7 +4,7 @@
 - (현재 삭제 예정 항목 없음)
 
 ## [FIX]
-- 로컬 작업트리에 남아 있는 AI 음성 인강 개편본(`public/lecture.html`, `public/data/lecture-scripts.json`, `public/audio/lecture/*.mp3`, `scripts/generate-lecture-audio.py`) 최종 화면 확인 후 커밋 및 GitHub Pages 동기화
+- 작업 브랜치(`feat/lecture-audio-revamp`) 화면·음성 확인 및 PR/CI 통과 후 `main` 병합·GitHub Pages 반영
 
 ## [ADD]
 - 신규 과목 JSON 데이터 추가 시 `public/js/studyFormatter.js`의 강조 패턴을 과목별로 일반화(또는 JSON 데이터 기반 규칙으로 분리)
